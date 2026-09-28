@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://daoa1j5ie1f55"]
+
+[ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
+
+[node name="main" type="Node3D" unique_id=1673203965]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1563137994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.67435944)
+script = ExtResource("1_cuqsr")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=360779108]
+transform = Transform3D(1, 0, 0, 0, 0.38455307, -0.9231029, 0, 0.9231029, 0.38455307, 0, 0, -0.45480096)
+
+[node name="caneta" type="MeshInstance3D" parent="." unique_id=1109454431]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.6596577, -0.20628953, -1.6633214)
+mesh = SubResource("CapsuleMesh_xr2c4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1491868405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.011968, -1.3627647)
+
+[node name="mesa" type="MeshInstance3D" parent="." unique_id=1059663584]
+transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="mesa2" type="MeshInstance3D" parent="." unique_id=186563952]
+transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
+mesh = SubResource("BoxMesh_xr2c4")
