@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://difhpbuhppoic"]
+
+[ext_resource type="Texture2D" uid="uid://cm0m7cl5hnbyk" path="res://assets/textura_papel.jpg" id="1_tpx1e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_imga4"]
+size = Vector3(10.605, 14.67, 0.215)
+
+[node name="FolhaPapel" type="Sprite3D"]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, 0, 0)
+cast_shadow = 2
+texture = ExtResource("1_tpx1e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["papel"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_imga4")
+debug_color = Color(0.97693914, 0, 0.41163746, 0.41960785)

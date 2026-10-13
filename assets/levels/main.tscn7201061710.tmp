@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://daoa1j5ie1f55"]
+
+[ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+[ext_resource type="Texture2D" uid="uid://cm0m7cl5hnbyk" path="res://assets/textura_papel.jpg" id="2_imga4"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_imga4"]
+size = Vector3(10.605, 14.67, 0.215)
+
+[node name="main" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
+script = ExtResource("1_cuqsr")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.45480096)
+
+[node name="caneta" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.6596577, -0.20628953, -1.6633214)
+mesh = SubResource("CapsuleMesh_xr2c4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="caneta"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="caneta/StaticBody3D"]
+shape = SubResource("CapsuleShape3D_cuqsr")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.011968, -1.3627647)
+
+[node name="mesa" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="mesa2" type="MeshInstance3D" parent="."]
+transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="FolhaPapel" type="Sprite3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, -0.3140184, -1.7590121)
+cast_shadow = 2
+texture = ExtResource("2_imga4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FolhaPapel"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FolhaPapel/StaticBody3D"]
+shape = SubResource("BoxShape3D_imga4")
+debug_color = Color(0.97693914, 0, 0.41163746, 0.41960785)
+
+[connection signal="input_event" from="caneta/StaticBody3D" to="Camera3D" method="_on_caneta_click"]
+[connection signal="input_event" from="FolhaPapel/StaticBody3D" to="Camera3D" method="_folha_de_papel_input_event"]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
-[ext_resource type="Texture2D" uid="uid://cm0m7cl5hnbyk" path="res://assets/textura_papel.jpg" id="2_imga4"]
+[ext_resource type="PackedScene" uid="uid://difhpbuhppoic" path="res://assets/levels/folha_papel.tscn" id="2_imga4"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
 
@@ -16,7 +16,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
 script = ExtResource("1_cuqsr")
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 0.38455307, -0.9231029, 0, 0.9231029, 0.38455307, 0, 0, -0.45480096)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45480096)
 
 [node name="caneta" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.6596577, -0.20628953, -1.6633214)
@@ -38,9 +38,7 @@ mesh = SubResource("BoxMesh_xr2c4")
 transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
 mesh = SubResource("BoxMesh_xr2c4")
 
-[node name="FolhaPapel" type="Sprite3D" parent="."]
+[node name="FolhaPapel" parent="." instance=ExtResource("2_imga4")]
 transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, -0.3140184, -1.7590121)
-cast_shadow = 2
-texture = ExtResource("2_imga4")
 
 [connection signal="input_event" from="caneta/StaticBody3D" to="Camera3D" method="_on_caneta_click"]

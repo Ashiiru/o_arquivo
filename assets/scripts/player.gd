@@ -5,15 +5,35 @@ var animacao_a_decorrer = false
 
 
 
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta):
+func _physics_process(delta):
 	if caneta == true and animacao_a_decorrer == false:
-		pass
+		var mouse_pos = get_viewport().get_mouse_position()
+		var origin = project_ray_origin(mouse_pos)
+		var direction = project_ray_normal(mouse_pos)
+		var end = origin + direction * RAY_LENGTH
+		
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create(origin, end)
+		var result = space_state.intersect_ray(query)
+		
+		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			var collider = result.collider
+			var collision_point = result.position
+			if result.collider.is_in_group("papel"):
+				print("A riscar o papel em: " , result.position)
+			
+			
+		
+		
+		#project_ray_normal()
 		#TENHO DE ESCREVER AQUI A LOGICA PARA RISCAR 
 	
 #CLICK DA CANETA MUDA O BOOL STATE VARIABEL 
@@ -28,7 +48,7 @@ func _on_caneta_click(_camera: Node, event: InputEvent, _event_position: Vector3
 		var AnimCameraTop = create_tween()
 		AnimCameraTop.tween_property($".", "position", Vector3(0, 0.268, -1.793), 1.0)
 		AnimCameraTop.parallel().tween_property($".", "rotation_degrees", Vector3(-90,0 ,0), 1.0)
-		
+		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 		await AnimCameraTop.finished
 		animacao_a_decorrer = false
 		
@@ -40,7 +60,17 @@ func _on_caneta_click(_camera: Node, event: InputEvent, _event_position: Vector3
 		AnimCameraOriginal.parallel().tween_property($".", "rotation_degrees", Vector3(0,0,0), 1.0)
 	
 	
-	#rotation_degrees porque o rotation normal nao usa degrees
+
+
+
+func _folha_de_papel_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print("Cliquei no papel!")
+
+		
+		
+		
+	#https://www.youtube.com/watch?v=ZgaM-42xiZg
 	#https://docs.godotengine.org/en/stable/classes/class_tween.html
 	#https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
 	#https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html#collisionobject3d
