@@ -26,7 +26,7 @@ func _physics_process(delta):
 		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var collider = result.collider
-			var collision_point = result.position
+			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
 			if result.collider.is_in_group("papel"):
 				print("A riscar o papel em: " , result.position)
 			
