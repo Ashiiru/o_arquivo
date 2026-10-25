@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
-[ext_resource type="PackedScene" uid="uid://difhpbuhppoic" path="res://assets/levels/folha_papel.tscn" id="2_imga4"]
+[ext_resource type="PackedScene" uid="uid://difhpbuhppoic" path="res://assets/scenes/folha_papel.tscn" id="2_imga4"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
 
@@ -41,4 +41,4 @@ mesh = SubResource("BoxMesh_xr2c4")
 [node name="FolhaPapel" parent="." instance=ExtResource("2_imga4")]
 transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, -0.3140184, -1.7590121)
 
-[connection signal="input_event" from="caneta/StaticBody3D" to="Camera3D" method="_on_caneta_click"]
+[connection signal="input_event" from="caneta/StaticBody3D" to="Camera3D" method="_on_papel_click"]

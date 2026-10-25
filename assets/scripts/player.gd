@@ -1,6 +1,6 @@
 extends Camera3D
 const RAY_LENGTH = 1000
-var caneta = false
+var lapis = false
 var animacao_a_decorrer = false
 
 
@@ -14,7 +14,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	if caneta == true and animacao_a_decorrer == false:
+	if lapis == true and animacao_a_decorrer == false:
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
 		var direction = project_ray_normal(mouse_pos)
@@ -36,28 +36,28 @@ func _physics_process(delta):
 		#project_ray_normal()
 		#TENHO DE ESCREVER AQUI A LOGICA PARA RISCAR 
 	
-#CLICK DA CANETA MUDA O BOOL STATE VARIABEL 
-func _on_caneta_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+#CLICK DA LAPIS MUDA O BOOL STATE VARIABEL 
+func _on_papel_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		caneta = !caneta
-		print("caneta ligada:", caneta)
+		lapis = !lapis
+		print("lapis ligado:", lapis)
 		
 	
-	if caneta == true:
+	if lapis == true:
 		animacao_a_decorrer = true
 		var AnimCameraTop = create_tween()
-		AnimCameraTop.tween_property($".", "position", Vector3(0, 0.268, -1.793), 1.0)
-		AnimCameraTop.parallel().tween_property($".", "rotation_degrees", Vector3(-90,0 ,0), 1.0)
+		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 1.0)
+		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-90,0 ,0), 1.0)
 		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 		await AnimCameraTop.finished
 		animacao_a_decorrer = false
 		
 		
 		
-	if caneta == false:
+	if lapis == false:
 		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property($".", "position", Vector3(0, 0 ,-0.674) , 1.0)
-		AnimCameraOriginal.parallel().tween_property($".", "rotation_degrees", Vector3(0,0,0), 1.0)
+		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0 ,-0.674) , 1.0)
+		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(0,0,0), 1.0)
 	
 	
 
@@ -69,8 +69,10 @@ func _folha_de_papel_input_event(camera: Node, event: InputEvent, event_position
 
 		
 		
-		
+	#TRANSFERIR VARIAVEIS ENTRE SCRIPTS
 	#https://www.youtube.com/watch?v=ZgaM-42xiZg
+	#TWEEN	
 	#https://docs.godotengine.org/en/stable/classes/class_tween.html
+	#RAY CASTING
 	#https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
 	#https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html#collisionobject3d
