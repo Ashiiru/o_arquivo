@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxx44ls4o45iu"
-path.s3tc="res://.godot/imported/jornal_textura_1.webp-75c71eab664fd4851b963ec10a6f8b8a.s3tc.ctex"
+uid="uid://ip8v47qcksoa"
+path="res://.godot/imported/jornal_1.png-86bbb2cc7f9328bbd66c77a270c443a1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/texturas/jornal_textura_1.webp"
-dest_files=["res://.godot/imported/jornal_textura_1.webp-75c71eab664fd4851b963ec10a6f8b8a.s3tc.ctex"]
+source_file="res://assets/texturas/jornal_1.png"
+dest_files=["res://.godot/imported/jornal_1.png-86bbb2cc7f9328bbd66c77a270c443a1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

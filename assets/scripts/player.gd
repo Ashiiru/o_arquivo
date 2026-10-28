@@ -13,7 +13,7 @@ func _ready() -> void:
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta):
+func _physics_process(_delta):
 	if lapis == true and animacao_a_decorrer == false:
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
@@ -40,7 +40,7 @@ func _physics_process(delta):
 	
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL 
-func _on_papel_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		lapis = !lapis
 		print("lapis ligado:", lapis)
@@ -66,7 +66,7 @@ func _on_papel_click(camera: Node, event: InputEvent, event_position: Vector3, n
 
 
 
-func _folha_de_papel_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _folha_de_papel_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("Cliquei no papel!")
 

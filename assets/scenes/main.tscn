@@ -36,6 +36,6 @@ transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.131826
 mesh = SubResource("BoxMesh_xr2c4")
 
 [node name="jornal" parent="." instance=ExtResource("2_kpi06")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.119534194, -0.30182776, -1.7684131)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.119534194, -0.32898033, -1.7684131)
 
 [connection signal="input_event" from="caneta/StaticBody3D" to="Camera3D" method="_on_papel_click"]
