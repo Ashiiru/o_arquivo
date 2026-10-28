@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://db4awm2h8hy77"]
+
+[ext_resource type="Texture2D" uid="uid://dxx44ls4o45iu" path="res://assets/texturas/jornal_textura_1.webp" id="1_l71g2"]
+[ext_resource type="Script" uid="uid://bq1att1vyyvg" path="res://assets/scripts/desenhar.gd" id="2_gso4i"]
+[ext_resource type="Script" uid="uid://dd865j7yd212w" path="res://assets/scripts/jornal.gd" id="2_niklt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l71g2"]
+size = Vector3(0.512, 0.716, 0.001)
+
+[node name="jornal" type="Sprite3D"]
+flip_v = true
+pixel_size = 0.001
+texture = ExtResource("1_l71g2")
+script = ExtResource("2_gso4i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["papel"]]
+script = ExtResource("2_niklt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_l71g2")

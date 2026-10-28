@@ -1,4 +1,4 @@
-extends Sprite3D
+extends StaticBody3D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -9,3 +9,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _riscar(local_pos: Vector3):
+	print("O papel recebeu um risco na: ", local_pos)
+	get_parent()._riscar_no_sprite(local_pos)
+
+#Kinda preciso deste script porque o raycast está à espera de um StaticBody3D!

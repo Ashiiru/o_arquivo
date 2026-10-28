@@ -28,13 +28,16 @@ func _physics_process(delta):
 			var collider = result.collider
 			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
 			if result.collider.is_in_group("papel"):
-				print("A riscar o papel em: " , result.position)
+				var local_pos = result.collider.to_local(result.position)
+				
+				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
+				collider._riscar(local_pos)
+				
 			
 			
 		
 		
-		#project_ray_normal()
-		#TENHO DE ESCREVER AQUI A LOGICA PARA RISCAR 
+	
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL 
 func _on_papel_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
