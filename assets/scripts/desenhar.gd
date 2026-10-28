@@ -2,6 +2,7 @@ extends Sprite3D
 var jornal_texture = self.texture.get_image()
 var color_blue : Color = Color("#0000FF")
 var initial_img : Image
+@export var brush_size : int = 3
 
 var tex_width = self.texture.get_width()  #de momento é 512
 var tex_height = self.texture.get_height() #de momento é 716
@@ -37,6 +38,7 @@ func _riscar_no_sprite(local_pos: Vector3):
 	var real_width = tex_width * pixel_size #512 * 0.001 são 0.512 metros
 	var real_height = tex_height * pixel_size
 	
+	
 	var u = (local_pos.x / real_width) + 0.5
 	var v = 0.5 - (-local_pos.y / real_height) 
 	
@@ -49,7 +51,7 @@ func _riscar_no_sprite(local_pos: Vector3):
 	print("este é o pixel x: ", pixel_x)
 	print("este é o pixely: ", pixel_y)
 	
-	initial_img.set_pixelv(paint_here, color_blue)
+	initial_img.fill_rect(Rect2i(paint_here, Vector2i(1, 1)).grow(brush_size), color_blue)
 	texture.update(initial_img)
 
 #desenhar
