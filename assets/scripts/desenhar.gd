@@ -17,8 +17,9 @@ var tex_height = self.texture.get_height() #de momento é 716
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	
+
 	#Isto inicializa a relação image e image texture
+	player.is_journal_in_scene = true
 	texture = ImageTexture.new()
 	
 	initial_img = Image.create_empty(tex_width, tex_height, false, Image.FORMAT_RGBA8 )
@@ -91,7 +92,7 @@ func _check_correction():
 	if missing_paint > accepted_missing_paint:
 		print("faltou_pintar!")
 		player.lost_life_missing()
-	
+	player.is_journal_in_scene = false
 	queue_free()
 	
 

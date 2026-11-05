@@ -17,8 +17,10 @@ texture = ExtResource("1_gso4i")
 script = ExtResource("2_gso4i")
 texture_correction = ExtResource("3_oxn16")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["papel"]]
+[node name="JournalStaticBody" type="StaticBody3D" parent="." groups=["draggable", "papel"]]
 script = ExtResource("2_niklt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JournalStaticBody"]
 shape = SubResource("BoxShape3D_l71g2")
+
+[connection signal="input_event" from="JournalStaticBody" to="." method="_on_journal_static_click"]

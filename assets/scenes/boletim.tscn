@@ -21,7 +21,7 @@ carimbo_2 = ExtResource("4_5nipb")
 carimbo_3 = ExtResource("5_th3v2")
 carimbo_4 = ExtResource("6_f5j8k")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["draggable"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
 shape = SubResource("BoxShape3D_t20xn")

@@ -18,6 +18,7 @@ var active_journal = null
 var boletim_scene : PackedScene = preload("res://assets/scenes/boletim.tscn")
 var active_boletim = null
 
+var is_journal_in_scene = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,7 +30,33 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
+	
+	print(is_journal_in_scene)
+		
+		
 	if lapis == true and animacao_a_decorrer == false:
+		#Manda um raio para ver se choca com algo 
+		var mouse_pos = get_viewport().get_mouse_position()
+		var origin = project_ray_origin(mouse_pos)
+		var direction = project_ray_normal(mouse_pos)
+		var end = origin + direction * RAY_LENGTH
+		
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create(origin, end)
+		var result = space_state.intersect_ray(query)
+		
+		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so pea o local_pos e manda o sinal
+		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			var collider = result.collider
+			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
+			if result.collider.is_in_group("papel"):
+				var local_pos = result.collider.to_local(result.position)
+				
+				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
+				collider._riscar(local_pos)
+				
+	#Isto checka se o lapis é falso e se nao a aniamcao a decorrer e faz o mesmo que em cima mas desta vez é falso. Vou fazer aqui a logica para dar drag.
+	if lapis == false and animacao_a_decorrer == false:
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
 		var direction = project_ray_normal(mouse_pos)
@@ -42,19 +69,16 @@ func _physics_process(_delta):
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var collider = result.collider
 			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
-			if result.collider.is_in_group("papel"):
-				var local_pos = result.collider.to_local(result.position)
-				
-				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
-				collider._riscar(local_pos)
-				
+			if result.collider.is_in_group("draggable"):
+				var parent_drag = collider.get_parent() 
+				parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
 			
-			
-		
-
+				print("Estou a clicar num draggable object")
+				
+				
 	
 	
-#CLICK DA LAPIS MUDA O BOOL STATE VARIABEL 
+#CLICK DA LAPIS MUDA O BOOL STATE VARIABEL nao sei porque dei o nome de on_papel_click_devia ser on_journal_c
 func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		lapis = !lapis
@@ -79,17 +103,6 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 	
 	
 
-
-
-func _folha_de_papel_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		print("Cliquei no papel!")
-
-		
-
-
-
-
 #sistema de idas
 func lost_life_wrong():
 	lost_life = true
@@ -104,13 +117,15 @@ func lost_life_missing():
 	
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if lost_life == false:
+		if lost_life == false and is_journal_in_scene == false:
 			print("criei um jornal")
 			active_journal = journal_scene.instantiate()
 			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
 			active_journal.player = self
+			#get parent vai buscar a root e adicionar o active_journal instanciado como child!
 			get_parent().add_child(active_journal)
 			active_journal.global_position = Vector3(0, -0.322, -1.772)
+			is_journal_in_scene == true
 		if lost_life == true:
 			print("criei um boletim")
 			active_boletim = boletim_scene.instantiate()
@@ -126,7 +141,14 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("Botao_clicado!")
 		#manda o sinal para iniciar a funcao no journal que esta em cena 
-		active_journal._check_correction()
+		if active_journal != null:
+			active_journal._check_correction()
+		
+		else:
+			print(" nao ta nenhum jornal em cena!")
+			
+		
+	
 
 
 

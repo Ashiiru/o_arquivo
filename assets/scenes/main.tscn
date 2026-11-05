@@ -18,13 +18,13 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
 script = ExtResource("1_cuqsr")
 
-[node name="caneta" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.6596577, -0.20628953, -1.6633214)
+[node name="Lapis" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.19978677, 0.009232982, 0, -0.009232982, 0.19978677, 0.6596577, -0.20628953, -2.193428)
 mesh = SubResource("CapsuleMesh_xr2c4")
 
-[node name="Lapis" type="StaticBody3D" parent="caneta"]
+[node name="Lapis Static Body" type="StaticBody3D" parent="Lapis"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="caneta/Lapis"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lapis/Lapis Static Body"]
 shape = SubResource("CapsuleShape3D_cuqsr")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
@@ -58,7 +58,7 @@ shape = SubResource("BoxShape3D_kpi06")
 mesh = SubResource("BoxMesh_dfgan")
 skeleton = NodePath("../..")
 
-[connection signal="input_event" from="caneta/Lapis" to="Camera3D" method="_on_papel_click"]
+[connection signal="input_event" from="Lapis/Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
-[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
