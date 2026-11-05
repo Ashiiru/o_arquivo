@@ -1,8 +1,16 @@
 extends Sprite3D
 var jornal_texture = self.texture.get_image()
-var color_blue : Color = Color("#0000FF")
+var color_blue : Color = Color("#345a96")
 var initial_img : Image
 @export var brush_size : int = 3
+@export var texture_correction: Texture2D
+
+
+#referencia para o player
+var player = null
+
+
+
 
 var tex_width = self.texture.get_width()  #de momento é 512
 var tex_height = self.texture.get_height() #de momento é 716
@@ -48,13 +56,57 @@ func _riscar_no_sprite(local_pos: Vector3):
 	
 	var paint_here = Vector2i(pixel_x, pixel_y)
 	
-	print("este é o pixel x: ", pixel_x)
-	print("este é o pixely: ", pixel_y)
+	
 	
 	initial_img.fill_rect(Rect2i(paint_here, Vector2i(1, 1)).grow(brush_size), color_blue)
 	texture.update(initial_img)
+	
 
-#desenhar
+func _check_correction():
+
+	var corrected_img : Image = texture_correction.get_image()
+	var wrong_paint = 0
+	var missing_paint = 0
+	var total_blue_pixels = 0
+	for x in range(tex_width):
+		for y in range(tex_height):
+			var original = initial_img.get_pixel(x, y)
+			var corrected = corrected_img.get_pixel(x,y)
+			
+			
+			if corrected == color_blue:
+				total_blue_pixels += 1
+			if original == color_blue  and corrected != color_blue:
+				wrong_paint += 1
+				
+			if original != color_blue and corrected == color_blue:
+				missing_paint += 1
+	
+	#diz ao player que perdeu uma vida
+	var accepted_wrong_paint = total_blue_pixels * 2
+	var accepted_missing_paint = total_blue_pixels / 5
+	if wrong_paint > accepted_wrong_paint:
+		print("pintaste demais!")
+		player.lost_life_wrong()
+	if missing_paint > accepted_missing_paint:
+		print("faltou_pintar!")
+		player.lost_life_missing()
+	
+	queue_free()
+	
+
+	print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
+	print("este é o numero de pixeis que o player pode falhar: ", accepted_missing_paint)
+	print("-------------------------------------")
+	print("Pintou errado: ", wrong_paint)
+		
+	print("Faltou pintar: ", missing_paint)
+		
+	
+	
+			
+			
+#desenhar	
 #https://www.reddit.com/r/godot/comments/km9dg3/could_somebody_explain_to_me_what_mipmaps_are_as/
 #https://docs.godotengine.org/en/stable/tutorials/rendering/drawable_textures.html#basic-rectangle-blitting
 
@@ -62,3 +114,4 @@ func _riscar_no_sprite(local_pos: Vector3):
 #vector2i https://docs.godotengine.org/en/stable/classes/class_vector2i.html
 #https://www.youtube.com/watch?v=fzMRT4h6cSc&t=380s
 #https://forum.godotengine.org/t/shader-basics-uv-and-coordinates/134879
+#

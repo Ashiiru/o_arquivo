@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://daoa1j5ie1f55"]
+
+[ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+[ext_resource type="PackedScene" uid="uid://duwkf1ucw88m7" path="res://assets/scenes/boletim.tscn" id="2_kpi06"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
+
+[node name="main" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
+script = ExtResource("1_cuqsr")
+
+[node name="caneta" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.6596577, -0.20628953, -1.6633214)
+mesh = SubResource("CapsuleMesh_xr2c4")
+
+[node name="Lapis" type="StaticBody3D" parent="caneta"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="caneta/Lapis"]
+shape = SubResource("CapsuleShape3D_cuqsr")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.011968, -1.3627647)
+
+[node name="mesa" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="mesa2" type="MeshInstance3D" parent="."]
+transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.9381703, -0.2871191, -1.3768821)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_Send_Journals"]
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_Send_Journals"]
+mesh = SubResource("BoxMesh_dfgan")
+skeleton = NodePath("../..")
+
+[node name="Botao_More_Journals" type="StaticBody3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.8309308, -0.2871191, -1.3768821)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_More_Journals"]
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_More_Journals"]
+mesh = SubResource("BoxMesh_dfgan")
+skeleton = NodePath("../..")
+
+[node name="Boletim" parent="." instance=ExtResource("2_kpi06")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.33097458, -1.6879178)
+
+[connection signal="input_event" from="caneta/Lapis" to="Camera3D" method="_on_papel_click"]
+[connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]

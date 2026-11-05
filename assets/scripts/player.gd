@@ -3,13 +3,28 @@ const RAY_LENGTH = 1000
 var lapis = false
 var animacao_a_decorrer = false
 
+var lost_life = false
 
+#vidas
+var missing_count = 5
+var wrong_count = 5
 
+#jornal ref
+
+var journal_scene : PackedScene = preload("res://assets/scenes/jornal.tscn")
+var active_journal = null
+
+#boletim ref
+var boletim_scene : PackedScene = preload("res://assets/scenes/boletim.tscn")
+var active_boletim = null
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
+	print(wrong_count)
+	print(missing_count)
+	
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,14 +51,14 @@ func _physics_process(_delta):
 			
 			
 		
-		
+
 	
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL 
 func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		lapis = !lapis
-		print("lapis ligado:", lapis)
+		
 		
 	
 	if lapis == true:
@@ -71,8 +86,52 @@ func _folha_de_papel_input_event(_camera: Node, event: InputEvent, _event_positi
 		print("Cliquei no papel!")
 
 		
-		
-	#TRANSFERIR VARIAVEIS ENTRE SCRIPTS
+
+
+
+
+#sistema de idas
+func lost_life_wrong():
+	lost_life = true
+	wrong_count -= 1
+	print("perdeste uma vida agora estás com", wrong_count)
+	
+func lost_life_missing():
+	lost_life = true
+	missing_count -= 1
+	print("faltou pintar mais azul, perdeste uma vida agora tens ", missing_count)
+	
+	
+func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if lost_life == false:
+			print("criei um jornal")
+			active_journal = journal_scene.instantiate()
+			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
+			active_journal.player = self
+			get_parent().add_child(active_journal)
+			active_journal.global_position = Vector3(0, -0.322, -1.772)
+		if lost_life == true:
+			print("criei um boletim")
+			active_boletim = boletim_scene.instantiate()
+			#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count
+			active_boletim.player = self
+			get_parent().add_child(active_boletim) 
+			active_boletim.global_position = Vector3(0, -0.332, -1.688)
+			#voltamos a dizer que o lost_life é falso para que o player possa criar mais jornais
+			lost_life = false
+
+#Para mandar o check Correction para ver se o jornal foi corrigido corretamente
+func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print("Botao_clicado!")
+		#manda o sinal para iniciar a funcao no journal que esta em cena 
+		active_journal._check_correction()
+
+
+
+
+#TRANSFERIR VARIAVEIS ENTRE SCRIPTS
 	#https://www.youtube.com/watch?v=ZgaM-42xiZg
 	#TWEEN	
 	#https://docs.godotengine.org/en/stable/classes/class_tween.html

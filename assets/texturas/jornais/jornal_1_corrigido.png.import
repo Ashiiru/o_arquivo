@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://66nu26artdhp"
-path="res://.godot/imported/jornal milenio 1 censurado.png-9d06e004e488015587dd0a4a51224558.ctex"
+uid="uid://lo5fjsfq2s63"
+path="res://.godot/imported/jornal_1_corrigido.png-2d6e47fea599686f95e7c904eaaea4c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/jornal milenio 1 censurado.png"
-dest_files=["res://.godot/imported/jornal milenio 1 censurado.png-9d06e004e488015587dd0a4a51224558.ctex"]
+source_file="res://assets/texturas/jornais/jornal_1_corrigido.png"
+dest_files=["res://.godot/imported/jornal_1_corrigido.png-2d6e47fea599686f95e7c904eaaea4c1.ctex"]
 
 [params]
 

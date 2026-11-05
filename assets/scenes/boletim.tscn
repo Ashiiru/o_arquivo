@@ -1,0 +1,27 @@
+[gd_scene load_steps=8 format=3 uid="uid://duwkf1ucw88m7"]
+
+[ext_resource type="Texture2D" uid="uid://cfqrw61gilbm6" path="res://assets/texturas/boletim/boletim_advertencias.png" id="1_2fuct"]
+[ext_resource type="Script" uid="uid://cnrgj6wb73rsi" path="res://assets/scripts/boletim.gd" id="2_t20xn"]
+[ext_resource type="Texture2D" uid="uid://olxc5k6ddv4s" path="res://assets/texturas/boletim/carimbo_1.png" id="3_3ra5s"]
+[ext_resource type="Texture2D" uid="uid://3ut7803brplr" path="res://assets/texturas/boletim/carimbo_2.png" id="4_5nipb"]
+[ext_resource type="Texture2D" uid="uid://dh6aipxufpv2h" path="res://assets/texturas/boletim/carimbo_3.png" id="5_th3v2"]
+[ext_resource type="Texture2D" uid="uid://db1xs1obsfk5q" path="res://assets/texturas/boletim/carimbo_4.png" id="6_f5j8k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t20xn"]
+size = Vector3(0.725, 0.515, 0.01)
+
+[node name="Boletim" type="Sprite3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+flip_v = true
+pixel_size = 0.001
+texture = ExtResource("1_2fuct")
+script = ExtResource("2_t20xn")
+carimbo_1 = ExtResource("3_3ra5s")
+carimbo_2 = ExtResource("4_5nipb")
+carimbo_3 = ExtResource("5_th3v2")
+carimbo_4 = ExtResource("6_f5j8k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_t20xn")

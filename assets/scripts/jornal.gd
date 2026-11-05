@@ -11,7 +11,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func _riscar(local_pos: Vector3):
-	print("O papel recebeu um risco na: ", local_pos)
 	get_parent()._riscar_no_sprite(local_pos)
 
-#Kinda preciso deste script porque o raycast está à espera de um StaticBody3D!
+#Kinda preciso deste script porque o raycast está à espera de um StaticBody3D.
+#Isto está a enviar o sinal para o script desenhar onde converte o local_pos em pixeis
