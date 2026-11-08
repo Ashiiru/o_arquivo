@@ -6,10 +6,25 @@ var initial_img : Image
 @export var texture_correction: Texture2D
 
 
+#Texture2
+@export var journal_texture_2 : Texture2D
+@export var journal_texture_2_correction : Texture2D
+
+#Texture 3
+@export var journal_texture_3 : Texture2D
+@export var journal_texture_3_Correction : Texture2D
+
+#Texture 4
+@export var journal_texture_4 : Texture2D
+@export var journal_texture_4_Correction : Texture2D
+
+#Texture 5
+@export var journal_texture_5 : Texture2D
+@export var journal_texture_5_Correction : Texture2D
+
+
 #referencia para o player
 var player = null
-
-
 
 
 var tex_width = self.texture.get_width()  #de momento é 512

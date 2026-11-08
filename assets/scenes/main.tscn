@@ -28,7 +28,7 @@ mesh = SubResource("CapsuleMesh_xr2c4")
 shape = SubResource("CapsuleShape3D_cuqsr")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.011968, -1.3627647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627647)
 
 [node name="mesa" type="MeshInstance3D" parent="."]
 transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)

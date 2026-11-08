@@ -1,9 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://db4awm2h8hy77"]
+[gd_scene load_steps=14 format=3 uid="uid://db4awm2h8hy77"]
 
 [ext_resource type="Texture2D" uid="uid://ip8v47qcksoa" path="res://assets/texturas/jornais/jornal_1.png" id="1_gso4i"]
 [ext_resource type="Script" uid="uid://bq1att1vyyvg" path="res://assets/scripts/desenhar.gd" id="2_gso4i"]
 [ext_resource type="Script" uid="uid://dd865j7yd212w" path="res://assets/scripts/jornal.gd" id="2_niklt"]
 [ext_resource type="Texture2D" uid="uid://lo5fjsfq2s63" path="res://assets/texturas/jornais/jornal_1_corrigido.png" id="3_oxn16"]
+[ext_resource type="Texture2D" uid="uid://66nu26artdhp" path="res://assets/texturas/jornais/jornal_2.png" id="4_ati4p"]
+[ext_resource type="Texture2D" uid="uid://vxhem1w7ilf8" path="res://assets/texturas/jornais/jornal_2_corrigido.png" id="5_3gicg"]
+[ext_resource type="Texture2D" uid="uid://v0l34aa8lyqn" path="res://assets/texturas/jornais/jornal_3.png" id="6_gow2c"]
+[ext_resource type="Texture2D" uid="uid://ch2vwn4e56tm1" path="res://assets/texturas/jornais/jornal_3_corrigido.png" id="7_2x3fg"]
+[ext_resource type="Texture2D" uid="uid://b1b47dodlll6t" path="res://assets/texturas/jornais/jornal_4.png" id="8_cld26"]
+[ext_resource type="Texture2D" uid="uid://brrf3j07ff3vq" path="res://assets/texturas/jornais/jornal_4_corrigido.png" id="9_s2j1r"]
+[ext_resource type="Texture2D" uid="uid://i5qqx6bsnijd" path="res://assets/texturas/jornais/jornal_5.png" id="10_ki6i8"]
+[ext_resource type="Texture2D" uid="uid://bwv0tit56gcef" path="res://assets/texturas/jornais/jornal_5_corrigido.png" id="11_foen2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l71g2"]
 size = Vector3(0.512, 0.716, 0.001)
@@ -16,6 +24,14 @@ texture_filter = 0
 texture = ExtResource("1_gso4i")
 script = ExtResource("2_gso4i")
 texture_correction = ExtResource("3_oxn16")
+journal_texture_2 = ExtResource("4_ati4p")
+journal_texture_2_correction = ExtResource("5_3gicg")
+journal_texture_3 = ExtResource("6_gow2c")
+journal_texture_3_Correction = ExtResource("7_2x3fg")
+journal_texture_4 = ExtResource("8_cld26")
+journal_texture_4_Correction = ExtResource("9_s2j1r")
+journal_texture_5 = ExtResource("10_ki6i8")
+journal_texture_5_Correction = ExtResource("11_foen2")
 
 [node name="JournalStaticBody" type="StaticBody3D" parent="." groups=["draggable", "papel"]]
 script = ExtResource("2_niklt")
