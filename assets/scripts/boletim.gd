@@ -86,7 +86,7 @@ func _ready() -> void:
 		
 		img.blend_rect(carimbo_1_img, Rect2i(Vector2.ZERO, carimbo_1_img.get_size()), Vector2i(starting_pos_missing))
 	
-	elif missing_count == 0:
+	elif missing_count <= 0:
 		img.blend_rect(carimbo_4_img, Rect2i(Vector2.ZERO, carimbo_4_img.get_size()), Vector2i(starting_pos_missing))
 		starting_pos_missing.x += 135 
 		
@@ -102,6 +102,7 @@ func _ready() -> void:
 		
 		img.blend_rect(carimbo_2_img, Rect2i(Vector2.ZERO, carimbo_2_img.get_size()), Vector2i(starting_pos_missing))
 		starting_pos_missing.x += 133
+		print("O player chegou ao 0 no numero de vezes que podia falhar por isso perdeu o jogo.")
 			
 	
 #CARIMBOS WRONG --- O PLAYER ENGANOU-SE A RASURAR 
@@ -137,7 +138,7 @@ func _ready() -> void:
 		
 		img.blend_rect(carimbo_1_img, Rect2i(Vector2.ZERO, carimbo_1_img.get_size()), Vector2i(starting_pos_wrong))
 	
-	elif wrong_count == 0:
+	elif wrong_count <= 0:
 		img.blend_rect(carimbo_4_img, Rect2i(Vector2.ZERO, carimbo_4_img.get_size()), Vector2i(starting_pos_wrong))
 		starting_pos_wrong.x += 135 
 		
