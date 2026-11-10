@@ -20,6 +20,11 @@ var active_boletim = null
 
 var is_journal_in_scene = false
 
+#game manager ref - Ainda nao sei se vou usar isto 
+@export var game_manager : Node3D
+var journal_manager = [1,2,3,4,5]
+var journal_assigned : int 
+var journal_instantiated : int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -31,7 +36,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
 	
-	print(is_journal_in_scene)
+	#print("Esta algum jornal em cena?", is_journal_in_scene)
 		
 		
 	if lapis == true and animacao_a_decorrer == false:
@@ -118,6 +123,7 @@ func lost_life_missing():
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if lost_life == false and is_journal_in_scene == false:
+			print(journal_manager.pop_front())
 			print("criei um jornal")
 			active_journal = journal_scene.instantiate()
 			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
@@ -126,6 +132,8 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 			get_parent().add_child(active_journal)
 			active_journal.global_position = Vector3(0, -0.322, -1.772)
 			is_journal_in_scene == true
+			journal_instantiated += 1
+			print("journal_instantiated number: ", journal_instantiated)
 		if lost_life == true:
 			print("criei um boletim")
 			active_boletim = boletim_scene.instantiate()

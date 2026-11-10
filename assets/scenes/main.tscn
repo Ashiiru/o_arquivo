@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=8 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+[ext_resource type="Script" uid="uid://c3y3y263jxdfl" path="res://assets/scripts/game_manager.gd" id="1_kpi06"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
 
@@ -13,10 +14,12 @@
 [sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
 
 [node name="main" type="Node3D"]
+script = ExtResource("1_kpi06")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("game_manager")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
 script = ExtResource("1_cuqsr")
+game_manager = NodePath("..")
 
 [node name="Lapis" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.2, 0, 0, 0, 0.19978677, 0.009232982, 0, -0.009232982, 0.19978677, 0.6596577, -0.20628953, -2.193428)

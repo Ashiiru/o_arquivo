@@ -3,10 +3,14 @@ var jornal_texture = self.texture.get_image()
 var color_blue : Color = Color("#345a96")
 var initial_img : Image
 @export var brush_size : int = 3
+
+
+
+#Texture 1
+@export var journal_texture : Texture2D
 @export var texture_correction: Texture2D
 
-
-#Texture2
+#Texture 2
 @export var journal_texture_2 : Texture2D
 @export var journal_texture_2_correction : Texture2D
 

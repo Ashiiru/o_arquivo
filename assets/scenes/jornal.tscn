@@ -23,6 +23,7 @@ pixel_size = 0.001
 texture_filter = 0
 texture = ExtResource("1_gso4i")
 script = ExtResource("2_gso4i")
+journal_texture = ExtResource("1_gso4i")
 texture_correction = ExtResource("3_oxn16")
 journal_texture_2 = ExtResource("4_ati4p")
 journal_texture_2_correction = ExtResource("5_3gicg")
