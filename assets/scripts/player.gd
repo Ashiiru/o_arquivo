@@ -22,6 +22,7 @@ var is_journal_in_scene = false
 
 #game manager ref - Ainda nao sei se vou usar isto 
 @export var game_manager : Node3D
+var day = 1
 var journal_manager = [1,2,3,4,5]
 var journal_assigned : int 
 var journal_instantiated : int
@@ -41,6 +42,7 @@ func _physics_process(_delta):
 		
 	if lapis == true and animacao_a_decorrer == false:
 		#Manda um raio para ver se choca com algo 
+		
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
 		var direction = project_ray_normal(mouse_pos)
@@ -78,7 +80,7 @@ func _physics_process(_delta):
 				var parent_drag = collider.get_parent() 
 				parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
 			
-				print("Estou a clicar num draggable object")
+				
 				
 				
 	
@@ -123,16 +125,28 @@ func lost_life_missing():
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if lost_life == false and is_journal_in_scene == false:
-			print(journal_manager.pop_front())
-			print("criei um jornal")
-			active_journal = journal_scene.instantiate()
+			#ta a ir buscar ao array o valor e a tirar do array esse valor no inicio para depois mandar para o jornal e ele dar assign a textura de forma random para cada dia.
+			if not journal_manager.is_empty():
+				journal_manager.shuffle()
+				journal_assigned = journal_manager.pop_front()
+				print("criei um jornal")
+				active_journal = journal_scene.instantiate()
+				active_journal.player = self
+				get_parent().add_child(active_journal)
+				active_journal.global_position = Vector3(0, -0.322, -1.772)
+				is_journal_in_scene == true
+				journal_instantiated += 1
+			else:
+				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI
+				#TODO: matar todas as instantiated childs depois de ui ter aparecido
+				
+				print("Acabaram-se os jornais para hoje")
+				day += 1
 			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
-			active_journal.player = self
+			
 			#get parent vai buscar a root e adicionar o active_journal instanciado como child!
-			get_parent().add_child(active_journal)
-			active_journal.global_position = Vector3(0, -0.322, -1.772)
-			is_journal_in_scene == true
-			journal_instantiated += 1
+			
+			#pode funcionar para passar os dias mas nao ta a fazer nada ainda realmente
 			print("journal_instantiated number: ", journal_instantiated)
 		if lost_life == true:
 			print("criei um boletim")
@@ -160,11 +174,13 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 
 
 
-
+#COMMENTS
+#https://www.reddit.com/r/godot/comments/1pmapxh/does_godot_do_something_with_comments_marked_as/
+#TODO BUG ALERT CRITICAL 
 #TRANSFERIR VARIAVEIS ENTRE SCRIPTS
-	#https://www.youtube.com/watch?v=ZgaM-42xiZg
-	#TWEEN	
-	#https://docs.godotengine.org/en/stable/classes/class_tween.html
-	#RAY CASTING
-	#https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
-	#https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html#collisionobject3d
+#https://www.youtube.com/watch?v=ZgaM-42xiZg
+#TWEEN	
+#https://docs.godotengine.org/en/stable/classes/class_tween.html
+#RAY CASTING
+#https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
+#https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html#collisionobject3d

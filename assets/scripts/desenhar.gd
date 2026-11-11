@@ -1,14 +1,13 @@
 extends Sprite3D
-var jornal_texture = self.texture.get_image()
 var color_blue : Color = Color("#345a96")
 var initial_img : Image
 @export var brush_size : int = 3
 
 
-
+#JORNAIS DO DIA 1!!!!
 #Texture 1
 @export var journal_texture : Texture2D
-@export var texture_correction: Texture2D
+@export var journal_texture_correction : Texture2D
 
 #Texture 2
 @export var journal_texture_2 : Texture2D
@@ -16,19 +15,24 @@ var initial_img : Image
 
 #Texture 3
 @export var journal_texture_3 : Texture2D
-@export var journal_texture_3_Correction : Texture2D
+@export var journal_texture_3_correction : Texture2D
 
 #Texture 4
 @export var journal_texture_4 : Texture2D
-@export var journal_texture_4_Correction : Texture2D
+@export var journal_texture_4_correction : Texture2D
 
 #Texture 5
 @export var journal_texture_5 : Texture2D
-@export var journal_texture_5_Correction : Texture2D
+@export var journal_texture_5_correction : Texture2D
 
+#JORNAIS DO DIA 2
+
+var selected_journal_texture
+var selected_correction_texture
 
 #referencia para o player
 var player = null
+
 
 
 var tex_width = self.texture.get_width()  #de momento é 512
@@ -36,14 +40,56 @@ var tex_height = self.texture.get_height() #de momento é 716
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-
+	
+	
+	print("jouranl assigned : ", player.journal_assigned )
+	#TODO
+	match player.day:
+		1:
+			match player.journal_assigned :
+				1:
+					selected_journal_texture = journal_texture
+					selected_correction_texture = journal_texture_correction
+				2:
+					selected_journal_texture = journal_texture_2
+					selected_correction_texture = journal_texture_2_correction
+				3:
+					selected_journal_texture = journal_texture_3
+					selected_correction_texture = journal_texture_3_correction
+				4:
+					selected_journal_texture = journal_texture_4
+					selected_correction_texture = journal_texture_4_correction
+				5:
+					selected_journal_texture = journal_texture_5
+					selected_correction_texture = journal_texture_5_correction
+		2:	
+			match player.journal_assigned :
+				1:
+					selected_journal_texture = journal_texture
+					selected_correction_texture = journal_texture_correction
+				2:
+					selected_journal_texture = journal_texture_2
+					selected_correction_texture = journal_texture_2_correction
+				3:
+					selected_journal_texture = journal_texture_3
+					selected_correction_texture = journal_texture_3_correction
+				4:
+					selected_journal_texture = journal_texture_4
+					selected_correction_texture = journal_texture_4_correction
+				5:
+					selected_journal_texture = journal_texture_5
+					selected_correction_texture = journal_texture_5_correction
+			
+			
+			
+			
+			
 	#Isto inicializa a relação image e image texture
 	player.is_journal_in_scene = true
 	texture = ImageTexture.new()
-	
 	initial_img = Image.create_empty(tex_width, tex_height, false, Image.FORMAT_RGBA8 )
 	texture.set_image(initial_img)
-	var jornal_img = jornal_texture
+	var jornal_img = selected_journal_texture.get_image()
 	jornal_img.decompress()
 	jornal_img.convert(Image.FORMAT_RGBA8)
 	initial_img.blit_rect(jornal_img, Rect2i(Vector2.ZERO, jornal_img.get_size()), Vector2i(0, 0))
@@ -84,7 +130,7 @@ func _riscar_no_sprite(local_pos: Vector3):
 
 func _check_correction():
 
-	var corrected_img : Image = texture_correction.get_image()
+	var corrected_img : Image = selected_correction_texture.get_image()
 	var wrong_paint = 0
 	var missing_paint = 0
 	var total_blue_pixels = 0
