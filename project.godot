@@ -15,10 +15,6 @@ run/main_scene="uid://daoa1j5ie1f55"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-GameManager="*res://assets/scripts/game_manager.gd"
-
 [global_group]
 
 draggable=""

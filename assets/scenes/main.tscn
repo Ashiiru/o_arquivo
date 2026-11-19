@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=10 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 
@@ -33,6 +33,8 @@ func _process(float) ->void:
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfgan"]
 
 [node name="main" type="Node3D"]
 script = SubResource("GDScript_mr7gh")
@@ -87,6 +89,22 @@ shape = SubResource("BoxShape3D_kpi06")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_More_Journals"]
 mesh = SubResource("BoxMesh_dfgan")
 skeleton = NodePath("../..")
+
+[node name="desk_bounds" type="Node3D" parent="."]
+
+[node name="desk_left" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7362665, 0, -1.8630713)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left"]
+transform = Transform3D(0.01, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0)
+shape = SubResource("BoxShape3D_dfgan")
+
+[node name="desk_left" type="StaticBody3D" parent="desk_bounds/desk_left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.551924, 0, 0.0058711767)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left/desk_left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0)
+shape = SubResource("BoxShape3D_dfgan")
 
 [connection signal="input_event" from="Lapis/Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

@@ -130,7 +130,7 @@ func _physics_process(_delta):
 			#print("Hit: ", result.collider.name, " | Tipo: ", result.collider.get_class(), " | Grupos: ", result.collider.get_groups())
 			if result.collider.is_in_group("draggable") && result.collider is RigidBody3D && dragging_body == null:
 				dragging_body = result.collider as RigidBody3D
-				dragging_body.linear_velocity.y = 2
+				
 			
 			
 			if dragging_body != null and result:
@@ -139,8 +139,7 @@ func _physics_process(_delta):
 				var direcao: Vector3 = alvo - result.collider.global_position
 				dragging_body.linear_velocity.x = direcao.x * 10 
 				dragging_body.linear_velocity.z = direcao.z * 10 
-				dragging_body.gravity_scale =1
-				dragging_body.linear_velocity.y = move_toward(dragging_body.linear_velocity.y, 0.0, 5.0 * get_physics_process_delta_time())
+				
 		
 			else:
 				if dragging_body !=  null:
