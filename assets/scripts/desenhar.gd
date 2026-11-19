@@ -25,6 +25,7 @@ var initial_img : Image
 @export var journal_texture_5 : Texture2D
 @export var journal_texture_5_correction : Texture2D
 
+
 #JORNAIS DO DIA 2
 
 var selected_journal_texture

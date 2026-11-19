@@ -20,12 +20,26 @@ var active_boletim = null
 
 var is_journal_in_scene = false
 
-#game manager ref - Ainda nao sei se vou usar isto 
-@export var game_manager : Node3D
+#estas variaveis controlam se os jornais foram instanciados ou nao
+
 var day = 1
 var journal_manager = [1,2,3,4,5]
 var journal_assigned : int 
 var journal_instantiated : int
+
+#variavel necessaria apra calcular o risco do rato entre as cenas
+var last_local_pos = null
+
+
+#variavel shift pressed
+var ponto_a = null
+var shift_start_pos = null
+var mouse_down = false
+
+
+#better drag
+var dragging_body : RigidBody3D = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -52,15 +66,51 @@ func _physics_process(_delta):
 		var query = PhysicsRayQueryParameters3D.create(origin, end)
 		var result = space_state.intersect_ray(query)
 		
-		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so pea o local_pos e manda o sinal
+		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so grava o local_pos e manda o sinal
+		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var collider = result.collider
 			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
+			#LOCAL POS
 			if result.collider.is_in_group("papel"):
 				var local_pos = result.collider.to_local(result.position)
+				var is_shift_pressed = Input.is_key_pressed(KEY_SHIFT)
+			
+				if is_shift_pressed == true && ponto_a != null :
+					
+					var passos = max(int(ponto_a.distance_to(local_pos) / 0.005), 1)
+					for i in range(passos + 1):
+						collider._riscar(ponto_a.lerp(local_pos, float(i) / float(passos)))
 				
+				else:
+					pass
+					
+				#se for o primeiro clique inicializamos a posicao anterior
+				if last_local_pos == null:
+					last_local_pos = local_pos
+				var diff = local_pos - last_local_pos
+				var dist_sq = diff.length_squared()
+				
+				
+				#se o rato mexeu o suficiente
+				if dist_sq > 0.00001:
+					var distancia = sqrt(dist_sq) #
+					var passos = clamp(int(distancia / 0.005), 1, 50)
+					
+					for i in range(passos + 1):
+						var t = float(i) / float(passos)
+						var ponto_intermedio = last_local_pos.lerp(local_pos, t)
+						collider._riscar(ponto_intermedio)
+					last_local_pos = local_pos
+				else:
 				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
-				collider._riscar(local_pos)
+					ponto_a = local_pos
+					collider._riscar(local_pos)
+			
+		else:
+			last_local_pos = null
+			shift_start_pos = null
+			mouse_down = false
 				
 	#Isto checka se o lapis é falso e se nao a aniamcao a decorrer e faz o mesmo que em cima mas desta vez é falso. Vou fazer aqui a logica para dar drag.
 	if lapis == false and animacao_a_decorrer == false:
@@ -74,11 +124,35 @@ func _physics_process(_delta):
 		var result = space_state.intersect_ray(query)
 		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			#ALERT #BUG
 			var collider = result.collider
 			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
-			if result.collider.is_in_group("draggable"):
-				var parent_drag = collider.get_parent() 
-				parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
+			#print("Hit: ", result.collider.name, " | Tipo: ", result.collider.get_class(), " | Grupos: ", result.collider.get_groups())
+			if result.collider.is_in_group("draggable") && result.collider is RigidBody3D && dragging_body == null:
+				dragging_body = result.collider as RigidBody3D
+				dragging_body.linear_velocity.y = 2
+			
+			
+			if dragging_body != null and result:
+				print("Estao me a clicar")
+				var alvo: Vector3 = result.position
+				var direcao: Vector3 = alvo - result.collider.global_position
+				dragging_body.linear_velocity.x = direcao.x * 10 
+				dragging_body.linear_velocity.z = direcao.z * 10 
+				dragging_body.gravity_scale =1
+				dragging_body.linear_velocity.y = move_toward(dragging_body.linear_velocity.y, 0.0, 5.0 * get_physics_process_delta_time())
+		
+			else:
+				if dragging_body !=  null:
+					dragging_body.gravity_scale = 1
+					dragging_body = null
+			
+				
+				
+				
+				#isto era dava overwrite na global position, para um melhor efeito estou a usar o rigidbody e agora tenho de trabalhar com forcas fisicas
+				#var parent_drag = collider.get_parent() 
+				#parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
 			
 				
 				
@@ -152,7 +226,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 			print("criei um boletim")
 			active_boletim = boletim_scene.instantiate()
 			#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count
-			active_boletim.player = self
+			active_boletim.get_child(1).player = self
 			get_parent().add_child(active_boletim) 
 			active_boletim.global_position = Vector3(0, -0.332, -1.688)
 			#voltamos a dizer que o lost_life é falso para que o player possa criar mais jornais

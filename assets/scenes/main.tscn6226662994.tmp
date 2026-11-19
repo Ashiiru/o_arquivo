@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://daoa1j5ie1f55"]
+
+[ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+
+[sub_resource type="GDScript" id="GDScript_mr7gh"]
+script/source = "extends Node3D
+#variavel que controla o numero de dias
+var day = 1
+
+#journal instance manager - Variaveis que controlam qual o jornal que está a dar display
+var journal_manager = [1,2,3,4,5]
+var journal_assigned : int 
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+func _process(float) ->void:
+	#print(journal_manager.pick_random())
+	pass
+#Eu ja nem sei se tou a usar isto
+#https://docs.godsotengine.org/en/stable/classes/class_array.html#class-array-method-shuffle
+"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
+
+[node name="main" type="Node3D"]
+script = SubResource("GDScript_mr7gh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
+script = ExtResource("1_cuqsr")
+
+[node name="Lapis" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.19978677, 0.009232982, 0, -0.009232982, 0.19978677, 0.6596577, -0.20628953, -2.193428)
+mesh = SubResource("CapsuleMesh_xr2c4")
+
+[node name="Lapis Static Body" type="StaticBody3D" parent="Lapis"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lapis/Lapis Static Body"]
+shape = SubResource("CapsuleShape3D_cuqsr")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627647)
+
+[node name="mesa" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="mesa2" type="MeshInstance3D" parent="."]
+transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
+mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.9381703, -0.2871191, -1.3768821)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_Send_Journals"]
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_Send_Journals"]
+mesh = SubResource("BoxMesh_dfgan")
+skeleton = NodePath("../..")
+
+[node name="Botao_More_Journals" type="StaticBody3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.8309308, -0.2871191, -1.3768821)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_More_Journals"]
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_More_Journals"]
+mesh = SubResource("BoxMesh_dfgan")
+skeleton = NodePath("../..")
+
+[connection signal="input_event" from="Lapis/Lapis Static Body" to="Camera3D" method="_on_papel_click"]
+[connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]

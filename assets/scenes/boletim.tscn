@@ -10,7 +10,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_t20xn"]
 size = Vector3(0.725, 0.515, 0.01)
 
-[node name="Boletim" type="Sprite3D"]
+[node name="Boletim_RigBody" type="RigidBody3D" groups=["draggable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_t20xn")
+
+[node name="Boletim" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 flip_v = true
 pixel_size = 0.001
@@ -20,8 +26,3 @@ carimbo_1 = ExtResource("3_3ra5s")
 carimbo_2 = ExtResource("4_5nipb")
 carimbo_3 = ExtResource("5_th3v2")
 carimbo_4 = ExtResource("6_f5j8k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["draggable"]]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("BoxShape3D_t20xn")

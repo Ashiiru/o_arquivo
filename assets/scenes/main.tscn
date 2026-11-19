@@ -1,7 +1,26 @@
-[gd_scene load_steps=8 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=9 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
-[ext_resource type="Script" uid="uid://c3y3y263jxdfl" path="res://assets/scripts/game_manager.gd" id="1_kpi06"]
+
+[sub_resource type="GDScript" id="GDScript_mr7gh"]
+script/source = "extends Node3D
+#variavel que controla o numero de dias
+var day = 1
+
+#journal instance manager - Variaveis que controlam qual o jornal que está a dar display
+var journal_manager = [1,2,3,4,5]
+var journal_assigned : int 
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+func _process(float) ->void:
+	#print(journal_manager.pick_random())
+	pass
+#Eu ja nem sei se tou a usar isto
+#https://docs.godsotengine.org/en/stable/classes/class_array.html#class-array-method-shuffle
+"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
 
@@ -9,17 +28,18 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_mr7gh"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
 
 [node name="main" type="Node3D"]
-script = ExtResource("1_kpi06")
+script = SubResource("GDScript_mr7gh")
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("game_manager")]
+[node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
 script = ExtResource("1_cuqsr")
-game_manager = NodePath("..")
 
 [node name="Lapis" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.2, 0, 0, 0, 0.19978677, 0.009232982, 0, -0.009232982, 0.19978677, 0.6596577, -0.20628953, -2.193428)
@@ -36,6 +56,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627
 [node name="mesa" type="MeshInstance3D" parent="."]
 transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
 mesh = SubResource("BoxMesh_xr2c4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="mesa"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mesa/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+shape = SubResource("BoxShape3D_mr7gh")
 
 [node name="mesa2" type="MeshInstance3D" parent="."]
 transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
