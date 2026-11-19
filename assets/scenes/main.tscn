@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=11 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 
@@ -35,6 +35,10 @@ func _process(float) ->void:
 [sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfgan"]
+size = Vector3(0.001, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sfrgt"]
+size = Vector3(0.001, 1, 2.455)
 
 [node name="main" type="Node3D"]
 script = SubResource("GDScript_mr7gh")
@@ -92,17 +96,30 @@ skeleton = NodePath("../..")
 
 [node name="desk_bounds" type="Node3D" parent="."]
 
-[node name="desk_left" type="StaticBody3D" parent="desk_bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7362665, 0, -1.8630713)
+[node name="desk_left2" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8156575, 0, -1.8572001)
+collision_layer = 2
+input_ray_pickable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left"]
-transform = Transform3D(0.01, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0, 0)
 shape = SubResource("BoxShape3D_dfgan")
 
-[node name="desk_left" type="StaticBody3D" parent="desk_bounds/desk_left"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.551924, 0, 0.0058711767)
+[node name="desk_left3" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -0.8688446)
+collision_layer = 2
+input_ray_pickable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left/desk_left"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0.07272637, 0)
+shape = SubResource("BoxShape3D_sfrgt")
+
+[node name="desk_left" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7362665, 0, -1.8630713)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0)
 shape = SubResource("BoxShape3D_dfgan")
 

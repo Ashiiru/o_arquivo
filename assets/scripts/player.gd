@@ -121,7 +121,9 @@ func _physics_process(_delta):
 		
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(origin, end)
+		query.collision_mask = 1
 		var result = space_state.intersect_ray(query)
+		
 		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			#ALERT #BUG
