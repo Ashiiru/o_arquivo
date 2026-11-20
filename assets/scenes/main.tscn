@@ -44,7 +44,7 @@ size = Vector3(0.001, 1, 2.455)
 script = SubResource("GDScript_mr7gh")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.674)
+transform = Transform3D(1, 0, 0, 0, 0.9783359, 0.20702387, 0, -0.20702387, 0.9783359, 0, 0.32518893, -0.674)
 script = ExtResource("1_cuqsr")
 
 [node name="Lapis" type="MeshInstance3D" parent="."]
@@ -106,11 +106,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0, 0)
 shape = SubResource("BoxShape3D_dfgan")
 
 [node name="desk_left3" type="StaticBody3D" parent="desk_bounds"]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -0.8688446)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -0.7278274)
 collision_layer = 2
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45991933, 0.07272637, 3.7252903e-09)
+shape = SubResource("BoxShape3D_sfrgt")
+
+[node name="desk_left4" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -1.8037435)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0.07272637, 0)
 shape = SubResource("BoxShape3D_sfrgt")
 

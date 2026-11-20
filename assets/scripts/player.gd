@@ -137,28 +137,47 @@ func _physics_process(_delta):
 			
 			if dragging_body != null and result:
 				print("Estao me a clicar")
+	
 				var alvo: Vector3 = result.position
 				var direcao: Vector3 = alvo - result.collider.global_position
 				dragging_body.linear_velocity.x = direcao.x * 10 
 				dragging_body.linear_velocity.z = direcao.z * 10 
 				
+				var target_y := -0.252 #-0.252
+				var height_error := target_y - dragging_body.transform.origin.y
+				dragging_body.linear_velocity.y = height_error * 12.0
+				
 		
-			else:
-				if dragging_body !=  null:
-					dragging_body.gravity_scale = 1
-					dragging_body = null
+	
+				dragging_body.gravity_scale = 0
+				_set_ignore_boletins(dragging_body, true)
+				
+	
+				
+func _input(event):
+	if event is InputEventMouseButton and dragging_body != null:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			print("o botao foi largado")
+			dragging_body.gravity_scale = 0.2
+			_set_ignore_boletins(dragging_body, false)
+			dragging_body = null
 			
-				
-				
-				
+			
 				#isto era dava overwrite na global position, para um melhor efeito estou a usar o rigidbody e agora tenho de trabalhar com forcas fisicas
 				#var parent_drag = collider.get_parent() 
 				#parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
 			
+
 				
-				
-				
-	
+func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
+	for b in get_tree().get_nodes_in_group("draggable"):
+		if b != body and b is RigidBody3D:
+			if ignore:
+				body.add_collision_exception_with(b)
+			else:
+				body.remove_collision_exception_with(b)			
+				print("Removeu excecao entre: ", body.name, " e ", b.name)
+
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL nao sei porque dei o nome de on_papel_click_devia ser on_journal_c
 func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -170,8 +189,8 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 	if lapis == true:
 		animacao_a_decorrer = true
 		var AnimCameraTop = create_tween()
-		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 1.0)
-		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-90,0 ,0), 1.0)
+		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 0)
+		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0)
 		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 		await AnimCameraTop.finished
 		animacao_a_decorrer = false
@@ -180,8 +199,8 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 		
 	if lapis == false:
 		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0 ,-0.674) , 1.0)
-		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(0,0,0), 1.0)
+		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0 ,-0.674) , 0)
+		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(0,0,0), 0)
 	
 	
 
