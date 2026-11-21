@@ -39,6 +39,7 @@ var mouse_down = false
 
 #better drag
 var dragging_body : RigidBody3D = null
+var added_clolision : bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -143,7 +144,7 @@ func _physics_process(_delta):
 				dragging_body.linear_velocity.x = direcao.x * 10 
 				dragging_body.linear_velocity.z = direcao.z * 10 
 				
-				var target_y := -0.252 #-0.252
+				var target_y := -0.152 #-0.252
 				var height_error := target_y - dragging_body.transform.origin.y
 				dragging_body.linear_velocity.y = height_error * 12.0
 				
@@ -170,13 +171,21 @@ func _input(event):
 
 				
 func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
-	for b in get_tree().get_nodes_in_group("draggable"):
-		if b != body and b is RigidBody3D:
+	
 			if ignore:
-				body.add_collision_exception_with(b)
+				if added_clolision == true:
+					for b in get_tree().get_nodes_in_group("draggable"):
+						if b != body and b is RigidBody3D:
+							body.add_collision_exception_with(b)
+							b.sleeping = false
+							print("Adicionou excecao entre: ", body.name, " e ", b.name)
+					added_clolision = false
 			else:
-				body.remove_collision_exception_with(b)			
-				print("Removeu excecao entre: ", body.name, " e ", b.name)
+				for b in get_tree().get_nodes_in_group("draggable"):
+					if b != body and b is RigidBody3D:
+						body.remove_collision_exception_with(b)			
+						print("Removeu excecao entre: ", body.name, " e ", b.name)
+				added_clolision = true
 
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL nao sei porque dei o nome de on_papel_click_devia ser on_journal_c
@@ -187,10 +196,11 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 		
 	
 	if lapis == true:
+		#top view
 		animacao_a_decorrer = true
 		var AnimCameraTop = create_tween()
-		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 0)
-		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0)
+		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 0.5)
+		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0.5)
 		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 		await AnimCameraTop.finished
 		animacao_a_decorrer = false
@@ -198,9 +208,10 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 		
 		
 	if lapis == false:
+		#posicao inicial 
 		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0 ,-0.674) , 0)
-		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(0,0,0), 0)
+		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.325 ,-0.674) , 0.5)
+		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.5)
 	
 	
 
@@ -228,7 +239,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				active_journal.player = self
 				get_parent().add_child(active_journal)
 				active_journal.global_position = Vector3(0, -0.322, -1.772)
-				is_journal_in_scene == true
+				is_journal_in_scene = true
 				journal_instantiated += 1
 			else:
 				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI

@@ -40,9 +40,12 @@ var tex_width = self.texture.get_width()  #de momento é 512
 var tex_height = self.texture.get_height() #de momento é 716
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pass
 	
-	
-	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func init_journal():
+		
 	print("jouranl assigned : ", player.journal_assigned )
 	#TODO
 	match player.day:
@@ -97,7 +100,8 @@ func _ready() -> void:
 	
 	
 	texture.update(initial_img)
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	
+	
 func _process(_delta: float) -> void:
 	pass
 
@@ -159,7 +163,7 @@ func _check_correction():
 		print("faltou_pintar!")
 		player.lost_life_missing()
 	player.is_journal_in_scene = false
-	queue_free()
+	get_parent().queue_free()
 	
 
 	print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
