@@ -137,7 +137,7 @@ func _physics_process(_delta):
 			
 			
 			if dragging_body != null and result:
-				print("Estao me a clicar")
+				#print("Estao me a clicar", dragging_body)
 	
 				var alvo: Vector3 = result.position
 				var direcao: Vector3 = alvo - result.collider.global_position
