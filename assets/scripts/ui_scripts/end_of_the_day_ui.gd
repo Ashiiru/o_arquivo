@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var label_daily_comment : Label = $Control/VBoxContainer/daily_comment
 @onready var button_continue : Button = $Control/VBoxContainer/Button
 
+
+
 # Called when the node enters the scene tree for the first time.
 
 
@@ -15,14 +17,18 @@ func daily_update() -> void:
 	self.visible = true
 	day_label.text = "Dia %d completo" % player.day
 	label_corrected_journals.text = "Jornais corrigidos corretamente: %d" % player.day
-	label_excessive_correction.text = "Jornais com correção excessiva: %d" % player.day
-	label_excessive_correction.text = "Jornais com correção negligente: %d" % player.day
-	label_daily_comment.text = "%s" % player.day
+	label_excessive_correction.text = "Jornais com correção excessiva: %d" % player.excessive_correction_daily
+	label_negligent_correction.text = "Jornais com correção em falta: %d" % player.negligent_correction_daily
+	label_daily_comment.text = "O partido está satisfeito." #%S é o valor para atribuir uma string
+	button_continue.disabled = false
 	
-#if button_continue.pressed:
-	#print("fui clicado")
-	#player.day += 1
-	#self visible = false
+func _continue_button_pressed() -> void:
+	print("fui clicado")
+	player.excessive_correction_daily = 0
+	player.negligent_correction_daily = 0
+	player.day += 1
+	self.visible = false
+	button_continue.disabled = true
 	
 	
 	

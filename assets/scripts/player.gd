@@ -12,7 +12,8 @@ var wrong_count = 5
 
 #sistema diario ref
 @onready var daily_update_menu : CanvasLayer = $"../daily_update"
-
+var excessive_correction_daily : int = 0
+var negligent_correction_daily : int = 0
 #jornal ref
 
 var journal_scene : PackedScene = preload("res://assets/scenes/jornal.tscn")
@@ -225,9 +226,12 @@ func lost_life_wrong():
 	lost_life = true
 	wrong_count -= 1
 	print("perdeste uma vida agora estás com", wrong_count)
+	excessive_correction_daily += 1
 	
 func lost_life_missing():
+	negligent_correction_daily += 1
 	lost_life = true
+	
 	missing_count -= 1
 	print("faltou pintar mais azul, perdeste uma vida agora tens ", missing_count)
 	
