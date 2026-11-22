@@ -1,0 +1,30 @@
+extends CanvasLayer
+
+@onready var player: Camera3D = $"../Camera3D"
+@onready var day_label : Label = $Control/VBoxContainer/Label_dia
+@onready var label_corrected_journals : Label = $Control/VBoxContainer/JC_CC
+@onready var label_excessive_correction : Label = $Control/VBoxContainer/JC_E
+@onready var label_negligent_correction : Label = $Control/VBoxContainer/JC_N
+@onready var label_daily_comment : Label = $Control/VBoxContainer/daily_comment
+@onready var button_continue : Button = $Control/VBoxContainer/Button
+
+# Called when the node enters the scene tree for the first time.
+
+
+func daily_update() -> void:
+	self.visible = true
+	day_label.text = "Dia %d completo" % player.day
+	label_corrected_journals.text = "Jornais corrigidos corretamente: %d" % player.day
+	label_excessive_correction.text = "Jornais com correção excessiva: %d" % player.day
+	label_excessive_correction.text = "Jornais com correção negligente: %d" % player.day
+	label_daily_comment.text = "%s" % player.day
+	
+#if button_continue.pressed:
+	#print("fui clicado")
+	#player.day += 1
+	#self visible = false
+	
+	
+	
+#se tiver mais de um valor para inserir torna-se um array! Dia %d — Jornais: %d" % [day, total]
+#%d é de decimal, sao numeros inteiros arredondados

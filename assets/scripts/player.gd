@@ -9,6 +9,10 @@ var lost_life = false
 var missing_count = 5
 var wrong_count = 5
 
+
+#sistema diario ref
+@onready var daily_update_menu : CanvasLayer = $"../daily_update"
+
 #jornal ref
 
 var journal_scene : PackedScene = preload("res://assets/scenes/jornal.tscn")
@@ -41,13 +45,14 @@ var mouse_down = false
 var dragging_body : RigidBody3D = null
 var added_clolision : bool = true
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 	print(wrong_count)
 	print(missing_count)
 	
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
@@ -242,11 +247,12 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				is_journal_in_scene = true
 				journal_instantiated += 1
 			else:
+				daily_update_menu.daily_update()
 				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI
 				#TODO: matar todas as instantiated childs depois de ui ter aparecido
 				
 				print("Acabaram-se os jornais para hoje")
-				day += 1
+				
 			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
 			
 			#get parent vai buscar a root e adicionar o active_journal instanciado como child!
