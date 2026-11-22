@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=13 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="Script" uid="uid://comn00gjog1me" path="res://assets/scripts/ui_scripts/end_of_the_day_ui.gd" id="2_kpi06"]
+[ext_resource type="PackedScene" uid="uid://bon1g4bkwe02k" path="res://assets/modelos 3d/propsarquivo.fbx" id="3_dfgan"]
 
 [sub_resource type="GDScript" id="GDScript_mr7gh"]
 script/source = "extends Node3D
@@ -198,8 +199,13 @@ layout_mode = 2
 disabled = true
 text = "Continuar"
 
+[node name="propsarquivo" parent="." instance=ExtResource("3_dfgan")]
+transform = Transform3D(-0.21706396, 0, -0.0027967244, 0, 0.18402033, 0, 0.0024891607, 0, -0.24388519, -0.08187035, -1.0165558, -1.980201)
+
 [connection signal="input_event" from="Lapis/Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
-[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
+[connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Button" to="daily_update" method="_continue_button_pressed"]
+
+[editable path="propsarquivo"]
