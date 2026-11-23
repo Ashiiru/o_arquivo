@@ -16,7 +16,7 @@ extends CanvasLayer
 func daily_update() -> void:
 	self.visible = true
 	day_label.text = "Dia %d completo" % player.day
-	label_corrected_journals.text = "Jornais corrigidos corretamente: %d" % player.day
+	label_corrected_journals.text = "Jornais corrigidos corretamente: %d" % player.well_correction_daily
 	label_excessive_correction.text = "Jornais com correção excessiva: %d" % player.excessive_correction_daily
 	label_negligent_correction.text = "Jornais com correção em falta: %d" % player.negligent_correction_daily
 	label_daily_comment.text = "O partido está satisfeito." #%S é o valor para atribuir uma string
@@ -26,9 +26,11 @@ func _continue_button_pressed() -> void:
 	print("fui clicado")
 	player.excessive_correction_daily = 0
 	player.negligent_correction_daily = 0
+	player.well_correction_daily = 0
 	player.day += 1
 	self.visible = false
 	button_continue.disabled = true
+	player.journal_manager = [1,2,3,4,5]
 	
 	
 	

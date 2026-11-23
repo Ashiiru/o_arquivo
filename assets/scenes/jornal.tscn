@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://db4awm2h8hy77"]
+[gd_scene load_steps=35 format=3 uid="uid://db4awm2h8hy77"]
 
 [ext_resource type="Script" uid="uid://cmoslesl617cx" path="res://assets/scripts/jornal_rigid.gd" id="1_2x3fg"]
 [ext_resource type="Texture2D" uid="uid://ip8v47qcksoa" path="res://assets/texturas/jornais/jornal_1.png" id="1_gso4i"]
@@ -13,6 +13,26 @@
 [ext_resource type="Texture2D" uid="uid://brrf3j07ff3vq" path="res://assets/texturas/jornais/jornal_4_corrigido.png" id="9_s2j1r"]
 [ext_resource type="Texture2D" uid="uid://i5qqx6bsnijd" path="res://assets/texturas/jornais/jornal_5.png" id="10_ki6i8"]
 [ext_resource type="Texture2D" uid="uid://bwv0tit56gcef" path="res://assets/texturas/jornais/jornal_5_corrigido.png" id="11_foen2"]
+[ext_resource type="Texture2D" uid="uid://baj3megp46mv" path="res://assets/texturas/jornais/dia2/jornal_6.png" id="13_s2j1r"]
+[ext_resource type="Texture2D" uid="uid://dx8xs5ro1rf2u" path="res://assets/texturas/jornais/dia2/jornal_6_corrigido.png" id="14_ki6i8"]
+[ext_resource type="Texture2D" uid="uid://bhoylmlbvmj2h" path="res://assets/texturas/jornais/dia2/jornal_7.png" id="15_sg8j8"]
+[ext_resource type="Texture2D" uid="uid://de8kuxc87y4xk" path="res://assets/texturas/jornais/dia2/jornal_7_corrigido.png" id="16_vo15v"]
+[ext_resource type="Texture2D" uid="uid://fpkfarbo0bxh" path="res://assets/texturas/jornais/dia2/jornal_8.png" id="17_iis8t"]
+[ext_resource type="Texture2D" uid="uid://bkbsvjlmnxfxt" path="res://assets/texturas/jornais/dia2/jornal_8_corrigido.png" id="18_sbs00"]
+[ext_resource type="Texture2D" uid="uid://wmojh617mxlk" path="res://assets/texturas/jornais/dia2/jornal_9.png" id="19_sbs00"]
+[ext_resource type="Texture2D" uid="uid://cikvrqtxie6g6" path="res://assets/texturas/jornais/dia2/jornal_9_corrigido.png" id="20_2iqqa"]
+[ext_resource type="Texture2D" uid="uid://d6mqfny23gi5" path="res://assets/texturas/jornais/dia2/jornal_10.png" id="21_j30x7"]
+[ext_resource type="Texture2D" uid="uid://byiuyeuhmoa6p" path="res://assets/texturas/jornais/dia2/jonral_10_corrigido.png" id="22_2iqqa"]
+[ext_resource type="Texture2D" uid="uid://c4wixt0j173sc" path="res://assets/texturas/jornais/dia3/jornal_11.png" id="23_4i7bf"]
+[ext_resource type="Texture2D" uid="uid://bgwd658mi6uci" path="res://assets/texturas/jornais/dia3/jornal_11_corrigido.png" id="24_vvq3f"]
+[ext_resource type="Texture2D" uid="uid://cdb12mgo6tpg2" path="res://assets/texturas/jornais/dia3/jornal_12.png" id="25_nsyj1"]
+[ext_resource type="Texture2D" uid="uid://c8eq1jpi2hljg" path="res://assets/texturas/jornais/dia3/jornal_12_corrigido.png" id="26_g2cv4"]
+[ext_resource type="Texture2D" uid="uid://nv2gpd88hl8r" path="res://assets/texturas/jornais/dia3/jornal_13.png" id="27_7rw4r"]
+[ext_resource type="Texture2D" uid="uid://cjrij6u6g3e27" path="res://assets/texturas/jornais/dia3/jornal_13_corrigido.png" id="28_cff5b"]
+[ext_resource type="Texture2D" uid="uid://dsoo1dprir8qp" path="res://assets/texturas/jornais/dia3/jornal_14.png" id="29_4stnd"]
+[ext_resource type="Texture2D" uid="uid://b77ogy2copefy" path="res://assets/texturas/jornais/dia3/jornal_14_corrigido.png" id="30_t7dji"]
+[ext_resource type="Texture2D" uid="uid://sxkfg8n2m2ug" path="res://assets/texturas/jornais/dia3/jornal_15.png" id="31_ltqjg"]
+[ext_resource type="Texture2D" uid="uid://bweadg06c2y2h" path="res://assets/texturas/jornais/dia3/jornal_15_corrigido.png" id="32_8i6kr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l71g2"]
 size = Vector3(0.512, 0.716, 0.01)
@@ -42,6 +62,26 @@ journal_texture_4 = ExtResource("8_cld26")
 journal_texture_4_correction = ExtResource("9_s2j1r")
 journal_texture_5 = ExtResource("10_ki6i8")
 journal_texture_5_correction = ExtResource("11_foen2")
+journal_texture_6 = ExtResource("13_s2j1r")
+journal_texture_6_correction = ExtResource("14_ki6i8")
+journal_texture_7 = ExtResource("15_sg8j8")
+journal_texture_7_correction = ExtResource("16_vo15v")
+journal_texture_8 = ExtResource("17_iis8t")
+journal_texture_8_correction = ExtResource("18_sbs00")
+journal_texture_9 = ExtResource("19_sbs00")
+journal_texture_9_correction = ExtResource("20_2iqqa")
+journal_texture_10 = ExtResource("21_j30x7")
+journal_texture_10_correction = ExtResource("22_2iqqa")
+journal_texture_11 = ExtResource("23_4i7bf")
+journal_texture_11_correction = ExtResource("24_vvq3f")
+journal_texture_12 = ExtResource("25_nsyj1")
+journal_texture_12_correction = ExtResource("26_g2cv4")
+journal_texture_13 = ExtResource("27_7rw4r")
+journal_texture_13_correction = ExtResource("28_cff5b")
+journal_texture_14 = ExtResource("29_4stnd")
+journal_texture_14_correction = ExtResource("30_t7dji")
+journal_texture_15 = ExtResource("31_ltqjg")
+journal_texture_15_correction = ExtResource("32_8i6kr")
 
 [node name="JournalStaticBody" type="StaticBody3D" parent="jornal" groups=["papel"]]
 collision_layer = 256

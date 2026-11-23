@@ -14,6 +14,7 @@ var wrong_count = 5
 @onready var daily_update_menu : CanvasLayer = $"../daily_update"
 var excessive_correction_daily : int = 0
 var negligent_correction_daily : int = 0
+var well_correction_daily : int = 0
 #jornal ref
 
 var journal_scene : PackedScene = preload("res://assets/scenes/jornal.tscn")
@@ -164,7 +165,7 @@ func _physics_process(_delta):
 func _input(event):
 	if event is InputEventMouseButton and dragging_body != null:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			print("o botao foi largado")
+			#print("o botao foi largado")
 			dragging_body.gravity_scale = 0.2
 			_set_ignore_boletins(dragging_body, false)
 			dragging_body = null
@@ -184,13 +185,13 @@ func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
 						if b != body and b is RigidBody3D:
 							body.add_collision_exception_with(b)
 							b.sleeping = false
-							print("Adicionou excecao entre: ", body.name, " e ", b.name)
+							#print("Adicionou excecao entre: ", body.name, " e ", b.name)
 					added_clolision = false
 			else:
 				for b in get_tree().get_nodes_in_group("draggable"):
 					if b != body and b is RigidBody3D:
 						body.remove_collision_exception_with(b)			
-						print("Removeu excecao entre: ", body.name, " e ", b.name)
+						#print("Removeu excecao entre: ", body.name, " e ", b.name)
 				added_clolision = true
 
 	
@@ -226,14 +227,18 @@ func lost_life_wrong():
 	lost_life = true
 	wrong_count -= 1
 	print("perdeste uma vida agora estás com", wrong_count)
-	excessive_correction_daily += 1
+	
 	
 func lost_life_missing():
-	negligent_correction_daily += 1
+	
 	lost_life = true
 	
 	missing_count -= 1
 	print("faltou pintar mais azul, perdeste uma vida agora tens ", missing_count)
+	
+func journal_well_done():
+	lost_life = false
+	print("Corrigieste o jornal corretamente!")
 	
 	
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
@@ -247,7 +252,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				active_journal = journal_scene.instantiate()
 				active_journal.player = self
 				get_parent().add_child(active_journal)
-				active_journal.global_position = Vector3(-1.758, 0.344, -2.199)
+				active_journal.global_position = Vector3(-1.758, 0.244, -2.199)
 				is_journal_in_scene = true
 				journal_instantiated += 1
 			else:

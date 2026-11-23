@@ -28,6 +28,38 @@ var initial_img : Image
 
 #JORNAIS DO DIA 2
 
+@export var journal_texture_6 : Texture2D
+@export var journal_texture_6_correction : Texture2D
+
+@export var journal_texture_7 : Texture2D
+@export var journal_texture_7_correction : Texture2D
+
+@export var journal_texture_8 : Texture2D
+@export var journal_texture_8_correction : Texture2D
+
+@export var journal_texture_9 : Texture2D
+@export var journal_texture_9_correction : Texture2D
+
+@export var journal_texture_10 : Texture2D
+@export var journal_texture_10_correction : Texture2D
+
+#JORNAIS DIA 3
+@export var journal_texture_11 : Texture2D
+@export var journal_texture_11_correction : Texture2D
+
+@export var journal_texture_12 : Texture2D
+@export var journal_texture_12_correction : Texture2D
+
+@export var journal_texture_13 : Texture2D
+@export var journal_texture_13_correction : Texture2D
+
+@export var journal_texture_14 : Texture2D
+@export var journal_texture_14_correction : Texture2D
+
+@export var journal_texture_15 : Texture2D
+@export var journal_texture_15_correction : Texture2D
+
+
 var selected_journal_texture
 var selected_correction_texture
 
@@ -69,20 +101,20 @@ func init_journal():
 		2:	
 			match player.journal_assigned :
 				1:
-					selected_journal_texture = journal_texture
-					selected_correction_texture = journal_texture_correction
+					selected_journal_texture = journal_texture_6
+					selected_correction_texture = journal_texture_6_correction
 				2:
-					selected_journal_texture = journal_texture_2
-					selected_correction_texture = journal_texture_2_correction
+					selected_journal_texture = journal_texture_7
+					selected_correction_texture = journal_texture_7_correction
 				3:
-					selected_journal_texture = journal_texture_3
-					selected_correction_texture = journal_texture_3_correction
+					selected_journal_texture = journal_texture_8
+					selected_correction_texture = journal_texture_8_correction
 				4:
-					selected_journal_texture = journal_texture_4
-					selected_correction_texture = journal_texture_4_correction
+					selected_journal_texture = journal_texture_9
+					selected_correction_texture = journal_texture_9_correction
 				5:
-					selected_journal_texture = journal_texture_5
-					selected_correction_texture = journal_texture_5_correction
+					selected_journal_texture = journal_texture_10
+					selected_correction_texture = journal_texture_10_correction
 			
 			
 			
@@ -134,44 +166,58 @@ func _riscar_no_sprite(local_pos: Vector3):
 	
 
 func _check_correction():
-
-	var corrected_img : Image = selected_correction_texture.get_image()
-	var wrong_paint = 0
-	var missing_paint = 0
-	var total_blue_pixels = 0
-	for x in range(tex_width):
-		for y in range(tex_height):
-			var original = initial_img.get_pixel(x, y)
-			var corrected = corrected_img.get_pixel(x,y)
+	if player.missing_count <= 0 or player.missing_paint <= 0: #TODO #BUG
+		pass
+	else:
+		
+	
+		var corrected_img : Image = selected_correction_texture.get_image()
+		var wrong_paint = 0
+		var missing_paint = 0
+		var total_blue_pixels = 0
+		for x in range(tex_width):
+			for y in range(tex_height):
+				var original = initial_img.get_pixel(x, y)
+				var corrected = corrected_img.get_pixel(x,y)
 			
 			
-			if corrected == color_blue:
-				total_blue_pixels += 1
-			if original == color_blue  and corrected != color_blue:
-				wrong_paint += 1
+				if corrected == color_blue:
+					total_blue_pixels += 1
+				if original == color_blue  and corrected != color_blue:
+					wrong_paint += 1
 				
-			if original != color_blue and corrected == color_blue:
-				missing_paint += 1
+				if original != color_blue and corrected == color_blue:
+					missing_paint += 1
 	
 	#diz ao player que perdeu uma vida
-	var accepted_wrong_paint = total_blue_pixels * 2
-	var accepted_missing_paint = total_blue_pixels / 5
-	if wrong_paint > accepted_wrong_paint:
-		print("pintaste demais!")
-		player.lost_life_wrong()
-	if missing_paint > accepted_missing_paint:
-		print("faltou_pintar!")
-		player.lost_life_missing()
-	player.is_journal_in_scene = false
-	get_parent().queue_free()
+		var accepted_wrong_paint = total_blue_pixels * 2
+		var accepted_missing_paint = total_blue_pixels / 4
+		if wrong_paint > accepted_wrong_paint:
+			print("pintaste demais!")
+			player.excessive_correction_daily += 1
+
+			player.lost_life_wrong()
+		if missing_paint > accepted_missing_paint:
+			print("faltou_pintar!")
+		
+			player.negligent_correction_daily += 1
+			player.lost_life_missing()
+			player.is_journal_in_scene = false
+			get_parent().queue_free()
+	
+		else:
+			player.journal_well_done()
+			player.is_journal_in_scene = false
+			get_parent().queue_free()
+			player.well_correction_daily += 1
 	
 
-	print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
-	print("este é o numero de pixeis que o player pode falhar: ", accepted_missing_paint)
-	print("-------------------------------------")
-	print("Pintou errado: ", wrong_paint)
+		print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
+		print("este é o numero de pixeis que o player pode falhar: ", accepted_missing_paint)
+		print("-------------------------------------")
+		print("Pintou errado: ", wrong_paint)
 		
-	print("Faltou pintar: ", missing_paint)
+		print("Faltou pintar: ", missing_paint)
 		
 	
 	
