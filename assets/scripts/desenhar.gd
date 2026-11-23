@@ -3,7 +3,7 @@ var color_blue : Color = Color("#345a96")
 var initial_img : Image
 @export var brush_size : int = 3
 
-
+#referenciar o player
 #JORNAIS DO DIA 1!!!!
 #Texture 1
 @export var journal_texture : Texture2D
@@ -65,16 +65,17 @@ var selected_correction_texture
 
 #referencia para o player
 var player = null
-
+var canvas_loosing_screen : CanvasLayer = null
 
 
 var tex_width = self.texture.get_width()  #de momento é 512
 var tex_height = self.texture.get_height() #de momento é 716
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	assign_nodes_path()
 	
-
+func assign_nodes_path():
+	canvas_loosing_screen = $"../../LoosingScreen"
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func init_journal():
 		
@@ -166,8 +167,8 @@ func _riscar_no_sprite(local_pos: Vector3):
 	
 
 func _check_correction():
-	if player.missing_count <= 0 or player.missing_paint <= 0: #TODO #BUG
-		pass
+	if player.missing_count <= 0 or player.wrong_count <= 0: #TODO #BUG
+		canvas_loosing_screen.visible = true
 	else:
 		
 	
