@@ -26,7 +26,30 @@ var initial_img : Image
 @export var journal_texture_5_correction : Texture2D
 
 #JORNAIS DO DIA 2
+#Textura 6
+@export var journal_texture_6 : Texture2D
+@export var journal_texture_6_correction : Texture2D
 
+#Textura 7
+@export var journal_texture_7 : Texture2D
+@export var journal_texture_7_correction : Texture2D
+
+#Texture 8
+@export var journal_texture_8 : Texture2D
+@export var journal_texture_8_correction : Texture2D
+
+#Texture 9
+@export var journal_texture_9 : Texture2D
+@export var journal_texture_9_correction : Texture2D
+
+#Texture 10 #TODO TOU A ESPERA DE MAIS
+
+#JORNAIS DIA 3 #TODO #TOU A ESPERA DE MAIS 
+
+
+
+
+# Estas vars sao assigned consoate a var do player assigned_journal
 var selected_journal_texture
 var selected_correction_texture
 
@@ -65,18 +88,19 @@ func _ready() -> void:
 		2:	
 			match player.journal_assigned :
 				1:
-					selected_journal_texture = journal_texture
-					selected_correction_texture = journal_texture_correction
+					selected_journal_texture = journal_texture_6
+					selected_correction_texture = journal_texture_6_correction
 				2:
-					selected_journal_texture = journal_texture_2
-					selected_correction_texture = journal_texture_2_correction
+					selected_journal_texture = journal_texture_7
+					selected_correction_texture = journal_texture_7_correction
 				3:
-					selected_journal_texture = journal_texture_3
-					selected_correction_texture = journal_texture_3_correction
+					selected_journal_texture = journal_texture_8
+					selected_correction_texture = journal_texture_8_correction
 				4:
-					selected_journal_texture = journal_texture_4
-					selected_correction_texture = journal_texture_4_correction
-				5:
+					selected_journal_texture = journal_texture_9
+					selected_correction_texture = journal_texture_9_correction
+					
+				5:#TODO
 					selected_journal_texture = journal_texture_5
 					selected_correction_texture = journal_texture_5_correction
 			
@@ -104,7 +128,7 @@ func _riscar_no_sprite(local_pos: Vector3):
 
 		
 	#
-	
+	#CONVERTER VALORES PARA DESENHAR
 	
 	var pixel_size = self.pixel_size #de momento é 0.001
 	

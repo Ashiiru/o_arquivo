@@ -136,10 +136,11 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				active_journal.global_position = Vector3(0, -0.322, -1.772)
 				is_journal_in_scene == true
 				journal_instantiated += 1
-			else:
+			else: #quando o array fica vazio isto começa
 				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI
 				#TODO: matar todas as instantiated childs depois de ui ter aparecido
-				
+				# #TODO RESETAR ARRAY!
+				print("dia :", day)
 				print("Acabaram-se os jornais para hoje")
 				day += 1
 			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
