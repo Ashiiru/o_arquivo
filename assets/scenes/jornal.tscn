@@ -15,12 +15,13 @@
 [ext_resource type="Texture2D" uid="uid://bwv0tit56gcef" path="res://assets/texturas/jornais/jornal_5_corrigido.png" id="11_foen2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l71g2"]
-size = Vector3(0.512, 0.716, 0.04)
+size = Vector3(0.512, 0.716, 0.01)
 
 [node name="Jornal_rigidbody" type="RigidBody3D" groups=["draggable"]]
 collision_layer = 5
 collision_mask = 7
 axis_lock_angular_x = true
+axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_2x3fg")
 

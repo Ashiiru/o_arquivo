@@ -146,7 +146,7 @@ func _physics_process(_delta):
 				#print("Estao me a clicar", dragging_body)
 	
 				var alvo: Vector3 = result.position
-				var direcao: Vector3 = alvo - result.collider.global_position
+				var direcao: Vector3 = alvo - dragging_body.global_position
 				dragging_body.linear_velocity.x = direcao.x * 10 
 				dragging_body.linear_velocity.z = direcao.z * 10 
 				
@@ -247,7 +247,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				active_journal = journal_scene.instantiate()
 				active_journal.player = self
 				get_parent().add_child(active_journal)
-				active_journal.global_position = Vector3(0, -0.322, -1.772)
+				active_journal.global_position = Vector3(-1.758, 0.344, -2.199)
 				is_journal_in_scene = true
 				journal_instantiated += 1
 			else:

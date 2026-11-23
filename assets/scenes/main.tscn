@@ -1,8 +1,15 @@
-[gd_scene load_steps=13 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=27 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+[ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
 [ext_resource type="Script" uid="uid://comn00gjog1me" path="res://assets/scripts/ui_scripts/end_of_the_day_ui.gd" id="2_kpi06"]
-[ext_resource type="PackedScene" uid="uid://bon1g4bkwe02k" path="res://assets/modelos 3d/propsarquivo.fbx" id="3_dfgan"]
+[ext_resource type="ArrayMesh" uid="uid://b3762qdsigm8g" path="res://assets/modelos 3d/secretaria.res" id="3_sfrgt"]
+[ext_resource type="ArrayMesh" uid="uid://cudvia8388rhc" path="res://assets/modelos 3d/caneca.res" id="4_sfrgt"]
+[ext_resource type="ArrayMesh" uid="uid://cbmmugy0uwlqr" path="res://assets/modelos 3d/base_de_botao.res" id="4_vesw4"]
+[ext_resource type="Texture2D" uid="uid://cxusyxlip3aof" path="res://assets/modelos 3d/materials/desk/mesa_textura.png" id="5_48cn3"]
+[ext_resource type="ArrayMesh" uid="uid://nmjacnld6vga" path="res://assets/modelos 3d/Botao.res" id="5_xplbd"]
+[ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
+[ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
 
 [sub_resource type="GDScript" id="GDScript_mr7gh"]
 script/source = "extends Node3D
@@ -24,23 +31,52 @@ func _process(float) ->void:
 #https://docs.godsotengine.org/en/stable/classes/class_array.html#class-array-method-shuffle
 "
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_xr2c4"]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48cn3"]
+cull_mode = 2
+albedo_color = Color(0.101960786, 0.21568628, 0.3647059, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sfrgt"]
+radius = 0.1
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mr7gh"]
+size = Vector3(5.485, 1, 2.805)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ov4sg"]
+albedo_texture = ExtResource("5_48cn3")
 
 [sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mr7gh"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
+size = Vector3(2.075, 0.515, 2.14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dfgan"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vesw4"]
+radius = 0.6
+height = 2.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vesw4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfgan"]
-size = Vector3(0.001, 1, 1)
+size = Vector3(0.001, 0.975, 0.53)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sfrgt"]
 size = Vector3(0.001, 1, 2.455)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p5d64"]
+cull_mode = 2
+metallic = 0.45
+metallic_specular = 0.68
+roughness = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48cn3"]
+size = Vector3(0.86, 0.075, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ov4sg"]
+size = Vector3(0.86, 0.075, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p5d64"]
 
 [node name="main" type="Node3D"]
 script = SubResource("GDScript_mr7gh")
@@ -49,75 +85,113 @@ script = SubResource("GDScript_mr7gh")
 transform = Transform3D(1, 0, 0, 0, 0.9783359, 0.20702387, 0, -0.20702387, 0.9783359, 0, 0.32518893, -0.674)
 script = ExtResource("1_cuqsr")
 
-[node name="Lapis" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.2, 0, 0, 0, 0.19978677, 0.009232982, 0, -0.009232982, 0.19978677, 0.6596577, -0.20628953, -2.193428)
-mesh = SubResource("CapsuleMesh_xr2c4")
+[node name="Lapis Static Body" type="StaticBody3D" parent="."]
+transform = Transform3D(-0.18659313, -0.0033235438, 0.07191605, -2.4184146e-10, 0.1997867, 0.009232981, -0.071992815, 0.008614058, -0.18639418, 0.73923934, -0.24122187, -2.1686902)
 
-[node name="Lapis Static Body" type="StaticBody3D" parent="Lapis"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Lapis/Lapis Static Body"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lapis Static Body"]
+transform = Transform3D(1.0000001, 2.7939677e-09, -5.9604645e-08, 0, 0.9999997, -2.2351742e-08, 0, 0, 0.9999999, 0.17781305, -0.6929823, -0.10070419)
 shape = SubResource("CapsuleShape3D_cuqsr")
+
+[node name="Caneca" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D"]
+transform = Transform3D(295.89688, 49.44715, 3.9723022e-06, -2.2827225, 13.660035, 299.68024, 49.394417, -295.5814, 13.849463, -0.15707684, 0.41520107, -0.023171425)
+material_override = SubResource("StandardMaterial3D_48cn3")
+mesh = ExtResource("4_sfrgt")
+skeleton = NodePath("../../..")
+
+[node name="lapis" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D"]
+transform = Transform3D(-265.79434, -87.70245, -107.989296, -98.63791, 283.02597, 12.921099, 98.10185, 46.953976, -279.5915, -0.111454725, 0.6486306, 0.2449646)
+mesh = ExtResource("2_dfgan")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lapis Static Body"]
+transform = Transform3D(0.9549955, -0.2965972, 0.003675431, 0.2949944, 0.94839054, -0.11632359, 0.031015396, 0.112172574, 0.99320424, -0.048581123, 0.28936827, 0.20785046)
+shape = SubResource("CapsuleShape3D_sfrgt")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627647)
 
-[node name="mesa" type="MeshInstance3D" parent="."]
-transform = Transform3D(2.5281415, 0, 0, 0, 0.155, 0, 0, 0, 0.93, 0, -0.41043246, -1.7871773)
-mesh = SubResource("BoxMesh_xr2c4")
+[node name="Desk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.83775896, -1.7871773)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="mesa"]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mesa/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+[node name="Desk_collision" type="CollisionShape3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, -0.023655176, -0.04780346, -0.17024541)
 shape = SubResource("BoxShape3D_mr7gh")
 
-[node name="mesa2" type="MeshInstance3D" parent="."]
+[node name="Secretaria" type="MeshInstance3D" parent="Desk/Desk_collision"]
+transform = Transform3D(-80, 1.2079666e-05, 5.280188e-13, 0, -3.4969114e-06, 79.99999, 1.2079664e-05, 80.00001, 3.4969107e-06, 0.04133988, 0.084404945, 0.3033148)
+mesh = ExtResource("3_sfrgt")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_ov4sg")
+
+[node name="parede" type="MeshInstance3D" parent="."]
 transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
 mesh = SubResource("BoxMesh_xr2c4")
 
 [node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.9381703, -0.2871191, -1.3768821)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_Send_Journals"]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Botao_Send_Journals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0225716, -0.048654556, -0.4403553)
 shape = SubResource("BoxShape3D_kpi06")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_Send_Journals"]
-mesh = SubResource("BoxMesh_dfgan")
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Botao_Send_Journals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0225716, -0.10461378, -0.4403553)
+shape = SubResource("CapsuleShape3D_vesw4")
+
+[node name="Botao" type="MeshInstance3D" parent="Botao_Send_Journals/CollisionShape3D4"]
+transform = Transform3D(599.99994, 0, 0, 0, -2.622683e-05, 599.99994, 0, -599.99994, -2.622683e-05, 0.022043228, 0.33412337, -0.026932716)
+mesh = ExtResource("5_xplbd")
+skeleton = NodePath("../../..")
+
+[node name="BaseDeBotao2" type="MeshInstance3D" parent="Botao_Send_Journals"]
+transform = Transform3D(599.99994, 0, 0, 0, -2.622683e-05, 599.99994, 0, -599.99994, -2.622683e-05, -1.0005264, 0.22950959, -0.46728802)
+mesh = ExtResource("4_vesw4")
 skeleton = NodePath("../..")
 
 [node name="Botao_More_Journals" type="StaticBody3D" parent="."]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.8309308, -0.2871191, -1.3768821)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Botao_More_Journals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08865833, -0.048655033, -0.4403553)
 shape = SubResource("BoxShape3D_kpi06")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Botao_More_Journals"]
-mesh = SubResource("BoxMesh_dfgan")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Botao_More_Journals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08865833, -0.10461378, -0.4403553)
+shape = SubResource("CapsuleShape3D_vesw4")
+
+[node name="Botao" type="MeshInstance3D" parent="Botao_More_Journals/CollisionShape3D2"]
+transform = Transform3D(599.99994, 0, 0, 0, -2.622683e-05, 599.99994, 0, -599.99994, -2.622683e-05, 0.022043228, 0.33412337, -0.026932716)
+mesh = ExtResource("5_xplbd")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_vesw4")
+
+[node name="BaseDeBotao" type="MeshInstance3D" parent="Botao_More_Journals"]
+transform = Transform3D(599.99994, 0, 0, 0, -2.622683e-05, 599.99994, 0, -599.99994, -2.622683e-05, -0.066615105, 0.22950935, -0.46728802)
+mesh = ExtResource("4_vesw4")
 skeleton = NodePath("../..")
 
 [node name="desk_bounds" type="Node3D" parent="."]
 
-[node name="desk_left2" type="StaticBody3D" parent="desk_bounds"]
+[node name="desk_right" type="StaticBody3D" parent="desk_bounds"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8156575, 0, -1.8572001)
 collision_layer = 2
 input_ray_pickable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0, 0.38738728)
 shape = SubResource("BoxShape3D_dfgan")
 
-[node name="desk_left3" type="StaticBody3D" parent="desk_bounds"]
+[node name="desk_cameraa" type="StaticBody3D" parent="desk_bounds"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -0.7278274)
 collision_layer = 2
 input_ray_pickable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left3"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_cameraa"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45991933, 0.07272637, 3.7252903e-09)
 shape = SubResource("BoxShape3D_sfrgt")
 
 [node name="desk_left4" type="StaticBody3D" parent="desk_bounds"]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -1.8037435)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -2.2449715)
 collision_layer = 2
 input_ray_pickable = false
 
@@ -130,8 +204,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7362665, 0, -1.8630713)
 collision_layer = 2
 input_ray_pickable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0)
+[node name="desk_left" type="CollisionShape3D" parent="desk_bounds/desk_left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0.3873874)
 shape = SubResource("BoxShape3D_dfgan")
 
 [node name="daily_update" type="CanvasLayer" parent="."]
@@ -199,13 +273,46 @@ layout_mode = 2
 disabled = true
 text = "Continuar"
 
-[node name="propsarquivo" parent="." instance=ExtResource("3_dfgan")]
-transform = Transform3D(-0.21706396, 0, -0.0027967244, 0, 0.18402033, 0, 0.0024891607, 0, -0.24388519, -0.08187035, -1.0165558, -1.980201)
+[node name="Vent" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12192947, 0)
+collision_layer = 2
+input_ray_pickable = false
 
-[connection signal="input_event" from="Lapis/Lapis Static Body" to="Camera3D" method="_on_papel_click"]
+[node name="Node3D" type="Node3D" parent="Vent"]
+
+[node name="Vent2" type="MeshInstance3D" parent="Vent"]
+transform = Transform3D(-4.808253e-06, 110, 4.808253e-06, 0, -4.808253e-06, 110, 110, 4.808253e-06, 2.101754e-13, -1.7206439, 0.3638333, -2.2001224)
+material_override = SubResource("StandardMaterial3D_p5d64")
+mesh = ExtResource("8_6rsl6")
+skeleton = NodePath("../..")
+
+[node name="vent_bottom" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721967, -0.43321294, -2.2157588)
+shape = SubResource("BoxShape3D_48cn3")
+
+[node name="vent_up" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7721967, -0.27403712, -2.7229834)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.3555565, -0.27403712, -2.1760106)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left2" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.6937256)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="impulse_area" type="Area3D" parent="Vent/vent_left2"]
+input_ray_pickable = false
+script = ExtResource("10_48cn3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/vent_left2/impulse_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
+shape = SubResource("BoxShape3D_p5d64")
+
+[connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Button" to="daily_update" method="_continue_button_pressed"]
-
-[editable path="propsarquivo"]
+[connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
