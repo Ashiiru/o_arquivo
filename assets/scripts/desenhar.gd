@@ -116,7 +116,24 @@ func init_journal():
 				5:
 					selected_journal_texture = journal_texture_10
 					selected_correction_texture = journal_texture_10_correction
-			
+		3:
+			match player.journal_assigned: 
+				1:
+					selected_journal_texture = journal_texture_11
+					selected_correction_texture = journal_texture_11_correction
+				2:
+					selected_journal_texture = journal_texture_12
+					selected_correction_texture = journal_texture_12_correction
+				3:
+					selected_journal_texture = journal_texture_13
+					selected_correction_texture = journal_texture_13_correction
+				4:
+					selected_journal_texture = journal_texture_14
+					selected_correction_texture = journal_texture_14_correction
+				5:
+					selected_journal_texture = journal_texture_15
+					selected_correction_texture = journal_texture_15_correction
+					
 			
 			
 			
