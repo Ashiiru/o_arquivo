@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=27 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
@@ -10,6 +10,7 @@
 [ext_resource type="ArrayMesh" uid="uid://nmjacnld6vga" path="res://assets/modelos 3d/Botao.res" id="5_xplbd"]
 [ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
 [ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
+[ext_resource type="Script" uid="uid://omfugqe1w432" path="res://assets/scenes/loosing_screen.gd" id="11_ov4sg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
 
@@ -291,6 +292,7 @@ shape = SubResource("BoxShape3D_p5d64")
 
 [node name="LoosingScreen" type="CanvasLayer" parent="."]
 visible = false
+script = ExtResource("11_ov4sg")
 
 [node name="ColorRect" type="ColorRect" parent="LoosingScreen"]
 anchors_preset = 15
@@ -300,26 +302,32 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.056291588, 0.056291603, 0.056291595, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LoosingScreen/ColorRect"]
+[node name="Control" type="Control" parent="LoosingScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoosingScreen/Control"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = 497.5
+offset_top = 275.0
+offset_right = 614.5
+offset_bottom = 333.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="LoosingScreen/ColorRect/VBoxContainer"]
+[node name="lost_message" type="Label" parent="LoosingScreen/Control/VBoxContainer"]
 layout_mode = 2
 text = "perdeste lil bro"
 
-[node name="Button" type="Button" parent="LoosingScreen/ColorRect/VBoxContainer"]
+[node name="Retry" type="Button" parent="LoosingScreen/Control/VBoxContainer"]
 layout_mode = 2
 disabled = true
 text = "Reiniciar"
@@ -330,3 +338,4 @@ text = "Reiniciar"
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Button" to="daily_update" method="_continue_button_pressed"]
 [connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
+[connection signal="button_up" from="LoosingScreen/Control/VBoxContainer/Retry" to="LoosingScreen" method="_on_retry_button_up"]

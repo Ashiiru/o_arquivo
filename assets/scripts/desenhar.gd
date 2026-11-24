@@ -76,7 +76,7 @@ func _ready() -> void:
 	
 func assign_nodes_path():
 	canvas_loosing_screen = $"../../LoosingScreen"
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func init_journal():
 		
 	print("jouranl assigned : ", player.journal_assigned )
@@ -185,7 +185,7 @@ func _riscar_no_sprite(local_pos: Vector3):
 
 func _check_correction():
 	if player.missing_count <= 0 or player.wrong_count <= 0: #TODO #BUG
-		canvas_loosing_screen.visible = true
+		canvas_loosing_screen.player_lost()
 	else:
 		
 	

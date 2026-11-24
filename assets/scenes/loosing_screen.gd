@@ -1,0 +1,36 @@
+extends CanvasLayer
+
+@onready var player: Camera3D = $"../Camera3D"
+@onready var button_retry : Button = $Control/VBoxContainer/Retry
+@onready var label_lost_message : Label = $Control/VBoxContainer/lost_message
+@onready var daily_update : CanvasLayer = $"../daily_update"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+	
+func player_lost():
+	button_retry.disabled = false
+	label_lost_message.text = "Cessão de Funções."
+	self.visible = true
+
+
+
+func _on_retry_button_up() -> void:
+	#mata todas as instance,  vai buscar o codigo do daily update que faz isso.
+	#É necessario ver se existem coisas que quando se reinicia são apagadas e podem nao ser com o daily update, por exemplo o puzzle. Queremos que ele esteja lá no dia seguinte ou nao?
+	daily_update.kill_instance()
+	
+	#volta a reiniciar as variaveis do player
+	#é preciso testar ver se está tudo a funcionar bem ou falta algo.	
+	player.journal_manager = [1,2,3,4,5]
+	player.day = 1
+	player.missing_count = 5
+	player.wrong_count = 5
+	player.lost_life = false
+	player.excessive_correction_daily = 0
+	player.negligent_correction_daily = 0
+	player.well_correction_daily = 0
+	self.visible = false
