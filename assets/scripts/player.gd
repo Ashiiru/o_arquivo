@@ -61,7 +61,7 @@ func _ready() -> void:
 func _physics_process(_delta):
 	
 	#print("Esta algum jornal em cena?", is_journal_in_scene)
-	print(lost_life)
+	
 		
 	if lapis == true and animacao_a_decorrer == false:
 		#Manda um raio para ver se choca com algo 

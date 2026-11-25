@@ -221,6 +221,7 @@ func _check_correction():
 		var accepted_missing_paint = total_blue_pixels / 4
 		
 		#TODO #BUG
+		var lost_life := false
 		if wrong_paint > accepted_wrong_paint:
 			print("pintaste demais!")
 			
@@ -229,6 +230,8 @@ func _check_correction():
 			player.is_journal_in_scene = false
 			get_parent().queue_free()
 			
+			lost_life = true
+			
 		if missing_paint > accepted_missing_paint:
 			print("faltou_pintar!")
 		
@@ -236,12 +239,14 @@ func _check_correction():
 			player.lost_life_missing()
 			player.is_journal_in_scene = false
 			get_parent().queue_free()
-	
-		
-		player.journal_well_done()
-		player.is_journal_in_scene = false
-		get_parent().queue_free()
-		player.well_correction_daily += 1
+			
+			lost_life = true
+			
+		if lost_life == false:
+			player.journal_well_done()
+			player.is_journal_in_scene = false
+			get_parent().queue_free()
+			player.well_correction_daily += 1
 	
 
 		print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)

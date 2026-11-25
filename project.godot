@@ -34,4 +34,5 @@ jolt_physics_3d/simulation/body_pair_contact_cache_distance_threshold=0.001
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
