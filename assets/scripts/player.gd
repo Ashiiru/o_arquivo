@@ -54,13 +54,14 @@ func _ready() -> void:
 	print(wrong_count)
 	print(missing_count)
 	
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
 	
 	#print("Esta algum jornal em cena?", is_journal_in_scene)
-		
+	print(lost_life)
 		
 	if lapis == true and animacao_a_decorrer == false:
 		#Manda um raio para ver se choca com algo 
@@ -114,7 +115,12 @@ func _physics_process(_delta):
 				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
 					ponto_a = local_pos
 					collider._riscar(local_pos)
-			
+					
+				if collider.get_parent().has_method("_update_texture"):
+					collider.get_parent()._update_texture()
+					
+					
+				
 		else:
 			last_local_pos = null
 			shift_start_pos = null
@@ -227,6 +233,7 @@ func lost_life_wrong():
 	lost_life = true
 	wrong_count -= 1
 	print("perdeste uma vida agora estás com", wrong_count)
+	print(lost_life)
 	
 	
 func lost_life_missing():

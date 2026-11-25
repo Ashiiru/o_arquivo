@@ -33,4 +33,10 @@ func _on_retry_button_up() -> void:
 	player.excessive_correction_daily = 0
 	player.negligent_correction_daily = 0
 	player.well_correction_daily = 0
+	player.is_journal_in_scene = false
+	player.journal_assigned = 0
+	player.journal_instantiated = 0
+	
+	#Canvas 
 	self.visible = false
+	button_retry.disabled = true

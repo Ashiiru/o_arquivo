@@ -1,6 +1,7 @@
 extends Sprite3D
 var color_blue : Color = Color("#345a96")
 var initial_img : Image
+var _texture_just_painted : bool = false
 @export var brush_size : int = 3
 
 #referenciar o player
@@ -80,7 +81,7 @@ func assign_nodes_path():
 func init_journal():
 		
 	print("jouranl assigned : ", player.journal_assigned )
-	#TODO
+
 	match player.day:
 		1:
 			match player.journal_assigned :
@@ -180,8 +181,16 @@ func _riscar_no_sprite(local_pos: Vector3):
 	
 	
 	initial_img.fill_rect(Rect2i(paint_here, Vector2i(1, 1)).grow(brush_size), color_blue)
-	texture.update(initial_img)
+	_texture_just_painted = true
 	
+func _update_texture():
+	if _texture_just_painted:
+		texture.update(initial_img)
+		_texture_just_painted = false
+		var t_inicio = Time.get_ticks_usec()
+		var duracao_us = Time.get_ticks_usec() - t_inicio
+		if duracao_us > 1000: # só imprime quando passa de 1 ms
+			print("Draw tick: ", duracao_us, " us")
 
 func _check_correction():
 	if player.missing_count <= 0 or player.wrong_count <= 0: #TODO #BUG
@@ -210,11 +219,16 @@ func _check_correction():
 	#diz ao player que perdeu uma vida
 		var accepted_wrong_paint = total_blue_pixels * 2
 		var accepted_missing_paint = total_blue_pixels / 4
+		
+		#TODO #BUG
 		if wrong_paint > accepted_wrong_paint:
 			print("pintaste demais!")
+			
 			player.excessive_correction_daily += 1
-
 			player.lost_life_wrong()
+			player.is_journal_in_scene = false
+			get_parent().queue_free()
+			
 		if missing_paint > accepted_missing_paint:
 			print("faltou_pintar!")
 		
@@ -223,11 +237,11 @@ func _check_correction():
 			player.is_journal_in_scene = false
 			get_parent().queue_free()
 	
-		else:
-			player.journal_well_done()
-			player.is_journal_in_scene = false
-			get_parent().queue_free()
-			player.well_correction_daily += 1
+		
+		player.journal_well_done()
+		player.is_journal_in_scene = false
+		get_parent().queue_free()
+		player.well_correction_daily += 1
 	
 
 		print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
