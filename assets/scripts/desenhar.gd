@@ -187,10 +187,7 @@ func _update_texture():
 	if _texture_just_painted:
 		texture.update(initial_img)
 		_texture_just_painted = false
-		var t_inicio = Time.get_ticks_usec()
-		var duracao_us = Time.get_ticks_usec() - t_inicio
-		if duracao_us > 1000: # só imprime quando passa de 1 ms
-			print("Draw tick: ", duracao_us, " us")
+		
 
 func _check_correction():
 	if player.missing_count <= 0 or player.wrong_count <= 0: #TODO #BUG
@@ -220,7 +217,7 @@ func _check_correction():
 		var accepted_wrong_paint = total_blue_pixels * 2
 		var accepted_missing_paint = total_blue_pixels / 4
 		
-		#TODO #BUG
+		
 		var lost_life := false
 		if wrong_paint > accepted_wrong_paint:
 			print("pintaste demais!")

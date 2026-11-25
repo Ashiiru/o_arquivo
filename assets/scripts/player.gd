@@ -41,6 +41,9 @@ var last_local_pos = null
 var ponto_a = null
 var shift_start_pos = null
 var mouse_down = false
+var ponto_intermedio = null
+var shift_linha_usada : bool = false
+var ultimo_ponto_ancora = null
 
 
 #better drag
@@ -55,11 +58,19 @@ func _ready() -> void:
 	print(missing_count)
 	
 	
+#func traçar linha reta! Coloquei isto numa funcao a parte para evitar problemas com a primeira como estava a verificar	
+func _tracar_linha_reta(collider, ponto_inicial: Vector3, ponto_final: Vector3, max_passos: int = 80) -> void:
+	var distancia = ponto_inicial.distance_to(ponto_final)
+	var passos = clamp(int(distancia / 0.005), 1, max_passos)
+	for i in range(passos + 1):
+		var t = float(i) / float(passos)
+		ponto_intermedio = ponto_inicial.lerp(ponto_final, t)
+		collider._riscar(ponto_intermedio)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
-	
+
 	#print("Esta algum jornal em cena?", is_journal_in_scene)
 	
 		
@@ -76,55 +87,72 @@ func _physics_process(_delta):
 		var result = space_state.intersect_ray(query)
 		
 		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so grava o local_pos e manda o sinal
-		
+		if result and result.collider.name == "Jornal_rigidbody":
+			query.exclude = [result.collider.get_rid()]
+			result = space_state.intersect_ray(query)
+			print("Jornal_rigidbody foi removido da query")
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			
 			var collider = result.collider
-			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
-			#LOCAL POS
+			var shift_ativo = Input.is_key_pressed(KEY_SHIFT)
+			
+			if not shift_ativo: 
+				shift_linha_usada = false
+			
 			if result.collider.is_in_group("papel"):
 				var local_pos = result.collider.to_local(result.position)
-				var is_shift_pressed = Input.is_key_pressed(KEY_SHIFT)
-			
-				if is_shift_pressed == true && ponto_a != null :
-					
-					var passos = max(int(ponto_a.distance_to(local_pos) / 0.005), 1)
-					for i in range(passos + 1):
-						collider._riscar(ponto_a.lerp(local_pos, float(i) / float(passos)))
+				print("hit:", result.collider.name, " local_pos:", local_pos)	
 				
-				else:
-					pass
+				if shift_ativo:
+					if ultimo_ponto_ancora!= null and not shift_linha_usada:
+						_tracar_linha_reta(collider, ultimo_ponto_ancora, local_pos)
+						
+						ultimo_ponto_ancora = local_pos
+						last_local_pos = local_pos
+						shift_linha_usada = true
+						if collider.get_parent().has_method("_update_texture"):
+							collider.get_parent()._update_texture()
+						last_local_pos = null
+						ponto_intermedio = null
 					
 				#se for o primeiro clique inicializamos a posicao anterior
 				if last_local_pos == null:
 					last_local_pos = local_pos
-				var diff = local_pos - last_local_pos
-				var dist_sq = diff.length_squared()
+					ultimo_ponto_ancora = local_pos
+					collider._riscar(local_pos)
+					return
+				else:
+					var diff = local_pos - last_local_pos
+					var dist_sq = diff.length_squared()
 				
 				
 				#se o rato mexeu o suficiente
-				if dist_sq > 0.00001:
-					var distancia = sqrt(dist_sq) #
-					var passos = clamp(int(distancia / 0.005), 1, 50)
+					if dist_sq > 0.000001 and result.collider.is_in_group("papel"):
+						var distancia = sqrt(dist_sq) #
+						var passos = clamp(int(distancia / 0.005), 1, 50)
+						for i in range(passos + 1):
+								var t = float(i) / float(passos)
+								ponto_intermedio = last_local_pos.lerp(local_pos, t)
+								collider._riscar(ponto_intermedio)
+						last_local_pos = local_pos
+						ultimo_ponto_ancora = local_pos
+						
+					else:
+					#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
+						ponto_a = local_pos
+						collider._riscar(local_pos)
 					
-					for i in range(passos + 1):
-						var t = float(i) / float(passos)
-						var ponto_intermedio = last_local_pos.lerp(local_pos, t)
-						collider._riscar(ponto_intermedio)
-					last_local_pos = local_pos
-				else:
-				#manda o sinal para o staticBody3D que por sua vez manda para o sprite do jornal
-					ponto_a = local_pos
-					collider._riscar(local_pos)
-					
-				if collider.get_parent().has_method("_update_texture"):
-					collider.get_parent()._update_texture()
+					if collider.get_parent().has_method("_update_texture"):
+						collider.get_parent()._update_texture()
 					
 					
-				
+			else:
+				_reset_drawing()
 		else:
-			last_local_pos = null
-			shift_start_pos = null
-			mouse_down = false
+			
+			_reset_drawing()
+			
+			
 				
 	#Isto checka se o lapis é falso e se nao a aniamcao a decorrer e faz o mesmo que em cima mas desta vez é falso. Vou fazer aqui a logica para dar drag.
 	if lapis == false and animacao_a_decorrer == false:
@@ -172,6 +200,7 @@ func _input(event):
 	if event is InputEventMouseButton and dragging_body != null:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			#print("o botao foi largado")
+			
 			dragging_body.gravity_scale = 0.2
 			_set_ignore_boletins(dragging_body, false)
 			dragging_body = null
@@ -181,7 +210,15 @@ func _input(event):
 				#var parent_drag = collider.get_parent() 
 				#parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
 			
-
+func _reset_drawing(motivo: String = ""):
+	last_local_pos = null
+	shift_start_pos = null
+	shift_linha_usada = false
+	mouse_down = false
+	ponto_a = null
+	ponto_intermedio = null
+	
+	print("reset desenho -->", motivo)
 				
 func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
 	
@@ -203,6 +240,7 @@ func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
 	
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL nao sei porque dei o nome de on_papel_click_devia ser on_journal_c
 func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		lapis = !lapis
 		
@@ -290,6 +328,7 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("Botao_clicado!")
 		#manda o sinal para iniciar a funcao no journal que esta em cena 
+		
 		if active_journal != null:
 			active_journal._check_correction()
 		

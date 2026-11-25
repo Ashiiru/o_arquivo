@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=28 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
@@ -11,6 +11,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
 [ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
 [ext_resource type="Script" uid="uid://omfugqe1w432" path="res://assets/scenes/loosing_screen.gd" id="11_ov4sg"]
+[ext_resource type="Script" uid="uid://bxhk86gyg7w28" path="res://assets/scenes/show_fps.gd" id="12_ua5jh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
 
@@ -331,6 +332,11 @@ text = "perdeste lil bro"
 layout_mode = 2
 disabled = true
 text = "Reiniciar"
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("12_ua5jh")
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
