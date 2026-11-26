@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=30 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
@@ -61,11 +61,14 @@ size = Vector3(0.86, 0.075, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p5d64"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ytb86"]
+
 [node name="main" type="Node3D"]
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("send_journals_area")]
 transform = Transform3D(1, 0, 0, 0, 0.9783359, 0.20702387, 0, -0.20702387, 0.9783359, 0, 0.32518893, -0.674)
 script = ExtResource("1_cuqsr")
+send_journals_area = NodePath("../Vent_send/vent_left2/impulse_area_up")
 
 [node name="Lapis Static Body" type="StaticBody3D" parent="."]
 transform = Transform3D(-0.18659313, -0.0033235438, 0.07191605, -2.4184146e-10, 0.1997867, 0.009232981, -0.071992815, 0.008614058, -0.18639418, 0.73923934, -0.24122187, -2.1686902)
@@ -328,7 +331,7 @@ player = NodePath("../../../Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
-shape = SubResource("BoxShape3D_p5d64")
+shape = SubResource("BoxShape3D_ytb86")
 
 [node name="LoosingScreen" type="CanvasLayer" parent="."]
 visible = false

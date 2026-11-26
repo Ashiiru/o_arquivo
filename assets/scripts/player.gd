@@ -51,6 +51,9 @@ var dragging_body : RigidBody3D = null
 var added_clolision : bool = true
 
 
+#area_send_journals
+@export var send_journals_area : Area3D = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -327,18 +330,17 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("Botao_clicado!")
-		#manda o sinal para iniciar a funcao no journal que esta em cena 
+		send_journals_area.journal_sending()
 		
-		if active_journal != null and journal_ready_to_send == true:
-			
-			active_journal._check_correction()
 		
-		else:
-			print(" nao ta nenhum jornal em cena! ou nao esta nenuhum jornal no sitio para mandar")
+		
+
 			
 		
 	
-
+func _checking_correction():
+	if active_journal != null and journal_ready_to_send == true:
+			active_journal._check_correction()
 
 
 #COMMENTS
