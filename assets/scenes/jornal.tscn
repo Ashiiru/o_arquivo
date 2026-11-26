@@ -37,7 +37,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_l71g2"]
 size = Vector3(0.512, 0.716, 0.01)
 
-[node name="Jornal_rigidbody" type="RigidBody3D" groups=["draggable"]]
+[node name="Jornal_rigidbody" type="RigidBody3D" groups=["draggable", "journal"]]
 collision_layer = 5
 collision_mask = 7
 axis_lock_angular_x = true

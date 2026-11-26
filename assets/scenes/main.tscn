@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=29 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
@@ -10,6 +10,7 @@
 [ext_resource type="ArrayMesh" uid="uid://nmjacnld6vga" path="res://assets/modelos 3d/Botao.res" id="5_xplbd"]
 [ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
 [ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
+[ext_resource type="Script" uid="uid://dpbs8nsprksq8" path="res://assets/scripts/impulse_area_send.gd" id="10_ua5jh"]
 [ext_resource type="Script" uid="uid://omfugqe1w432" path="res://assets/scenes/loosing_screen.gd" id="11_ov4sg"]
 [ext_resource type="Script" uid="uid://bxhk86gyg7w28" path="res://assets/scenes/show_fps.gd" id="12_ua5jh"]
 
@@ -79,14 +80,14 @@ material_override = SubResource("StandardMaterial3D_48cn3")
 mesh = ExtResource("4_sfrgt")
 skeleton = NodePath("../../..")
 
-[node name="lapis" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D"]
-transform = Transform3D(-265.79434, -87.70245, -107.989296, -98.63791, 283.02597, 12.921099, 98.10185, 46.953976, -279.5915, -0.111454725, 0.6486306, 0.2449646)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lapis Static Body"]
+transform = Transform3D(0.9549956, -0.2965972, 0.0036752522, 0.29499432, 0.9483905, -0.116323575, 0.031015575, 0.11217257, 0.9932039, 0.029983997, -0.1466626, -0.040343285)
+shape = SubResource("CapsuleShape3D_sfrgt")
+
+[node name="lapis" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D2"]
+transform = Transform3D(-279.88733, 1.1919814, -107.98938, -3.7089975, 299.69922, 12.92112, 107.93226, 13.389973, -279.5916, -0.00060224533, -0.18679315, -0.012169838)
 mesh = ExtResource("2_dfgan")
 skeleton = NodePath("../../..")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lapis Static Body"]
-transform = Transform3D(0.9549955, -0.2965972, 0.003675431, 0.2949944, 0.94839054, -0.11632359, 0.031015396, 0.112172574, 0.99320424, -0.048581123, 0.28936827, 0.20785046)
-shape = SubResource("CapsuleShape3D_sfrgt")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627647)
@@ -291,6 +292,44 @@ script = ExtResource("10_48cn3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
 shape = SubResource("BoxShape3D_p5d64")
 
+[node name="Vent_send" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.041680574, 0.12192947, -4.425768)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="Node3D" type="Node3D" parent="Vent_send"]
+
+[node name="Vent2" type="MeshInstance3D" parent="Vent_send"]
+transform = Transform3D(-4.808253e-06, 110, 4.808253e-06, 0, -4.808253e-06, 110, 110, 4.808253e-06, 2.101754e-13, -1.7206439, 0.3638333, -2.2001224)
+material_override = SubResource("StandardMaterial3D_p5d64")
+mesh = ExtResource("8_6rsl6")
+skeleton = NodePath("../..")
+
+[node name="vent_bottom" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721967, -0.43321294, -2.2157588)
+shape = SubResource("BoxShape3D_48cn3")
+
+[node name="vent_up" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7721967, -0.27403712, -2.7229834)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.3555565, -0.27403712, -2.1760106)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left2" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.6937256)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="impulse_area_up" type="Area3D" parent="Vent_send/vent_left2" node_paths=PackedStringArray("player")]
+input_ray_pickable = false
+script = ExtResource("10_ua5jh")
+player = NodePath("../../../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
+shape = SubResource("BoxShape3D_p5d64")
+
 [node name="LoosingScreen" type="CanvasLayer" parent="."]
 visible = false
 script = ExtResource("11_ov4sg")
@@ -344,4 +383,5 @@ script = ExtResource("12_ua5jh")
 [connection signal="input_event" from="Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Button" to="daily_update" method="_continue_button_pressed"]
 [connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
+[connection signal="body_entered" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_entered"]
 [connection signal="button_up" from="LoosingScreen/Control/VBoxContainer/Retry" to="LoosingScreen" method="_on_retry_button_up"]

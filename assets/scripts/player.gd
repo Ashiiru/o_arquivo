@@ -32,7 +32,7 @@ var day = 1
 var journal_manager = [1,2,3,4,5]
 var journal_assigned : int 
 var journal_instantiated : int
-
+var journal_ready_to_send = false
 #variavel necessaria apra calcular o risco do rato entre as cenas
 var last_local_pos = null
 
@@ -185,7 +185,7 @@ func _physics_process(_delta):
 				dragging_body.linear_velocity.x = direcao.x * 10 
 				dragging_body.linear_velocity.z = direcao.z * 10 
 				
-				var target_y := -0.152 #-0.252
+				var target_y := -0.100 #-0.252
 				var height_error := target_y - dragging_body.transform.origin.y
 				dragging_body.linear_velocity.y = height_error * 12.0
 				
@@ -250,8 +250,8 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 		#top view
 		animacao_a_decorrer = true
 		var AnimCameraTop = create_tween()
-		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -1.793), 0.5)
-		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0.5)
+		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -2.093), 0.1)
+		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0.1)
 		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 		await AnimCameraTop.finished
 		animacao_a_decorrer = false
@@ -261,8 +261,8 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 	if lapis == false:
 		#posicao inicial 
 		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.325 ,-0.674) , 0.5)
-		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.5)
+		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.325 ,-0.674) , 0.1)
+		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.1)
 	
 	
 
@@ -319,7 +319,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 			#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count
 			active_boletim.get_child(1).player = self
 			get_parent().add_child(active_boletim) 
-			active_boletim.global_position = Vector3(0, -0.332, -1.688)
+			active_boletim.global_position = Vector3(-1.758, 0.244, -2.199)
 			#voltamos a dizer que o lost_life é falso para que o player possa criar mais jornais
 			lost_life = false
 
@@ -329,11 +329,12 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 		print("Botao_clicado!")
 		#manda o sinal para iniciar a funcao no journal que esta em cena 
 		
-		if active_journal != null:
+		if active_journal != null and journal_ready_to_send == true:
+			
 			active_journal._check_correction()
 		
 		else:
-			print(" nao ta nenhum jornal em cena!")
+			print(" nao ta nenhum jornal em cena! ou nao esta nenuhum jornal no sitio para mandar")
 			
 		
 	
