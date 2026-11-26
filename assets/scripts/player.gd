@@ -24,6 +24,12 @@ var active_journal = null
 var boletim_scene : PackedScene = preload("res://assets/scenes/boletim.tscn")
 var active_boletim = null
 
+
+#var instrucoes
+var instrucoes_scene : PackedScene = preload("res://assets/scenes/instrucoes.tscn")
+var first_of_the_day : bool = true
+var active_instrucoes = null
+
 var is_journal_in_scene = false
 
 #estas variaveis controlam se os jornais foram instanciados ou nao
@@ -291,7 +297,14 @@ func journal_well_done():
 	
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if lost_life == false and is_journal_in_scene == false:
+		if first_of_the_day == true:
+			active_instrucoes = instrucoes_scene.instantiate()
+			active_instrucoes.get_child(1).player = self
+			get_parent().add_child(active_instrucoes)
+			active_instrucoes.global_position = Vector3(-1.758, 0.244, -2.199)
+			print("criei umas instrucoes")
+			
+		elif lost_life == false and is_journal_in_scene == false and first_of_the_day == false:
 			#ta a ir buscar ao array o valor e a tirar do array esse valor no inicio para depois mandar para o jornal e ele dar assign a textura de forma random para cada dia.
 			if not journal_manager.is_empty():
 				journal_manager.shuffle()
@@ -303,6 +316,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				active_journal.global_position = Vector3(-1.758, 0.244, -2.199)
 				is_journal_in_scene = true
 				journal_instantiated += 1
+				print(first_of_the_day)
 			else:
 				daily_update_menu.daily_update()
 				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI
@@ -316,7 +330,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 			
 			#pode funcionar para passar os dias mas nao ta a fazer nada ainda realmente
 			print("journal_instantiated number: ", journal_instantiated)
-		if lost_life == true:
+		elif lost_life == true:
 			print("criei um boletim")
 			active_boletim = boletim_scene.instantiate()
 			#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count

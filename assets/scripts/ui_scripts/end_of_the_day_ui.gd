@@ -32,6 +32,7 @@ func _continue_button_pressed() -> void:
 	button_continue.disabled = true
 	player.journal_manager = [1,2,3,4,5]
 	kill_instance()
+	player.first_of_the_day = true
 	
 func kill_instance():
 	#para o codigo ficar mais especifico posso criar um grupo chamado kill e colocar lá os nodes que são para mmorrer entre rondas.
