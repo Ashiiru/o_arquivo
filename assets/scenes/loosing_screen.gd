@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var label_lost_message : Label = $Control/VBoxContainer/lost_message
 @onready var daily_update : CanvasLayer = $"../daily_update"
 
+signal request_fade_in(source_node : Node)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -12,9 +13,19 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 	
 func player_lost():
-	button_retry.disabled = false
+
 	label_lost_message.text = "Cessão de Funções."
+	
+	
+	
+	
+	button_retry.disabled = true
 	self.visible = true
+	
+	await AnimationManager.play_sequential_fade(self)
+	
+	button_retry.disabled = false
+
 
 
 
@@ -38,5 +49,8 @@ func _on_retry_button_up() -> void:
 	player.journal_instantiated = 0
 	
 	#Canvas 
-	self.visible = false
 	button_retry.disabled = true
+	await AnimationManager.fade_out(self)
+	
+	self.visible = false
+	
