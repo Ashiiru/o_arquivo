@@ -1,8 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcfdd1jd2f11d"]
+[gd_scene load_steps=13 format=3 uid="uid://dcfdd1jd2f11d"]
 
 [ext_resource type="Script" uid="uid://dih462q0x2hwl" path="res://assets/scripts/audio_manager/AudioManager.gd" id="1_aop2f"]
 [ext_resource type="Script" uid="uid://dq66tgjym5gog" path="res://assets/scripts/audio_manager/SoundEffectSetting.gd" id="2_wlkeb"]
 [ext_resource type="AudioStream" uid="uid://b2han638esgm7" path="res://assets/audio/ui_button_hover.mp3" id="3_kwh6p"]
+[ext_resource type="AudioStream" uid="uid://lpcsoa6jqw10" path="res://assets/audio/largar jornal 1.mp3" id="4_5rvhj"]
+[ext_resource type="AudioStream" uid="uid://c83vvhu0f6d1s" path="res://assets/audio/largar jornal 2.mp3" id="5_xofch"]
+[ext_resource type="AudioStream" uid="uid://ba8d0d23vvtdk" path="res://assets/audio/largar jornal 3.mp3" id="6_814lx"]
+[ext_resource type="AudioStream" uid="uid://c4nwoogfm1py3" path="res://assets/audio/pegar jornal 1.mp3" id="7_sccch"]
 
 [sub_resource type="Resource" id="Resource_s3kbb"]
 script = ExtResource("2_wlkeb")
@@ -11,6 +15,30 @@ volume = -12.0
 pitch_randomness = 0.01
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
+[sub_resource type="Resource" id="Resource_aar20"]
+script = ExtResource("2_wlkeb")
+type = 1
+sound_effect = ExtResource("4_5rvhj")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="Resource" id="Resource_yatpp"]
+script = ExtResource("2_wlkeb")
+type = 2
+sound_effect = ExtResource("5_xofch")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="Resource" id="Resource_xpk2j"]
+script = ExtResource("2_wlkeb")
+type = 3
+sound_effect = ExtResource("6_814lx")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="Resource" id="Resource_a654p"]
+script = ExtResource("2_wlkeb")
+type = 4
+sound_effect = ExtResource("7_sccch")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
 [node name="AudioManager" type="Node2D"]
 script = ExtResource("1_aop2f")
-sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb")])
+sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb"), SubResource("Resource_aar20"), SubResource("Resource_yatpp"), SubResource("Resource_xpk2j"), SubResource("Resource_a654p")])

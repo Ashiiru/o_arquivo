@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=49 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cxusyxlip3aof" path="res://assets/modelos 3d/materials/desk/mesa_textura.png" id="5_48cn3"]
 [ext_resource type="ArrayMesh" uid="uid://nmjacnld6vga" path="res://assets/modelos 3d/Botao.res" id="5_xplbd"]
 [ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
+[ext_resource type="PackedScene" uid="uid://df2ad4ugyq1hj" path="res://assets/modelos 3d/mesa.glb" id="9_m64nd"]
 [ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
 [ext_resource type="Script" uid="uid://dpbs8nsprksq8" path="res://assets/scripts/impulse_area_send.gd" id="10_ua5jh"]
 [ext_resource type="Script" uid="uid://omfugqe1w432" path="res://assets/scenes/loosing_screen.gd" id="11_ov4sg"]
@@ -21,6 +22,10 @@
 [ext_resource type="Script" uid="uid://cob3cwmosdit4" path="res://assets/scripts/ui_scripts/button_menu_ui.gd" id="14_q5xp6"]
 [ext_resource type="PackedScene" uid="uid://c6a51klmi8k3n" path="res://assets/scenes/generic_button_ui.tscn" id="18_uwelg"]
 [ext_resource type="Script" uid="uid://cvoylwerxtac2" path="res://assets/scenes/animation_manager.gd" id="21_onyvt"]
+[ext_resource type="PackedScene" uid="uid://c8w0d4e4fpph8" path="res://assets/modelos 3d/parede.glb" id="22_q5xp6"]
+[ext_resource type="PackedScene" uid="uid://dhhes2kelqmw4" path="res://assets/modelos 3d/caneca.glb" id="24_ye0uq"]
+[ext_resource type="PackedScene" uid="uid://h6utcl8lnso" path="res://assets/modelos 3d/vent.glb" id="25_k0jt7"]
+[ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
 script = ExtResource("2_v3q3d")
@@ -43,8 +48,6 @@ size = Vector3(5.485, 1, 2.805)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ov4sg"]
 albedo_texture = ExtResource("5_48cn3")
-
-[sub_resource type="BoxMesh" id="BoxMesh_xr2c4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
 size = Vector3(2.075, 0.515, 2.14)
@@ -144,9 +147,13 @@ shape = SubResource("CapsuleShape3D_cuqsr")
 
 [node name="Caneca" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D"]
 transform = Transform3D(295.89688, 49.44715, 3.9723022e-06, -2.2827225, 13.660035, 299.68024, 49.394417, -295.5814, 13.849463, -0.15707684, 0.41520107, -0.023171425)
+visible = false
 material_override = SubResource("StandardMaterial3D_48cn3")
 mesh = ExtResource("4_sfrgt")
 skeleton = NodePath("../../..")
+
+[node name="caneca2" parent="Lapis Static Body/CollisionShape3D" instance=ExtResource("24_ye0uq")]
+transform = Transform3D(3.1943789, -1.8771999e-08, -0.44336987, -0.02046813, 3.2215636, -0.14746824, 0.4428972, 0.14888196, 3.1909735, -0.17162323, 0.4566307, -0.11903)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Lapis Static Body"]
 transform = Transform3D(0.9549956, -0.2965972, 0.0036752522, 0.29499432, 0.9483905, -0.116323575, 0.031015575, 0.11217257, 0.9932039, 0.029983997, -0.1466626, -0.040343285)
@@ -173,9 +180,8 @@ mesh = ExtResource("3_sfrgt")
 skeleton = NodePath("../../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_ov4sg")
 
-[node name="parede" type="MeshInstance3D" parent="."]
-transform = Transform3D(164.88927, 0, 0, 0, 0.007887323, -5.7286425, 0, 0.13182607, 0.34275207, 0, 0.004384756, -3.7666702)
-mesh = SubResource("BoxMesh_xr2c4")
+[node name="mesa2" parent="Desk/Desk_collision" instance=ExtResource("9_m64nd")]
+transform = Transform3D(-1, 0, -8.7422784e-08, 0, 0.9999999, 0, 8.742278e-08, 0, -1.0000001, 0.07356694, -0.014947891, 0.20076609)
 
 [node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.9381703, -0.2871191, -1.3768821)
@@ -485,6 +491,18 @@ script = ExtResource("12_ua5jh")
 
 [node name="AnimationManager" type="Node" parent="."]
 script = ExtResource("21_onyvt")
+
+[node name="parede2" parent="." instance=ExtResource("22_q5xp6")]
+transform = Transform3D(0.015008602, 0, 0, 0, 0.009920162, 0, 0, 0, 0.010934753, 0.032260284, 1.464101, -3.2003653)
+
+[node name="vent" parent="." instance=ExtResource("25_k0jt7")]
+transform = Transform3D(-4.5241286e-08, 0, -1.035, 0, 1.035, 0, 1.035, 0, -4.5241286e-08, -1.689181, 0.47136688, -2.1118832)
+
+[node name="vent2" parent="." instance=ExtResource("25_k0jt7")]
+transform = Transform3D(-4.5241286e-08, 0, 1.035, 0, 1.035, 0, -1.035, 0, -4.5241286e-08, 1.6554731, 0.5010828, -2.1420944)
+
+[node name="lapis" parent="." instance=ExtResource("26_pqtk7")]
+transform = Transform3D(0.5114735, -0.11945799, -0.1631706, -0.19207333, -0.1481309, -0.49362445, 0.06326686, 0.5160301, -0.17947221, 0.7346402, -0.24125355, -2.1352782)
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
