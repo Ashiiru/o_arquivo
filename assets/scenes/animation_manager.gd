@@ -13,7 +13,7 @@ func play_sequential_fade(source_node: Node) -> void:
 func fade_out(source_node: Node) -> void:
 	var elementos = _obtain_all_children(source_node)
 	var tween = create_tween()
-	tween.set_parallel(true)
+	#tween.set_parallel(true)
 	#experimentar sem o set parallel
 	for item in elementos:
 		item.modulate.a = 1.0

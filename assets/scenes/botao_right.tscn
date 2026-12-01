@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://yrpcr1o8q8ds"]
+
+[ext_resource type="PackedScene" uid="uid://cbyus6soyawip" path="res://assets/modelos 3d/botao right.glb" id="1_8682v"]
+
+[node name="botao right" instance=ExtResource("1_8682v")]

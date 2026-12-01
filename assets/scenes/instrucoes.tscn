@@ -21,6 +21,7 @@ shape = SubResource("BoxShape3D_xtqev")
 [node name="instrucoes_sprite" type="Sprite3D" parent="."]
 pixel_size = 0.001
 axis = 1
+transparent = false
 shaded = true
 texture_filter = 1
 texture = ExtResource("1_xtqev")

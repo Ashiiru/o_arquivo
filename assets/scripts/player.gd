@@ -9,8 +9,9 @@ var lost_life = false
 var missing_count = 5
 var wrong_count = 5
 
-
+@onready var button_send_journals : MeshInstance3D = $"../Vent_send/botao right/botao_animar"
 #sistema diario ref
+@onready var button_more_journals : MeshInstance3D = $"../Vent/botao  left/botao_animar"
 @onready var daily_update_menu : CanvasLayer = $"../daily_update"
 var excessive_correction_daily : int = 0
 var negligent_correction_daily : int = 0
@@ -35,7 +36,7 @@ var is_journal_in_scene = false
 #estas variaveis controlam se os jornais foram instanciados ou nao
 
 var day = 1
-var journal_manager = [1,2,3,4,5]
+var journal_manager = [1]
 var journal_assigned : int 
 var journal_instantiated : int
 var journal_ready_to_send = false
@@ -270,7 +271,7 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 	if lapis == false:
 		#posicao inicial 
 		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.325 ,-0.674) , 0.1)
+		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.371 ,-0.248) , 0.1)
 		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.1)
 	
 	
@@ -298,6 +299,14 @@ func journal_well_done():
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)	
+		
+		#ANIMACA BOTAO
+		var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button_more_journals, "position", Vector3(0.418, -0.439, -0.313), 0.15)
+		await tween.finished
+		var tween_reset = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween_reset.tween_property(button_more_journals,"position", Vector3 (0.418, -0.439, -0.348), 0.15)
+		
 		if first_of_the_day == true:
 			active_instrucoes = instrucoes_scene.instantiate()
 			active_instrucoes.get_child(1).player = self
@@ -343,7 +352,12 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 #Para mandar o check Correction para ver se o jornal foi corrigido corretamente
 func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		print("Botao_clicado!")
+		var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button_send_journals, "position", Vector3(0.429, -0.439, 0.158), 0.15)
+		await tween.finished
+		var tween_reset = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween_reset.tween_property(button_send_journals,"position", Vector3 (0.453, -0.439, 0.158), 0.15)
+		
 		send_journals_area.journal_sending()
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)
 		
