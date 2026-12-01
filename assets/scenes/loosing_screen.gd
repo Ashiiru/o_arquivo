@@ -30,6 +30,7 @@ func player_lost():
 
 
 func _on_retry_button_up() -> void:
+	
 	#mata todas as instance,  vai buscar o codigo do daily update que faz isso.
 	#É necessario ver se existem coisas que quando se reinicia são apagadas e podem nao ser com o daily update, por exemplo o puzzle. Queremos que ele esteja lá no dia seguinte ou nao?
 	daily_update.kill_instance()

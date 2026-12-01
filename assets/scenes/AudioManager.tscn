@@ -37,6 +37,7 @@ metadata/_custom_type_script = "uid://dq66tgjym5gog"
 script = ExtResource("2_wlkeb")
 type = 4
 sound_effect = ExtResource("7_sccch")
+pitch_randomness = 0.12
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [node name="AudioManager" type="Node2D"]

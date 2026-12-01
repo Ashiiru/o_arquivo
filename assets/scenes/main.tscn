@@ -1,15 +1,12 @@
-[gd_scene load_steps=49 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=45 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
-[ext_resource type="ArrayMesh" uid="uid://dyyf88nir4klu" path="res://assets/modelos 3d/lapis.res" id="2_dfgan"]
 [ext_resource type="Script" uid="uid://comn00gjog1me" path="res://assets/scripts/ui_scripts/end_of_the_day_ui.gd" id="2_kpi06"]
 [ext_resource type="Script" uid="uid://dq66tgjym5gog" path="res://assets/scripts/audio_manager/SoundEffectSetting.gd" id="2_v3q3d"]
 [ext_resource type="AudioStream" uid="uid://b2han638esgm7" path="res://assets/audio/ui_button_hover.mp3" id="3_onyvt"]
-[ext_resource type="ArrayMesh" uid="uid://b3762qdsigm8g" path="res://assets/modelos 3d/secretaria.res" id="3_sfrgt"]
 [ext_resource type="ArrayMesh" uid="uid://cudvia8388rhc" path="res://assets/modelos 3d/caneca.res" id="4_sfrgt"]
 [ext_resource type="ArrayMesh" uid="uid://cbmmugy0uwlqr" path="res://assets/modelos 3d/base_de_botao.res" id="4_vesw4"]
-[ext_resource type="Texture2D" uid="uid://cxusyxlip3aof" path="res://assets/modelos 3d/materials/desk/mesa_textura.png" id="5_48cn3"]
 [ext_resource type="ArrayMesh" uid="uid://nmjacnld6vga" path="res://assets/modelos 3d/Botao.res" id="5_xplbd"]
 [ext_resource type="ArrayMesh" uid="uid://dglyoooltxh3b" path="res://assets/modelos 3d/vent.res" id="8_6rsl6"]
 [ext_resource type="PackedScene" uid="uid://df2ad4ugyq1hj" path="res://assets/modelos 3d/mesa.glb" id="9_m64nd"]
@@ -45,9 +42,6 @@ height = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mr7gh"]
 size = Vector3(5.485, 1, 2.805)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ov4sg"]
-albedo_texture = ExtResource("5_48cn3")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
 size = Vector3(2.075, 0.515, 2.14)
@@ -159,10 +153,8 @@ transform = Transform3D(3.1943789, -1.8771999e-08, -0.44336987, -0.02046813, 3.2
 transform = Transform3D(0.9549956, -0.2965972, 0.0036752522, 0.29499432, 0.9483905, -0.116323575, 0.031015575, 0.11217257, 0.9932039, 0.029983997, -0.1466626, -0.040343285)
 shape = SubResource("CapsuleShape3D_sfrgt")
 
-[node name="lapis" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D2"]
-transform = Transform3D(-279.88733, 1.1919814, -107.98938, -3.7089975, 299.69922, 12.92112, 107.93226, 13.389973, -279.5916, -0.00060224533, -0.18679315, -0.012169838)
-mesh = ExtResource("2_dfgan")
-skeleton = NodePath("../../..")
+[node name="lapis2" parent="Lapis Static Body/CollisionShape3D2" instance=ExtResource("26_pqtk7")]
+transform = Transform3D(-2.7411048, -0.21912181, -0.028909683, -0.029219933, 0.715794, -2.655055, 0.21908087, -2.6461577, -0.7158084, -0.003907442, -0.19496787, -0.16368008)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1108828, 0.2591784, -1.3627647)
@@ -173,12 +165,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.83775896, -1.7871773)
 [node name="Desk_collision" type="CollisionShape3D" parent="Desk"]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, -0.023655176, -0.04780346, -0.17024541)
 shape = SubResource("BoxShape3D_mr7gh")
-
-[node name="Secretaria" type="MeshInstance3D" parent="Desk/Desk_collision"]
-transform = Transform3D(-80, 1.2079666e-05, 5.280188e-13, 0, -3.4969114e-06, 79.99999, 1.2079664e-05, 80.00001, 3.4969107e-06, 0.04133988, 0.084404945, 0.3033148)
-mesh = ExtResource("3_sfrgt")
-skeleton = NodePath("../../..")
-surface_material_override/0 = SubResource("StandardMaterial3D_ov4sg")
 
 [node name="mesa2" parent="Desk/Desk_collision" instance=ExtResource("9_m64nd")]
 transform = Transform3D(-1, 0, -8.7422784e-08, 0, 0.9999999, 0, 8.742278e-08, 0, -1.0000001, 0.07356694, -0.014947891, 0.20076609)
@@ -338,9 +324,11 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
 theme_override_fonts/font = ExtResource("13_ahyqc")
 theme_override_styles/normal = SubResource("StyleBoxFlat_v3q3d")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_onyvt")
@@ -500,9 +488,6 @@ transform = Transform3D(-4.5241286e-08, 0, -1.035, 0, 1.035, 0, 1.035, 0, -4.524
 
 [node name="vent2" parent="." instance=ExtResource("25_k0jt7")]
 transform = Transform3D(-4.5241286e-08, 0, 1.035, 0, 1.035, 0, -1.035, 0, -4.5241286e-08, 1.6554731, 0.5010828, -2.1420944)
-
-[node name="lapis" parent="." instance=ExtResource("26_pqtk7")]
-transform = Transform3D(0.5114735, -0.11945799, -0.1631706, -0.19207333, -0.1481309, -0.49362445, 0.06326686, 0.5160301, -0.17947221, 0.7346402, -0.24125355, -2.1352782)
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

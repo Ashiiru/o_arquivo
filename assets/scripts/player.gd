@@ -177,13 +177,13 @@ func _physics_process(_delta):
 		
 		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			#ALERT #BUG
+			
 			var collider = result.collider
 			var collision_point = result.position #Descobri que posso usar o position.x e position.y para acessar esses vaolres
 			#print("Hit: ", result.collider.name, " | Tipo: ", result.collider.get_class(), " | Grupos: ", result.collider.get_groups())
 			if result.collider.is_in_group("draggable") && result.collider is RigidBody3D && dragging_body == null:
 				dragging_body = result.collider as RigidBody3D
-				
+				AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PEGAR_JORNAL_1)	
 			
 			
 			if dragging_body != null and result:
@@ -297,6 +297,7 @@ func journal_well_done():
 	
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)	
 		if first_of_the_day == true:
 			active_instrucoes = instrucoes_scene.instantiate()
 			active_instrucoes.get_child(1).player = self
@@ -319,8 +320,7 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 				print(first_of_the_day)
 			else:
 				daily_update_menu.daily_update()
-				#TODO: implementar aqui a transicao para os proximos dias com CAnvas UI
-				#TODO: matar todas as instantiated childs depois de ui ter aparecido
+			
 				
 				print("Acabaram-se os jornais para hoje")
 				
@@ -345,6 +345,7 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("Botao_clicado!")
 		send_journals_area.journal_sending()
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)
 		
 		
 		
