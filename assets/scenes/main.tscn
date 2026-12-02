@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=43 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://c6a51klmi8k3n" path="res://assets/scenes/generic_button_ui.tscn" id="18_uwelg"]
 [ext_resource type="Script" uid="uid://cvoylwerxtac2" path="res://assets/scenes/animation_manager.gd" id="21_onyvt"]
 [ext_resource type="PackedScene" uid="uid://dw4f1xh8x232a" path="res://assets/modelos 3d/parede.glb" id="22_q5xp6"]
+[ext_resource type="PackedScene" uid="uid://ct3leirfw1hwy" path="res://assets/modelos 3d/ventnova.glb" id="23_m64nd"]
 [ext_resource type="PackedScene" uid="uid://cbyus6soyawip" path="res://assets/modelos 3d/botao right.glb" id="24_k0jt7"]
 [ext_resource type="PackedScene" uid="uid://dhhes2kelqmw4" path="res://assets/modelos 3d/caneca.glb" id="24_ye0uq"]
 [ext_resource type="PackedScene" uid="uid://h6utcl8lnso" path="res://assets/modelos 3d/vent.glb" id="25_k0jt7"]
@@ -329,6 +330,7 @@ shape = SubResource("CapsuleShape3D_vesw4")
 
 [node name="vent" parent="Vent" instance=ExtResource("25_k0jt7")]
 transform = Transform3D(-4.5241286e-08, 0, -1.035, 0, 1.035, 0, 1.035, 0, -4.5241286e-08, -1.689181, 0.34943742, -2.1118832)
+visible = false
 
 [node name="botao  left" parent="Vent" instance=ExtResource("25_pqtk7")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, -1.6958148, 0.3458866, -2.129253)
@@ -447,6 +449,7 @@ script = ExtResource("21_onyvt")
 
 [node name="vent2" parent="." instance=ExtResource("25_k0jt7")]
 transform = Transform3D(-4.5241286e-08, 0, 1.035, 0, 1.035, 0, -1.035, 0, -4.5241286e-08, 1.6554731, 0.5010828, -2.1420944)
+visible = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.16740552, 0.9858881, 0, -0.9858881, -0.16740552, 0, 3.2130892, -1.8890547)
@@ -458,7 +461,7 @@ shadow_enabled = true
 shadow_bias = 0.0
 shadow_normal_bias = 0.0
 shadow_transmittance_bias = -1.95
-shadow_opacity = 0.17
+shadow_opacity = 0.0
 shadow_blur = 0.218
 spot_range = 13.252
 spot_attenuation = -0.09
@@ -467,6 +470,12 @@ spot_angle_attenuation = 1.4142134
 
 [node name="parede2" parent="." instance=ExtResource("22_q5xp6")]
 transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, 0.094486415, 0.65659297, -3.4788117)
+
+[node name="ventnova right" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(-4.5924274e-08, 0, 1.050625, 0, 1.050625, 0, -1.050625, 0, -4.5924274e-08, 1.7046742, 0.5055455, -2.1207309)
+
+[node name="ventnova left" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(-4.480417e-08, 0, -1.025, 0, 1.025, 0, 1.025, 0, -4.480417e-08, -1.670006, 0.4632973, -2.1216507)
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

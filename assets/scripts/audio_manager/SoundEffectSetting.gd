@@ -9,7 +9,8 @@ enum SOUND_EFFECT_TYPE {
 	LARGAR_JORNAL_2,
 	LARGAR_JORNAL_3,
 	PEGAR_JORNAL_1,
-	
+	BOTAO_CLICK_1,
+	BOTAO_CLICK_2,
 }
 
 @export_range(0, 10) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.
