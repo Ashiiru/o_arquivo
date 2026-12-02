@@ -36,7 +36,7 @@ var is_journal_in_scene = false
 #estas variaveis controlam se os jornais foram instanciados ou nao
 
 var day = 1
-var journal_manager = [1]
+var journal_manager = [1,2,3,4,5]
 var journal_assigned : int 
 var journal_instantiated : int
 var journal_ready_to_send = false

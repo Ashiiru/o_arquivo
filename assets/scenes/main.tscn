@@ -147,7 +147,7 @@ shape = SubResource("CapsuleShape3D_sfrgt")
 [node name="lapis2" parent="Lapis Static Body/CollisionShape3D2" instance=ExtResource("26_pqtk7")]
 transform = Transform3D(-2.7411048, -0.21912181, -0.028909683, -0.029219933, 0.715794, -2.655055, 0.21908087, -2.6461577, -0.7158084, -0.003907442, -0.19496787, -0.16368008)
 
-[node name="Desk" type="StaticBody3D" parent="."]
+[node name="Desk" type="StaticBody3D" parent="." groups=["Madeira"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.83775896, -1.7871773)
 
 [node name="Desk_collision" type="CollisionShape3D" parent="Desk"]

@@ -24,6 +24,7 @@ AnimationManager="*res://assets/scenes/animation_manager.gd"
 
 draggable=""
 journal=""
+Madeira=""
 
 [importer_defaults]
 

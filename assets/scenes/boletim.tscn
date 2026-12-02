@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://duwkf1ucw88m7"]
+[gd_scene load_steps=9 format=3 uid="uid://duwkf1ucw88m7"]
 
 [ext_resource type="Texture2D" uid="uid://cfqrw61gilbm6" path="res://assets/texturas/boletim/boletim_advertencias.png" id="1_2fuct"]
+[ext_resource type="Script" uid="uid://bhgf3q81mdcah" path="res://assets/scripts/boletim_rb.gd" id="1_5nipb"]
 [ext_resource type="Script" uid="uid://cnrgj6wb73rsi" path="res://assets/scripts/boletim.gd" id="2_t20xn"]
 [ext_resource type="Texture2D" uid="uid://olxc5k6ddv4s" path="res://assets/texturas/boletim/carimbo_1.png" id="3_3ra5s"]
 [ext_resource type="Texture2D" uid="uid://3ut7803brplr" path="res://assets/texturas/boletim/carimbo_2.png" id="4_5nipb"]
@@ -18,6 +19,9 @@ axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_5nipb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
@@ -35,3 +39,5 @@ carimbo_1 = ExtResource("3_3ra5s")
 carimbo_2 = ExtResource("4_5nipb")
 carimbo_3 = ExtResource("5_th3v2")
 carimbo_4 = ExtResource("6_f5j8k")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
