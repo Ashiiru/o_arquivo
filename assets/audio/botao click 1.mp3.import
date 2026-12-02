@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/botao click 1.mp3-23aae3a1ba59d1d73aed5316536
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

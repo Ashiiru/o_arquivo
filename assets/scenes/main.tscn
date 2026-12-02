@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=45 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -114,6 +114,16 @@ size = Vector3(0.86, 0.075, 1)
 font = ExtResource("13_ahyqc")
 font_size = 50
 
+[sub_resource type="SphereMesh" id="SphereMesh_m64nd"]
+flip_faces = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ye0uq"]
+diffuse_mode = 3
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.5
+metallic_specular = 1.0
+roughness = 0.37
+
 [node name="main" type="Node3D"]
 
 [node name="AudioManager" parent="." instance=ExtResource("1_uwelg")]
@@ -186,7 +196,7 @@ collision_layer = 2
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_cameraa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45991933, 0.07272637, 3.7252903e-09)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18188572, 0.07272637, -7.450581e-09)
 shape = SubResource("BoxShape3D_sfrgt")
 
 [node name="desk_left4" type="StaticBody3D" parent="desk_bounds"]
@@ -458,11 +468,11 @@ light_indirect_energy = 0.875
 light_volumetric_fog_energy = 1.25
 light_size = 0.227
 shadow_enabled = true
-shadow_bias = 0.0
-shadow_normal_bias = 0.0
+shadow_bias = 0.01
+shadow_normal_bias = 0.17
 shadow_transmittance_bias = -1.95
-shadow_opacity = 0.0
-shadow_blur = 0.218
+shadow_blur = 4.983
+distance_fade_enabled = true
 spot_range = 13.252
 spot_attenuation = -0.09
 spot_angle = 63.28
@@ -476,6 +486,13 @@ transform = Transform3D(-4.5924274e-08, 0, 1.050625, 0, 1.050625, 0, -1.050625, 
 
 [node name="ventnova left" parent="." instance=ExtResource("23_m64nd")]
 transform = Transform3D(-4.480417e-08, 0, -1.025, 0, 1.025, 0, 1.025, 0, -4.480417e-08, -1.670006, 0.4632973, -2.1216507)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(16.279346, 0, 0, 0, 16.279346, 0, 0, 0, 16.279346, 0, 0, 0)
+mesh = SubResource("SphereMesh_m64nd")
+surface_material_override/0 = SubResource("StandardMaterial3D_ye0uq")
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

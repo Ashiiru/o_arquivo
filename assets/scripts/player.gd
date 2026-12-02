@@ -331,7 +331,7 @@ func journal_well_done():
 	
 func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)	
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTAO_CLICK_1)	
 		
 		#ANIMACA BOTAO
 		var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -392,7 +392,7 @@ func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_positi
 		tween_reset.tween_property(button_send_journals,"position", Vector3 (0.453, -0.439, 0.158), 0.15)
 		
 		send_journals_area.journal_sending()
-		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_BUTTON_HOVER)
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTAO_CLICK_1)
 		
 		
 		

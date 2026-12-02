@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dcfdd1jd2f11d"]
+[gd_scene load_steps=15 format=3 uid="uid://dcfdd1jd2f11d"]
 
 [ext_resource type="Script" uid="uid://dih462q0x2hwl" path="res://assets/scripts/audio_manager/AudioManager.gd" id="1_aop2f"]
 [ext_resource type="Script" uid="uid://dq66tgjym5gog" path="res://assets/scripts/audio_manager/SoundEffectSetting.gd" id="2_wlkeb"]
@@ -7,8 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c83vvhu0f6d1s" path="res://assets/audio/largar jornal 2.mp3" id="5_xofch"]
 [ext_resource type="AudioStream" uid="uid://ba8d0d23vvtdk" path="res://assets/audio/largar jornal 3.mp3" id="6_814lx"]
 [ext_resource type="AudioStream" uid="uid://c4nwoogfm1py3" path="res://assets/audio/pegar jornal 1.mp3" id="7_sccch"]
-[ext_resource type="AudioStream" uid="uid://wib4ervwj1me" path="res://assets/audio/botao click 1.mp3" id="8_814lx"]
-[ext_resource type="AudioStream" uid="uid://be23lr108k7tj" path="res://assets/audio/botao click 2.mp3" id="9_sccch"]
+[ext_resource type="AudioStream" uid="uid://c3tjbwrbpdpnh" path="res://assets/audio/botao_click_4.wav" id="8_xofch"]
 
 [sub_resource type="Resource" id="Resource_s3kbb"]
 script = ExtResource("2_wlkeb")
@@ -39,21 +38,17 @@ metadata/_custom_type_script = "uid://dq66tgjym5gog"
 script = ExtResource("2_wlkeb")
 type = 4
 sound_effect = ExtResource("7_sccch")
+volume = -12.0
 pitch_randomness = 0.12
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
-[sub_resource type="Resource" id="Resource_qmu8u"]
+[sub_resource type="Resource" id="Resource_5rvhj"]
 script = ExtResource("2_wlkeb")
 type = 5
-sound_effect = ExtResource("8_814lx")
-metadata/_custom_type_script = "uid://dq66tgjym5gog"
-
-[sub_resource type="Resource" id="Resource_t2fdw"]
-script = ExtResource("2_wlkeb")
-type = 6
-sound_effect = ExtResource("9_sccch")
+sound_effect = ExtResource("8_xofch")
+pitch_randomness = 0.25
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [node name="AudioManager" type="Node2D"]
 script = ExtResource("1_aop2f")
-sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb"), SubResource("Resource_aar20"), SubResource("Resource_yatpp"), SubResource("Resource_xpk2j"), SubResource("Resource_a654p"), SubResource("Resource_qmu8u"), SubResource("Resource_t2fdw")])
+sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb"), SubResource("Resource_aar20"), SubResource("Resource_yatpp"), SubResource("Resource_xpk2j"), SubResource("Resource_a654p"), SubResource("Resource_5rvhj")])
