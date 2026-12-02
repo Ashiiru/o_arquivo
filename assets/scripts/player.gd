@@ -5,6 +5,13 @@ var animacao_a_decorrer = false
 
 var lost_life = false
 
+
+#variaveis para o zoom
+var current_fov : float  = 75.0
+var target_fov : float = 40.0
+var zooming_fov : bool = false
+
+
 #vidas
 var missing_count = 5
 var wrong_count = 5
@@ -79,7 +86,7 @@ func _tracar_linha_reta(collider, ponto_inicial: Vector3, ponto_final: Vector3, 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta):
+func _physics_process(delta):
 
 	#print("Esta algum jornal em cena?", is_journal_in_scene)
 	
@@ -203,19 +210,45 @@ func _physics_process(_delta):
 	
 				dragging_body.gravity_scale = 0
 				_set_ignore_boletins(dragging_body, true)
-				
 	
-				
-func _input(event):
+	
+	
+	
+	if zooming_fov == true and animacao_a_decorrer == false:	
+		#var was_pressed := true
+		if target_fov <= self.fov:
+			self.fov -= delta * 200
+			print("this is the zoom state: ", zooming_fov)
+			
+	if zooming_fov == false:
+		if current_fov >= self.fov:
+			self.fov += delta * 200
+			print("this is the zoom state: ", zooming_fov)
+
+func _unhandled_input(event: InputEvent):
 	if event is InputEventMouseButton and dragging_body != null:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			#print("o botao foi largado")
 			
+			
 			dragging_body.gravity_scale = 0.2
 			_set_ignore_boletins(dragging_body, false)
 			dragging_body = null
+	
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			print("cliquei")
+			zooming_fov = true
+		if	event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+			zooming_fov = false
+			print("larguei")
+			print("This is the target fov: ", target_fov)
+			print("This is the current fov: ", self.fov)
 			
-			
+		
+		
+
+
 				#isto era dava overwrite na global position, para um melhor efeito estou a usar o rigidbody e agora tenho de trabalhar com forcas fisicas
 				#var parent_drag = collider.get_parent() 
 				#parent_drag.global_position = Vector3(collision_point.x, parent_drag.global_position.y, collision_point.z)
