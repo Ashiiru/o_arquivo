@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=49 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -19,9 +19,12 @@
 [ext_resource type="PackedScene" uid="uid://dw4f1xh8x232a" path="res://assets/modelos 3d/parede.glb" id="22_q5xp6"]
 [ext_resource type="PackedScene" uid="uid://ct3leirfw1hwy" path="res://assets/modelos 3d/ventnova.glb" id="23_m64nd"]
 [ext_resource type="PackedScene" uid="uid://cbyus6soyawip" path="res://assets/modelos 3d/botao right.glb" id="24_k0jt7"]
+[ext_resource type="AudioStream" uid="uid://k5e8ssd0m8kk" path="res://assets/audio/1 HOURS FLUORESCENT LIGHT Sounds for Sleeping Sleep and Relaxation Sana Ambient Sounds.mp3" id="24_pqtk7"]
 [ext_resource type="PackedScene" uid="uid://dhhes2kelqmw4" path="res://assets/modelos 3d/caneca.glb" id="24_ye0uq"]
+[ext_resource type="AudioStream" uid="uid://dqbeckv4pcgse" path="res://assets/audio/ambiente jogo.mp3" id="25_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://h6utcl8lnso" path="res://assets/modelos 3d/vent.glb" id="25_k0jt7"]
 [ext_resource type="PackedScene" uid="uid://duh1w2s3q05xm" path="res://assets/modelos 3d/botao  left.glb" id="25_pqtk7"]
+[ext_resource type="PackedScene" uid="uid://cl1iarxffayyr" path="res://assets/modelos 3d/quadro.glb" id="26_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
@@ -511,6 +514,28 @@ transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-
 transform = Transform3D(16.279346, 0, 0, 0, 16.279346, 0, 0, 0, 16.279346, 0, 0, 0.006132126)
 mesh = SubResource("SphereMesh_m64nd")
 surface_material_override/0 = SubResource("StandardMaterial3D_ye0uq")
+
+[node name="som luz" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1777737, -1.9374352)
+stream = ExtResource("24_pqtk7")
+volume_db = 1.194
+unit_size = 1.06
+autoplay = true
+max_distance = 61.13
+panning_strength = 2.59
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.321623)
+stream = ExtResource("25_jbgu6")
+volume_db = -16.716
+unit_size = 22.46
+max_db = 1.657
+pitch_scale = 0.82
+autoplay = true
+doppler_tracking = 1
+
+[node name="quadro2" parent="." instance=ExtResource("26_jbgu6")]
+transform = Transform3D(-4.2902727e-07, 0, 9.815, 0, 9.815, 0, -9.815, 0, -4.2902727e-07, -0.014759594, 1.5653664, -3.33534)
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

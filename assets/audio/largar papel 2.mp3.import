@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bv7436s4fe4aj"
+path="res://.godot/imported/largar papel 2.mp3-4ff359882902fee7b78044c09a5ac890.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/largar papel 2.mp3"
+dest_files=["res://.godot/imported/largar papel 2.mp3-4ff359882902fee7b78044c09a5ac890.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

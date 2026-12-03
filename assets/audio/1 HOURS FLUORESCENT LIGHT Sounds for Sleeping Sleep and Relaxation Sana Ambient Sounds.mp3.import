@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://k5e8ssd0m8kk"
+path="res://.godot/imported/1 HOURS FLUORESCENT LIGHT Sounds for Sleeping Sleep and Relaxation Sana Ambient Sounds.mp3-0abcbc93eb8c3fa0c938366511a895ee.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/1 HOURS FLUORESCENT LIGHT Sounds for Sleeping Sleep and Relaxation Sana Ambient Sounds.mp3"
+dest_files=["res://.godot/imported/1 HOURS FLUORESCENT LIGHT Sounds for Sleeping Sleep and Relaxation Sana Ambient Sounds.mp3-0abcbc93eb8c3fa0c938366511a895ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

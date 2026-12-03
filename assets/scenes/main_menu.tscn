@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ciodj8rw2mo0m"]
+
+[node name="main menu" type="Node2D"]
+
+[node name="botoes" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Começar" type="Button" parent="botoes"]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 38.0
+offset_right = 210.0
+offset_bottom = 69.0
+text = "Começar
+"
+
+[node name="Sair" type="Button" parent="botoes"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 82.0
+offset_right = 201.0
+offset_bottom = 113.0
+text = "Sair
+"

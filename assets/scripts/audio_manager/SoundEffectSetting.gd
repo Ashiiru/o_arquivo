@@ -5,12 +5,13 @@ extends Resource
 ## Stores the different types of sounds effects available to be played to distinguish them from another. Each new SoundEffect resource created should add to this enum, to allow them to be easily instantiated via [method AudioManager.create_2d_audio_at_location()] and [method AudioManager.create_audio()].
 enum SOUND_EFFECT_TYPE {
 	UI_BUTTON_HOVER,
-	LARGAR_JORNAL_1,
-	LARGAR_JORNAL_2,
-	LARGAR_JORNAL_3,
 	PEGAR_JORNAL_1,
 	BOTAO_CLICK_1,
 	BOTAO_CLICK_2,
+	LARGAR_PAPEL_1,
+	LARGAR_PAPEL_2,
+	LARGAR_JORNAL_1,
+	
 }
 
 @export_range(0, 10) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.

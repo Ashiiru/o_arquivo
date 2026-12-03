@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://dq66tgjym5gog" path="res://assets/scripts/audio_manager/SoundEffectSetting.gd" id="2_wlkeb"]
 [ext_resource type="AudioStream" uid="uid://b2han638esgm7" path="res://assets/audio/ui_button_hover.mp3" id="3_kwh6p"]
 [ext_resource type="AudioStream" uid="uid://lpcsoa6jqw10" path="res://assets/audio/largar jornal 1.mp3" id="4_5rvhj"]
-[ext_resource type="AudioStream" uid="uid://c83vvhu0f6d1s" path="res://assets/audio/largar jornal 2.mp3" id="5_xofch"]
-[ext_resource type="AudioStream" uid="uid://ba8d0d23vvtdk" path="res://assets/audio/largar jornal 3.mp3" id="6_814lx"]
+[ext_resource type="AudioStream" uid="uid://cw077itqlxfbp" path="res://assets/audio/largar papel 1.mp3" id="6_5rvhj"]
 [ext_resource type="AudioStream" uid="uid://c4nwoogfm1py3" path="res://assets/audio/pegar jornal 1.mp3" id="7_sccch"]
+[ext_resource type="AudioStream" uid="uid://bv7436s4fe4aj" path="res://assets/audio/largar papel 2.mp3" id="7_xofch"]
 [ext_resource type="AudioStream" uid="uid://c3tjbwrbpdpnh" path="res://assets/audio/botao_click_4.wav" id="8_xofch"]
 
 [sub_resource type="Resource" id="Resource_s3kbb"]
@@ -14,26 +14,6 @@ script = ExtResource("2_wlkeb")
 sound_effect = ExtResource("3_kwh6p")
 volume = -12.0
 pitch_randomness = 0.01
-metadata/_custom_type_script = "uid://dq66tgjym5gog"
-
-[sub_resource type="Resource" id="Resource_aar20"]
-script = ExtResource("2_wlkeb")
-type = 1
-sound_effect = ExtResource("4_5rvhj")
-volume = -12.0
-pitch_randomness = 0.5
-metadata/_custom_type_script = "uid://dq66tgjym5gog"
-
-[sub_resource type="Resource" id="Resource_yatpp"]
-script = ExtResource("2_wlkeb")
-type = 2
-sound_effect = ExtResource("5_xofch")
-metadata/_custom_type_script = "uid://dq66tgjym5gog"
-
-[sub_resource type="Resource" id="Resource_xpk2j"]
-script = ExtResource("2_wlkeb")
-type = 3
-sound_effect = ExtResource("6_814lx")
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [sub_resource type="Resource" id="Resource_a654p"]
@@ -46,11 +26,29 @@ metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [sub_resource type="Resource" id="Resource_5rvhj"]
 script = ExtResource("2_wlkeb")
-type = 5
+type = 2
 sound_effect = ExtResource("8_xofch")
 pitch_randomness = 0.25
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
+[sub_resource type="Resource" id="Resource_814lx"]
+script = ExtResource("2_wlkeb")
+type = 4
+sound_effect = ExtResource("6_5rvhj")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="Resource" id="Resource_sccch"]
+script = ExtResource("2_wlkeb")
+type = 5
+sound_effect = ExtResource("7_xofch")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="Resource" id="Resource_xofch"]
+script = ExtResource("2_wlkeb")
+type = 6
+sound_effect = ExtResource("4_5rvhj")
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
 [node name="AudioManager" type="Node2D"]
 script = ExtResource("1_aop2f")
-sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb"), SubResource("Resource_aar20"), SubResource("Resource_yatpp"), SubResource("Resource_xpk2j"), SubResource("Resource_a654p"), SubResource("Resource_5rvhj")])
+sound_effects = Array[ExtResource("2_wlkeb")]([SubResource("Resource_s3kbb"), SubResource("Resource_a654p"), SubResource("Resource_5rvhj"), SubResource("Resource_814lx"), SubResource("Resource_sccch"), SubResource("Resource_xofch")])

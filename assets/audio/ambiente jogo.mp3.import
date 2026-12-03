@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dqbeckv4pcgse"
+path="res://.godot/imported/ambiente jogo.mp3-3a0b741b0713fbf6ee8607c863796db2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/ambiente jogo.mp3"
+dest_files=["res://.godot/imported/ambiente jogo.mp3-3a0b741b0713fbf6ee8607c863796db2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
