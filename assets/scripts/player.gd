@@ -76,9 +76,10 @@ func _ready() -> void:
 	
 	
 #func traçar linha reta! Coloquei isto numa funcao a parte para evitar problemas com a primeira como estava a verificar	
-func _tracar_linha_reta(collider, ponto_inicial: Vector3, ponto_final: Vector3, max_passos: int = 80) -> void:
+func _lock_straight_line(collider, ponto_inicial: Vector3, ponto_final: Vector3, max_passos: int = 80) -> void:
 	var distancia = ponto_inicial.distance_to(ponto_final)
 	var passos = clamp(int(distancia / 0.005), 1, max_passos)
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PEGAR_JORNAL_1)	
 	for i in range(passos + 1):
 		var t = float(i) / float(passos)
 		ponto_intermedio = ponto_inicial.lerp(ponto_final, t)
@@ -103,6 +104,23 @@ func _physics_process(delta):
 		var query = PhysicsRayQueryParameters3D.create(origin, end)
 		var result = space_state.intersect_ray(query)
 		
+		
+		
+		
+		#PAN CAMARA ROTACAO
+		var viewport_size : Vector2 = get_viewport().get_visible_rect().size
+		var center : Vector2 = viewport_size * 0.5
+		var proportional_pos = (mouse_pos/center )-Vector2.ONE
+		var pitch_scale : float = 15 if zooming_fov else 5.0
+		var target_pitch : float = -87 -(proportional_pos.y) * pitch_scale
+		#var target_yaw : float = (proportional_pos.x) * 2
+		
+		
+		var target_yaw = 0
+		var target_roll = 0
+		var target_rotation = Vector3(target_pitch, target_yaw, 0.0)
+		self.rotation_degrees = self.rotation_degrees.lerp(target_rotation, delta * 4)
+		
 		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so grava o local_pos e manda o sinal
 		if result and result.collider.name == "Jornal_rigidbody":
 			query.exclude = [result.collider.get_rid()]
@@ -122,7 +140,7 @@ func _physics_process(delta):
 				
 				if shift_ativo:
 					if ultimo_ponto_ancora!= null and not shift_linha_usada:
-						_tracar_linha_reta(collider, ultimo_ponto_ancora, local_pos)
+						_lock_straight_line(collider, ultimo_ponto_ancora, local_pos)
 						
 						ultimo_ponto_ancora = local_pos
 						last_local_pos = local_pos
@@ -183,6 +201,18 @@ func _physics_process(delta):
 		query.collision_mask = 1
 		var result = space_state.intersect_ray(query)
 		
+		#PAN CAMARA ROTACAO
+		var viewport_size : Vector2 = get_viewport().get_visible_rect().size
+		var center : Vector2 = viewport_size * 0.5
+		var proportional_pos = (mouse_pos/center )-Vector2.ONE
+	
+		var target_pitch : float = -(proportional_pos.y) * 15
+		var target_yaw : float = -(proportional_pos.x) * 15
+		var target_roll = 0
+		var target_rotation = Vector3(target_pitch, target_yaw, 0.0)
+		self.rotation_degrees = self.rotation_degrees.lerp(target_rotation, delta * 4)
+		
+		
 		
 		if result and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			
@@ -211,7 +241,7 @@ func _physics_process(delta):
 				dragging_body.gravity_scale = 0
 				_set_ignore_boletins(dragging_body, true)
 	
-	
+		
 	
 	
 	if zooming_fov == true and animacao_a_decorrer == false:	
@@ -224,7 +254,17 @@ func _physics_process(delta):
 		if current_fov >= self.fov:
 			self.fov += delta * 200
 			print("this is the zoom state: ", zooming_fov)
+	
+	
+	
+	
+	#self.rotation_degrees.x += -(proportional_pos.y)
+	#self.rotation_degrees.y += -(proportional_pos.x)
+	
+	
 
+	#self.rotation_degrees.y = self.rotation_degrees.y.lerp(mouse_pos.y, delta * 4)
+	
 func _unhandled_input(event: InputEvent):
 	if event is InputEventMouseButton and dragging_body != null:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
@@ -289,23 +329,23 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 		
 		
 	
-	if lapis == true:
-		#top view
-		animacao_a_decorrer = true
-		var AnimCameraTop = create_tween()
-		AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -2.093), 0.1)
-		AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0.1)
-		#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
-		await AnimCameraTop.finished
-		animacao_a_decorrer = false
+		if lapis == true:
+			#top view
+			animacao_a_decorrer = true
+			var AnimCameraTop = create_tween()
+			AnimCameraTop.tween_property(self, "position", Vector3(0, 0.268, -2.093), 0.1)
+			AnimCameraTop.parallel().tween_property(self, "rotation_degrees", Vector3(-87,0 ,0), 0.1)
+			#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
+			await AnimCameraTop.finished
+			animacao_a_decorrer = false
 		
 		
 		
-	if lapis == false:
-		#posicao inicial 
-		var AnimCameraOriginal = create_tween()
-		AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.371 ,-0.248) , 0.1)
-		AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.1)
+		if lapis == false:
+			#posicao inicial 
+			var AnimCameraOriginal = create_tween()
+			AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.371 ,-0.248) , 0.1)
+			AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.1)
 	
 	
 
@@ -415,3 +455,5 @@ func _checking_correction():
 #RAY CASTING
 #https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
 #https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html#collisionobject3d
+#LERP
+#https://docs.godotengine.org/en/stable/tutorials/math/interpolation.html

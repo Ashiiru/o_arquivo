@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+/tmp/
+assets/scenes/main.tscn5871333202.tmp
+assets/scenes/main.tscn5144627522.tmp
