@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=50 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -24,8 +24,9 @@
 [ext_resource type="AudioStream" uid="uid://dqbeckv4pcgse" path="res://assets/audio/ambiente jogo.mp3" id="25_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://h6utcl8lnso" path="res://assets/modelos 3d/vent.glb" id="25_k0jt7"]
 [ext_resource type="PackedScene" uid="uid://duh1w2s3q05xm" path="res://assets/modelos 3d/botao  left.glb" id="25_pqtk7"]
-[ext_resource type="PackedScene" uid="uid://cl1iarxffayyr" path="res://assets/modelos 3d/quadro.glb" id="26_jbgu6"]
+[ext_resource type="PackedScene" uid="uid://ce6eyxqhx0qec" path="res://assets/modelos 3d/quadro1.glb" id="26_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
+[ext_resource type="PackedScene" uid="uid://ciodj8rw2mo0m" path="res://assets/scenes/main_menu.tscn" id="27_jbgu6"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
 script = ExtResource("2_v3q3d")
@@ -129,7 +130,7 @@ diffuse_mode = 3
 albedo_color = Color(0, 0, 0, 1)
 metallic = 0.5
 metallic_specular = 1.0
-roughness = 0.37
+roughness = 0.0
 
 [node name="main" type="Node3D"]
 
@@ -359,7 +360,7 @@ transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661
 transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49802756, -0.4919452, -0.21861708)
 
 [node name="BUTTON_STRUCTURE" parent="Vent/botao  left" index="2"]
-transform = Transform3D(0.09975735, 0, 3.996803e-15, 0, 0.09975735, 0, -3.996803e-15, 0, 0.09975735, 0.38628805, -0.24085237, -0.03711033)
+transform = Transform3D(0.09975735, 0, 4.440892e-15, 0, 0.09975735, 0, -4.440892e-15, 0, 0.09975735, 0.37833714, -0.24085237, -0.03711033)
 
 [node name="vent_left2" type="CollisionShape3D" parent="Vent"]
 transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.841297, -0.27403712, -1.6319293)
@@ -499,14 +500,20 @@ spot_attenuation = -0.09
 spot_angle = 63.28
 spot_angle_attenuation = 1.4142134
 
-[node name="parede2" parent="." instance=ExtResource("22_q5xp6")]
-transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, 0.094486415, 0.65659297, -3.4788117)
+[node name="parede" parent="." instance=ExtResource("22_q5xp6")]
+transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 2.335, -3.418)
 
 [node name="ventnova right" parent="." instance=ExtResource("23_m64nd")]
 transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 1.9645658, 0.63977623, -2.1207309)
 
+[node name="ventnova left3" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(-5.6257974e-08, 2.9344006e-14, -1.2870325, 6.0407125e-28, 1.2870325, 2.9344003e-14, 1.2870325, -3.1481539e-21, -5.6257974e-08, -1.9282794, 0.67202735, -2.186002)
+
+[node name="ventnova left2" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(1.3877238e-07, -2.0954054e-14, 1.2935, -1.9531306e-07, -1.2935, -4.0206867e-21, 1.2935, -1.9531306e-07, -1.3877238e-07, -2.43187, 3.4187405, -2.1539068)
+
 [node name="ventnova left" parent="." instance=ExtResource("23_m64nd")]
-transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, -1.9257488, 0.6582249, -2.1216507)
+transform = Transform3D(5.2235112e-08, -7.887283e-15, -1.195, -1.8044e-07, -1.195, 0, -1.195, 1.8044e-07, -5.2235112e-08, 2.460332, 3.3011951, -2.1323915)
 
 [node name="Node3D" type="Node3D" parent="."]
 
@@ -534,8 +541,17 @@ pitch_scale = 0.82
 autoplay = true
 doppler_tracking = 1
 
-[node name="quadro2" parent="." instance=ExtResource("26_jbgu6")]
-transform = Transform3D(-4.2902727e-07, 0, 9.815, 0, 9.815, 0, -9.815, 0, -4.2902727e-07, -0.014759594, 1.5653664, -3.33534)
+[node name="quadro1" parent="." instance=ExtResource("26_jbgu6")]
+transform = Transform3D(-2.9505188e-08, 0, 0.675, 0, 0.675, 0, -0.675, 0, -2.9505188e-08, 0.012069523, 1.4669398, -3.279869)
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.06385315, -0.9979593, 0, 0.9979593, -0.06385315, 0.012391895, 0.6512319, -3.1290667)
+spot_range = 0.39
+spot_attenuation = 1.79
+spot_angle = 81.34
+spot_angle_attenuation = 5.0982285
+
+[node name="main menu" parent="." instance=ExtResource("27_jbgu6")]
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

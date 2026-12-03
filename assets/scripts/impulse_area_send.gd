@@ -38,5 +38,6 @@ func journal_sending():
 		journal_instance_inside.sleeping = false
 		journal_instance_inside.apply_central_impulse(Vector3(0.0, 2, 0.0))
 		checking_y = true
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.JORNAL_SUGADO)
 	else:
 		return

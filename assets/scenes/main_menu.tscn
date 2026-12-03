@@ -1,27 +1,89 @@
-[gd_scene format=3 uid="uid://ciodj8rw2mo0m"]
+[gd_scene load_steps=4 format=3 uid="uid://ciodj8rw2mo0m"]
 
-[node name="main menu" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://d1mq8yp8q6cec" path="res://assets/ui/title_screen.png" id="1_obrqb"]
+[ext_resource type="PackedScene" uid="uid://c6a51klmi8k3n" path="res://assets/scenes/generic_button_ui.tscn" id="1_v1ppo"]
+[ext_resource type="Texture2D" uid="uid://d0uxxpdb0snfi" path="res://assets/ui/TITULO JOGO FUNDO PNG.png" id="2_obrqb"]
+
+[node name="main menu" type="CanvasLayer"]
+
+[node name="Cred" parent="." instance=ExtResource("1_v1ppo")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -33.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9387952, 0.8638083, 0.75484604, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_constants/outline_size = 5
+disabled = false
+text = "Créditos
+"
 
 [node name="botoes" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Começar" type="Button" parent="botoes"]
-layout_mode = 0
-offset_left = 133.0
-offset_top = 38.0
-offset_right = 210.0
-offset_bottom = 69.0
+[node name="TitleScreen" type="Sprite2D" parent="botoes"]
+position = Vector2(13.74, -176.235)
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("1_obrqb")
+
+[node name="TituloJogoFundoPng" type="Sprite2D" parent="botoes"]
+visible = false
+position = Vector2(17, -139.18)
+scale = Vector2(0.685, 0.685)
+texture = ExtResource("2_obrqb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="botoes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Começar" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_constants/outline_size = 5
+disabled = false
 text = "Começar
 "
 
-[node name="Sair" type="Button" parent="botoes"]
-layout_mode = 0
-offset_left = 140.0
-offset_top = 82.0
-offset_right = 201.0
-offset_bottom = 113.0
+[node name="Def" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_constants/outline_size = 5
+disabled = false
+text = "Definições"
+
+[node name="Sair" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_constants/outline_size = 5
+disabled = false
 text = "Sair
 "
