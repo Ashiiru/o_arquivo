@@ -375,10 +375,10 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 		
 		#ANIMACA BOTAO
 		var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button_more_journals, "position", Vector3(0.418, -0.439, -0.313), 0.15)
+		tween.tween_property(button_more_journals, "position", Vector3(0.498, -0.492, -0.190), 0.15)
 		await tween.finished
 		var tween_reset = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween_reset.tween_property(button_more_journals,"position", Vector3 (0.418, -0.439, -0.348), 0.15)
+		tween_reset.tween_property(button_more_journals,"position", Vector3 (0.498, -0.492, -0.219), 0.15)
 		
 		if first_of_the_day == true:
 			active_instrucoes = instrucoes_scene.instantiate()
@@ -426,10 +426,10 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button_send_journals, "position", Vector3(0.429, -0.439, 0.158), 0.15)
+		tween.tween_property(button_send_journals, "position", Vector3(0.535, -0.386, -0.008), 0.15)
 		await tween.finished
 		var tween_reset = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween_reset.tween_property(button_send_journals,"position", Vector3 (0.453, -0.439, 0.158), 0.15)
+		tween_reset.tween_property(button_send_journals,"position", Vector3 (0.565, -0.386, -0.008), 0.15)
 		
 		send_journals_area.journal_sending()
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTAO_CLICK_1)

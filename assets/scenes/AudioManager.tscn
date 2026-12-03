@@ -20,6 +20,8 @@ metadata/_custom_type_script = "uid://dq66tgjym5gog"
 script = ExtResource("2_wlkeb")
 type = 1
 sound_effect = ExtResource("4_5rvhj")
+volume = -12.0
+pitch_randomness = 0.5
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [sub_resource type="Resource" id="Resource_yatpp"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=46 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -106,7 +106,11 @@ size = Vector3(0.86, 0.075, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ov4sg"]
 size = Vector3(0.86, 0.075, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_m64nd"]
+size = Vector3(0.86, 0.075, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_p5d64"]
+size = Vector3(1, 1.14, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ytb86"]
 
@@ -169,10 +173,10 @@ shape = SubResource("BoxShape3D_mr7gh")
 transform = Transform3D(-1, 0, -8.7422784e-08, 0, 0.9999999, 0, 8.742278e-08, 0, -1.0000001, 0.07356694, -0.014947891, 0.20076609)
 
 [node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.9381703, -0.2871191, -1.3768821)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 1.1313708, -0.22516644, -1.2466222)
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Botao_Send_Journals"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5.7738256, 2.8318074, -2.8316615)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5.7738256, 2.8318076, -2.8316622)
 shape = SubResource("BoxShape3D_kpi06")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Botao_Send_Journals"]
@@ -187,7 +191,7 @@ collision_layer = 2
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_right"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0, 0.38738728)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6850474, 0, 0.66275656)
 shape = SubResource("BoxShape3D_dfgan")
 
 [node name="desk_cameraa" type="StaticBody3D" parent="desk_bounds"]
@@ -214,7 +218,7 @@ collision_layer = 2
 input_ray_pickable = false
 
 [node name="desk_left" type="CollisionShape3D" parent="desk_bounds/desk_left"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45609748, 0, 0.3873874)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17773521, 0, 0.64254045)
 shape = SubResource("BoxShape3D_dfgan")
 
 [node name="daily_update" type="CanvasLayer" parent="."]
@@ -320,15 +324,15 @@ transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721
 shape = SubResource("BoxShape3D_48cn3")
 
 [node name="vent_up" type="CollisionShape3D" parent="Vent"]
-transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7721967, -0.27403712, -2.7229834)
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7676607, -0.13963792, -2.5991309)
 shape = SubResource("BoxShape3D_ov4sg")
 
 [node name="vent_left" type="CollisionShape3D" parent="Vent"]
-transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.3555565, -0.27403712, -2.1760106)
-shape = SubResource("BoxShape3D_ov4sg")
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.3555565, -0.27403712, -2.133799)
+shape = SubResource("BoxShape3D_m64nd")
 
 [node name="Botao_More_Journals" type="StaticBody3D" parent="Vent"]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.8309308, -0.40904856, -1.3768821)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.9861909, -0.47258282, -1.2808475)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/Botao_More_Journals"]
 transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -5.1711645, 2.2515292, -2.4523737)
@@ -345,11 +349,17 @@ visible = false
 [node name="botao  left" parent="Vent" instance=ExtResource("25_pqtk7")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, -1.6958148, 0.3458866, -2.129253)
 
+[node name="BUTTN_ANIMATED_PART" parent="Vent/botao  left" index="0"]
+transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49810374, -0.49216774, -0.18863285)
+
 [node name="botao_animar" parent="Vent/botao  left" index="1"]
-transform = Transform3D(0.03324169, 0, 0, 0, 0, -0.03324169, 0, 0.03324169, 0, 0.418, -0.439, -0.348)
+transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49802756, -0.4919452, -0.21861708)
+
+[node name="BUTTON_STRUCTURE" parent="Vent/botao  left" index="2"]
+transform = Transform3D(0.09975735, 0, 3.996803e-15, 0, 0.09975735, 0, -3.996803e-15, 0, 0.09975735, 0.38628805, -0.24085237, -0.03711033)
 
 [node name="vent_left2" type="CollisionShape3D" parent="Vent"]
-transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.6937256)
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.841297, -0.27403712, -1.6319293)
 shape = SubResource("BoxShape3D_ov4sg")
 
 [node name="impulse_area" type="Area3D" parent="Vent/vent_left2"]
@@ -357,7 +367,7 @@ input_ray_pickable = false
 script = ExtResource("10_48cn3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/vent_left2/impulse_area"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066887, -0.59781003, -0.5123312)
 shape = SubResource("BoxShape3D_p5d64")
 
 [node name="Vent_send" type="StaticBody3D" parent="."]
@@ -372,18 +382,30 @@ transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721
 shape = SubResource("BoxShape3D_48cn3")
 
 [node name="vent_up" type="CollisionShape3D" parent="Vent_send"]
-transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7721967, -0.27403712, -2.6757894)
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.9157099, -0.27403712, -2.7830052)
 shape = SubResource("BoxShape3D_ov4sg")
 
 [node name="vent_left" type="CollisionShape3D" parent="Vent_send"]
-transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.236991, -0.27403712, -2.1760106)
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.6512399, -0.27403712, -2.3057535)
 shape = SubResource("BoxShape3D_ov4sg")
 
 [node name="botao right" parent="Vent_send" instance=ExtResource("24_k0jt7")]
 transform = Transform3D(-5.0923767e-08, 0, 1.165, 0, 1.165, 0, -1.165, 0, -5.0923767e-08, -1.7436807, 0.38490897, -2.2917676)
 
+[node name="BUTTN_ANIMATED_PART" parent="Vent_send/botao right" index="0"]
+transform = Transform3D(2.220446e-16, -0.03324169, 0, 0, 0, -0.03324169, 0.03324169, 2.220446e-16, 0, 0.543028, -0.38604414, -0.008263946)
+
+[node name="botao_animar" parent="Vent_send/botao right" index="1"]
+transform = Transform3D(2.220446e-16, -0.03324169, 0, 0, 0, -0.03324169, 0.03324169, 2.220446e-16, 0, 0.56496394, -0.38604414, -0.008263946)
+
+[node name="BUTTON_STRUCTURE_001" parent="Vent_send/botao right" index="2"]
+transform = Transform3D(-1.1892e-08, 0, -0.09975734, 0, 0.09975734, 0, 0.09975734, 0, -1.1892e-08, 0.49669313, -0.37892735, 0.006759286)
+
+[node name="BUTTON_CABLES" parent="Vent_send/botao right" index="3"]
+transform = Transform3D(2.0991156, 0, 0, 0, 5.503278, 0, -7.1054274e-15, 0, 4.875115, 0.46679223, -0.5344664, -0.00742507)
+
 [node name="vent_left2" type="CollisionShape3D" parent="Vent_send"]
-transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.8532758)
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.8188527)
 shape = SubResource("BoxShape3D_ov4sg")
 
 [node name="impulse_area_up" type="Area3D" parent="Vent_send/vent_left2" node_paths=PackedStringArray("player")]
@@ -457,10 +479,6 @@ script = ExtResource("12_ua5jh")
 [node name="AnimationManager" type="Node" parent="."]
 script = ExtResource("21_onyvt")
 
-[node name="vent2" parent="." instance=ExtResource("25_k0jt7")]
-transform = Transform3D(-4.5241286e-08, 0, 1.035, 0, 1.035, 0, -1.035, 0, -4.5241286e-08, 1.6554731, 0.5010828, -2.1420944)
-visible = false
-
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.16740552, 0.9858881, 0, -0.9858881, -0.16740552, 0, 3.2130892, -1.8890547)
 light_energy = 1.375
@@ -482,15 +500,15 @@ spot_angle_attenuation = 1.4142134
 transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, 0.094486415, 0.65659297, -3.4788117)
 
 [node name="ventnova right" parent="." instance=ExtResource("23_m64nd")]
-transform = Transform3D(-4.5924274e-08, 0, 1.050625, 0, 1.050625, 0, -1.050625, 0, -4.5924274e-08, 1.7046742, 0.5055455, -2.1207309)
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 1.9645658, 0.63977623, -2.1207309)
 
 [node name="ventnova left" parent="." instance=ExtResource("23_m64nd")]
-transform = Transform3D(-4.480417e-08, 0, -1.025, 0, 1.025, 0, 1.025, 0, -4.480417e-08, -1.670006, 0.4632973, -2.1216507)
+transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, -1.9257488, 0.6582249, -2.1216507)
 
 [node name="Node3D" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
-transform = Transform3D(16.279346, 0, 0, 0, 16.279346, 0, 0, 0, 16.279346, 0, 0, 0)
+transform = Transform3D(16.279346, 0, 0, 0, 16.279346, 0, 0, 0, 16.279346, 0, 0, 0.006132126)
 mesh = SubResource("SphereMesh_m64nd")
 surface_material_override/0 = SubResource("StandardMaterial3D_ye0uq")
 
@@ -499,8 +517,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ye0uq")
 [connection signal="mouse_entered" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_exited"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Continue" to="daily_update" method="_on_continue_pressed"]
-[connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
+[connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
 [connection signal="body_entered" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_entered"]
 [connection signal="button_up" from="LoosingScreen/Control/VBoxContainer/Retry" to="LoosingScreen" method="_on_retry_button_up"]
