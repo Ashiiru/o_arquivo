@@ -5,7 +5,7 @@ var animacao_a_decorrer = false
 
 var lost_life = false
 
-
+var game_started = false
 #variaveis para o zoom
 var current_fov : float  = 75.0
 var target_fov : float = 40.0
@@ -190,7 +190,7 @@ func _physics_process(delta):
 			
 				
 	#Isto checka se o lapis é falso e se nao a aniamcao a decorrer e faz o mesmo que em cima mas desta vez é falso. Vou fazer aqui a logica para dar drag.
-	if lapis == false and animacao_a_decorrer == false:
+	if lapis == false and animacao_a_decorrer == false and game_started == true:
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
 		var direction = project_ray_normal(mouse_pos)

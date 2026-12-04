@@ -1,5 +1,9 @@
 extends Node
+var player : Camera3D = null
 
+func _ready() -> void:
+	if player == null:
+		player = get_tree().root.find_child("Camera3D", true, false) as Camera3D
 func play_sequential_fade(source_node: Node) -> void:
 	var elementos = _obtain_all_children(source_node)
 	
@@ -29,7 +33,7 @@ func fade_out(source_node: Node) -> void:
 		
 func _obtain_all_children(source_node: Node, list: Array = []) -> Array:
 	for child in source_node.get_children():
-		if child is Label or child is Button or child is ColorRect or child is TextureRect:
+		if child is Label or child is Button or child is ColorRect or child is TextureRect or child is Sprite2D:
 			list.append(child)
 		_obtain_all_children(child, list)
 	return list
@@ -37,3 +41,14 @@ func _obtain_all_children(source_node: Node, list: Array = []) -> Array:
 
 func _on_request_fade_in(source_node: Node) -> void:
 	play_sequential_fade(source_node)
+
+
+func _anim_comecar_mouse_hover():
+	print("is camera 3d assigned?: ", player)
+	print("I'm being called: ", self, " | paused: ", get_tree().paused, " | in_tree: ", is_inside_tree())
+	print("I'm being called: ", self)
+	var tween = create_tween()
+	tween.tween_property(player, "position", Vector3(0.0, 0.371, -0.248), 0.25)
+	tween.parallel().tween_property(player, "rotation_degrees", Vector3(-11.9, 0.0, 0.0), 0.25)
+	await tween.finished
+	print("After  -> pos: ", player.position, " rot_deg: ", player.rotation_degrees)

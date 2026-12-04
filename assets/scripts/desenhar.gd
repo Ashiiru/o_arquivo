@@ -60,6 +60,22 @@ var _texture_just_painted : bool = false
 @export var journal_texture_15 : Texture2D
 @export var journal_texture_15_correction : Texture2D
 
+#JORNAIS DIA 4
+
+# CHECKICKING CORRECTION
+var is_checking : bool = false
+var check_index : int = 0
+var orig_data : PackedByteArray
+var corr_data : PackedByteArray
+var wrong_paint : int = 0
+var missing_paint : int = 0
+var total_blue_pixels : int = 0
+var blue_r : int
+var blue_g : int
+var blue_b : int
+var blue_a : int
+var end_index = null
+var pixels_per_step: int = 30000
 
 var selected_journal_texture
 var selected_correction_texture
@@ -71,6 +87,8 @@ var canvas_loosing_screen : CanvasLayer = null
 
 var tex_width = self.texture.get_width()  #de momento é 512
 var tex_height = self.texture.get_height() #de momento é 716
+
+var corrected_img : Image 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assign_nodes_path()
@@ -135,6 +153,11 @@ func init_journal():
 					selected_journal_texture = journal_texture_15
 					selected_correction_texture = journal_texture_15_correction
 					
+	if selected_correction_texture != null:
+			corrected_img = selected_correction_texture.get_image()
+			corrected_img.decompress()
+			if corrected_img.get_format() != Image.FORMAT_RGBA8:
+				corrected_img.convert(Image.FORMAT_RGBA8)		
 			
 			
 			
@@ -153,8 +176,7 @@ func init_journal():
 	texture.update(initial_img)
 	
 	
-func _process(_delta: float) -> void:
-	pass
+
 
 func _riscar_no_sprite(local_pos: Vector3):
 
@@ -189,72 +211,115 @@ func _update_texture():
 		_texture_just_painted = false
 		
 
-func _check_correction():
-	if player.missing_count <= 0 or player.wrong_count <= 0: #TODO #BUG
+func _check_correction(): #TODO #BUG #PERFORMANCE
+	if is_checking:
+		return
+	if player.missing_count <= 0 or player.wrong_count <= 0: 
 		canvas_loosing_screen.player_lost()
-	else:
-		
+		return
+	if initial_img == null or corrected_img == null:
+		return	
 	
-		var corrected_img : Image = selected_correction_texture.get_image()
-		var wrong_paint = 0
-		var missing_paint = 0
-		var total_blue_pixels = 0
-		for x in range(tex_width):
-			for y in range(tex_height):
-				var original = initial_img.get_pixel(x, y)
-				var corrected = corrected_img.get_pixel(x,y)
+	if initial_img.get_format() != Image.FORMAT_RGBA8:
+		initial_img.convert(Image.FORMAT_RGBA8)
+	
+	orig_data = initial_img.get_data()
+	corr_data = corrected_img.get_data()
+
+	blue_r = int(round(color_blue.r * 255.0))
+	blue_g = int(round(color_blue.g * 255.0))
+	blue_b = int(round(color_blue.b * 255.0))
+	blue_a = int(round(color_blue.a * 255.0))
+
+	wrong_paint = 0
+	missing_paint = 0
+	total_blue_pixels = 0
+	check_index = 0
+	is_checking = true
+		
+
+func _process(_delta : float) -> void:
+	if not is_checking:
+		return
+	var pixel_count := int(tex_width*tex_height)
+	var end_index :=mini(check_index + pixels_per_step, pixel_count)
+	
+	for i in range(check_index, end_index):
+			var idx := i * 4
 			
-			
-				if corrected == color_blue:
-					total_blue_pixels += 1
-				if original == color_blue  and corrected != color_blue:
-					wrong_paint += 1
+			var orig_is_blue := (
 				
-				if original != color_blue and corrected == color_blue:
-					missing_paint += 1
+				orig_data[idx] == blue_r
+				and orig_data[idx + 1] == blue_g
+				and orig_data[idx + 2] == blue_b
+				and orig_data[idx + 3] == blue_a
+			)
+			
+			var corr_is_blue := (
+				corr_data[idx] == blue_r
+				and corr_data[idx + 1] == blue_g
+				and corr_data[idx + 2] == blue_b
+				and corr_data[idx + 3] == blue_a
+				
+			)
+			if corr_is_blue:
+				total_blue_pixels += 1
+			if orig_is_blue and not corr_is_blue:
+				wrong_paint += 1
+			if not orig_is_blue and corr_is_blue:
+				missing_paint += 1
+	check_index = end_index
+		
+	if check_index >= pixel_count:
+		is_checking = false
+		_finish_correction_check()		
+
+
+func _finish_correction_check():
+	var accepted_wrong_paint = total_blue_pixels * 2
+	var accepted_missing_paint = total_blue_pixels / 4
+	var lost_life := false
 	
-	#diz ao player que perdeu uma vida
-		var accepted_wrong_paint = total_blue_pixels * 2
-		var accepted_missing_paint = total_blue_pixels / 4
+	if wrong_paint > accepted_wrong_paint:
+		print("pintaste demais!")
+			
+		player.excessive_correction_daily += 1
+		player.lost_life_wrong()
+		player.is_journal_in_scene = false
+			
+			
+		lost_life = true
+			
+	if missing_paint > accepted_missing_paint:
+		print("faltou_pintar!")
 		
+		player.negligent_correction_daily += 1
+		player.lost_life_missing()
+		player.is_journal_in_scene = false
+		lost_life = true
+			
+	if lost_life == false:
+		player.journal_well_done()
+		player.is_journal_in_scene = false
+		player.well_correction_daily += 1
+	
+	self_queue_free()
+	
+	print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
+	print("este é o numero de pixeis que o player pode falhar: ", accepted_missing_paint)
+	print("-------------------------------------")
+	print("Pintou errado: ", wrong_paint)
 		
-		var lost_life := false
-		if wrong_paint > accepted_wrong_paint:
-			print("pintaste demais!")
-			
-			player.excessive_correction_daily += 1
-			player.lost_life_wrong()
-			player.is_journal_in_scene = false
-			get_parent().queue_free()
-			
-			lost_life = true
-			
-		if missing_paint > accepted_missing_paint:
-			print("faltou_pintar!")
+	print("Faltou pintar: ", missing_paint)
 		
-			player.negligent_correction_daily += 1
-			player.lost_life_missing()
-			player.is_journal_in_scene = false
-			get_parent().queue_free()
-			
-			lost_life = true
-			
-		if lost_life == false:
-			player.journal_well_done()
-			player.is_journal_in_scene = false
-			get_parent().queue_free()
-			player.well_correction_daily += 1
+func self_queue_free():		
+	if self != null and get_parent() != null and is_checking == false:
+		orig_data = PackedByteArray()
+		corr_data = PackedByteArray()
+		get_parent().queue_free()
+	
 	
 
-		print("este é o numero de pixeis que o player pode pintar fora da zona pretendida: ", accepted_wrong_paint)
-		print("este é o numero de pixeis que o player pode falhar: ", accepted_missing_paint)
-		print("-------------------------------------")
-		print("Pintou errado: ", wrong_paint)
-		
-		print("Faltou pintar: ", missing_paint)
-		
-	
-	
 			
 			
 #desenhar	
