@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=52 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -74,6 +74,9 @@ size = Vector3(0.86, 0.075, 1)
 size = Vector3(1, 1.14, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ytb86"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxv8u"]
+size = Vector3(0.725, 2.275, 1.375)
 
 [sub_resource type="SphereMesh" id="SphereMesh_m64nd"]
 flip_faces = true
@@ -333,6 +336,10 @@ player = NodePath("../../../Camera3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
 shape = SubResource("BoxShape3D_ytb86")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54383504, -0.4111204, 0.60150206)
+shape = SubResource("BoxShape3D_kxv8u")
 
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
@@ -600,6 +607,7 @@ frame_progress = 0.0
 [connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
 [connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
 [connection signal="body_entered" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_entered"]
+[connection signal="body_exited" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_exited"]
 [connection signal="mouse_entered" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_exited"]
 [connection signal="pressed" from="daily_update/Control/VBoxContainer/Continue" to="daily_update" method="_on_continue_pressed"]
