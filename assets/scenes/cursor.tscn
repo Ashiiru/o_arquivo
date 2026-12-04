@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://lrcumavxgv4e"]
+
+[ext_resource type="Texture2D" uid="uid://b1coiy8r32seo" path="res://assets/texturas/cursor/CURSOR_APONTAR.png" id="1_v33r4"]
+[ext_resource type="Texture2D" uid="uid://0ejk2t6lpyl4" path="res://assets/texturas/cursor/CURSOR_ESCREVER.png" id="2_iwgvw"]
+[ext_resource type="Texture2D" uid="uid://b00bwk424qre5" path="res://assets/texturas/cursor/CURSOR_LARGAR.png" id="3_rjbfh"]
+[ext_resource type="Texture2D" uid="uid://bpi4j70etfid4" path="res://assets/texturas/cursor/CURSOR_PEGAR.png" id="4_4cb2x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dpmj7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_v33r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iwgvw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rjbfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4cb2x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_dpmj7")
+frame_progress = 0.36973092

@@ -42,13 +42,27 @@ func _obtain_all_children(source_node: Node, list: Array = []) -> Array:
 func _on_request_fade_in(source_node: Node) -> void:
 	play_sequential_fade(source_node)
 
+func _anim_sair_mouse_hover():
+	var tween = create_tween()
+	tween.tween_property(player, "position", Vector3(1.356, 0.535, -1.24), 0.25)
+	tween.parallel().tween_property(player, "rotation_degrees", Vector3(-34.1, -14.1, 0.7), 0.25)
+
+func _anim_definicoes_mouse_hover():
+	var tween = create_tween()
+	tween.tween_property(player, "position", Vector3(0.633, -0.272, -1.828), 0.25)
+	tween.parallel().tween_property(player, "rotation_degrees", Vector3(-4.2, 10.1, 0.0), 0.25)
+	
+func _anim_creditos_mouse_hover():
+	var tween = create_tween()
+	tween.tween_property(player, "position", Vector3(-0.035, 0.731, -2.634), 0.25)
+	tween.parallel().tween_property(player, "rotation_degrees", Vector3(31.8, 0.7, 0.4), 0.25)
 
 func _anim_comecar_mouse_hover():
-	print("is camera 3d assigned?: ", player)
-	print("I'm being called: ", self, " | paused: ", get_tree().paused, " | in_tree: ", is_inside_tree())
-	print("I'm being called: ", self)
+	#print("is camera 3d assigned?: ", player)
+	#print("I'm being called: ", self, " | paused: ", get_tree().paused, " | in_tree: ", is_inside_tree())
+	#print("I'm being called: ", self)
 	var tween = create_tween()
 	tween.tween_property(player, "position", Vector3(0.0, 0.371, -0.248), 0.25)
 	tween.parallel().tween_property(player, "rotation_degrees", Vector3(-11.9, 0.0, 0.0), 0.25)
-	await tween.finished
-	print("After  -> pos: ", player.position, " rot_deg: ", player.rotation_degrees)
+	#await tween.finished
+	#print("After  -> pos: ", player.position, " rot_deg: ", player.rotation_degrees)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=51 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://ce6eyxqhx0qec" path="res://assets/modelos 3d/quadro1.glb" id="26_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
 [ext_resource type="PackedScene" uid="uid://ciodj8rw2mo0m" path="res://assets/scenes/main_menu.tscn" id="27_jbgu6"]
+[ext_resource type="PackedScene" uid="uid://lrcumavxgv4e" path="res://assets/scenes/cursor.tscn" id="28_kxv8u"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
 script = ExtResource("2_v3q3d")
@@ -140,10 +141,12 @@ sound_effects = Array[ExtResource("2_v3q3d")]([SubResource("Resource_q5xp6")])
 [node name="AnimationManager" type="Node" parent="."]
 script = ExtResource("21_onyvt")
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("send_journals_area")]
-transform = Transform3D(0.98452157, -0.012720066, 0.17480144, 0, 0.9973628, 0.072576754, -0.17526361, -0.071453385, 0.9819252, 0.6334468, -0.2720093, -1.9482111)
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("day_4_art", "send_journals_area", "anim_cursor")]
+transform = Transform3D(0.98452157, -0.012720064, 0.17480141, 0, 0.9973628, 0.07257676, -0.17526361, -0.071453385, 0.9819252, 0.6334468, -0.2720093, -1.9482111)
 script = ExtResource("1_cuqsr")
+day_4_art = NodePath("../Dia4")
 send_journals_area = NodePath("../Vent_send/vent_left2/impulse_area_up")
+anim_cursor = NodePath("../CustomCursor/CursorAnimated")
 
 [node name="Lapis Static Body" type="StaticBody3D" parent="."]
 transform = Transform3D(-0.18659313, -0.0033235438, 0.07191605, -2.4184146e-10, 0.1997867, 0.009232981, -0.071992815, 0.008614058, -0.18639418, 0.73923934, -0.24122187, -2.1686902)
@@ -354,7 +357,10 @@ spot_angle = 63.28
 spot_angle_attenuation = 1.4142134
 
 [node name="parede" parent="." instance=ExtResource("22_q5xp6")]
-transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 2.335, -3.418)
+transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 0.9983742, -3.418)
+
+[node name="parede2" parent="." instance=ExtResource("22_q5xp6")]
+transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 7.23, -3.418)
 
 [node name="ventnova right" parent="." instance=ExtResource("23_m64nd")]
 transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 1.9645658, 0.63977623, -2.1207309)
@@ -553,6 +559,39 @@ stretch_mode = 5
 
 [node name="Retry" parent="LoosingScreen/Control/VBoxContainer" instance=ExtResource("18_uwelg")]
 layout_mode = 2
+
+[node name="Dia4" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Dia4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Dia4/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -52.0
+offset_right = 154.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "\"DEMO — Final B! Acabaste os 3 dias de forma bem sucedida! Impressionante. (Em desenvolvimento: futuramente serão adicionadas imagens e botões aqui.)\"
+
+Obrigado por jogares!"
+autowrap_mode = 1
+
+[node name="CustomCursor" type="CanvasLayer" parent="."]
+
+[node name="CursorAnimated" parent="CustomCursor" instance=ExtResource("28_kxv8u")]
+frame_progress = 0.0
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

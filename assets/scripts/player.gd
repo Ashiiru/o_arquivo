@@ -11,7 +11,8 @@ var current_fov : float  = 75.0
 var target_fov : float = 40.0
 var zooming_fov : bool = false
 
-
+#dia 4
+@export var day_4_art : CanvasLayer = null
 #vidas
 var missing_count = 5
 var wrong_count = 5
@@ -42,7 +43,7 @@ var is_journal_in_scene = false
 
 #estas variaveis controlam se os jornais foram instanciados ou nao
 
-var day = 1
+var day = 3
 var journal_manager = [1,2,3,4,5]
 var journal_assigned : int 
 var journal_instantiated : int
@@ -68,12 +69,15 @@ var added_clolision : bool = true
 #area_send_journals
 @export var send_journals_area : Area3D = null
 
+
+#Animated Cursor
+@export var anim_cursor : AnimatedSprite2D = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 	print(wrong_count)
 	print(missing_count)
-	
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	
 #func traçar linha reta! Coloquei isto numa funcao a parte para evitar problemas com a primeira como estava a verificar	
 func _lock_straight_line(collider, ponto_inicial: Vector3, ponto_final: Vector3, max_passos: int = 80) -> void:
@@ -90,10 +94,23 @@ func _lock_straight_line(collider, ponto_inicial: Vector3, ponto_final: Vector3,
 func _physics_process(delta):
 
 	#print("Esta algum jornal em cena?", is_journal_in_scene)
+	var mouse_pos_cursor = get_viewport().get_mouse_position()
+	anim_cursor.position = mouse_pos_cursor
+	var current_cursor_frame = anim_cursor.frame
 	
+	match current_cursor_frame:
+		0: 
+			anim_cursor.offset = Vector2(30,53)
+		1:
+			anim_cursor.offset = Vector2(61, -11)
+		2:
+			anim_cursor.offset = Vector2(0,0)
+		3:
+			anim_cursor.offset = Vector2(0,0)
 		
 	if lapis == true and animacao_a_decorrer == false:
 		#Manda um raio para ver se choca com algo 
+		
 		
 		var mouse_pos = get_viewport().get_mouse_position()
 		var origin = project_ray_origin(mouse_pos)
@@ -120,9 +137,15 @@ func _physics_process(delta):
 		var target_roll = 0
 		var target_rotation = Vector3(target_pitch, target_yaw, 0.0)
 		self.rotation_degrees = self.rotation_degrees.lerp(target_rotation, delta * 4)
-		
+		if result and result.collider.is_in_group("draggable"):
+			anim_cursor.modulate.a = 0.2
 		# se clicou o botao esquedo e o raio bater com o papel e a lapis for real ele vai riscar (eventualmente). Neste momento so grava o local_pos e manda o sinal
+		
+		if result and result.collider.is_in_group("Madeira"):
+			anim_cursor.modulate.a = 1
+		
 		if result and result.collider.name == "Jornal_rigidbody":
+			
 			query.exclude = [result.collider.get_rid()]
 			result = space_state.intersect_ray(query)
 			print("Jornal_rigidbody foi removido da query")
@@ -183,6 +206,7 @@ func _physics_process(delta):
 					
 			else:
 				_reset_drawing()
+				
 		else:
 			
 			_reset_drawing()
@@ -324,7 +348,7 @@ func _set_ignore_boletins(body: RigidBody3D, ignore: bool) -> void:
 #CLICK DA LAPIS MUDA O BOOL STATE VARIABEL nao sei porque dei o nome de on_papel_click_devia ser on_journal_c
 func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and game_started == true:
 		lapis = !lapis
 		
 		
@@ -338,7 +362,7 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 			#rotation_degrees porque o rotation normal nao usa degrees, usa radians.
 			await AnimCameraTop.finished
 			animacao_a_decorrer = false
-		
+			anim_cursor.frame = 1
 		
 		
 		if lapis == false:
@@ -346,6 +370,7 @@ func _on_papel_click(_camera: Node, event: InputEvent, _event_position: Vector3,
 			var AnimCameraOriginal = create_tween()
 			AnimCameraOriginal.tween_property(self, "position", Vector3(0, 0.371 ,-0.248) , 0.1)
 			AnimCameraOriginal.parallel().tween_property(self, "rotation_degrees", Vector3(-11.9,0,0), 0.1)
+			anim_cursor.frame = 0
 	
 	
 
@@ -379,49 +404,55 @@ func _on_botao_more_journals_click(camera: Node, event: InputEvent, event_positi
 		await tween.finished
 		var tween_reset = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tween_reset.tween_property(button_more_journals,"position", Vector3 (0.498, -0.492, -0.219), 0.15)
+		if game_started == true and day < 4:
+			if first_of_the_day == true:
+				active_instrucoes = instrucoes_scene.instantiate()
+				active_instrucoes.get_child(1).player = self
+				get_parent().add_child(active_instrucoes)
+				active_instrucoes.global_position = Vector3(-1.758, 0.244, -2.199)
+				print("criei umas instrucoes")
+			
+			elif lost_life == false and is_journal_in_scene == false and first_of_the_day == false:
+				#ta a ir buscar ao array o valor e a tirar do array esse valor no inicio para depois mandar para o jornal e ele dar assign a textura de forma random para cada dia.
+				if not journal_manager.is_empty():
+					journal_manager.shuffle()
+					journal_assigned = journal_manager.pop_front()
+					print("criei um jornal")
+					active_journal = journal_scene.instantiate()
+					active_journal.player = self
+					get_parent().add_child(active_journal)
+					active_journal.global_position = Vector3(-1.758, 0.244, -2.199)
+					is_journal_in_scene = true
+					journal_instantiated += 1
+					print(first_of_the_day)
+				else:
+					daily_update_menu.daily_update()
+			
+				
+					print("Acabaram-se os jornais para hoje")
 		
-		if first_of_the_day == true:
-			active_instrucoes = instrucoes_scene.instantiate()
-			active_instrucoes.get_child(1).player = self
-			get_parent().add_child(active_instrucoes)
-			active_instrucoes.global_position = Vector3(-1.758, 0.244, -2.199)
-			print("criei umas instrucoes")
-			
-		elif lost_life == false and is_journal_in_scene == false and first_of_the_day == false:
-			#ta a ir buscar ao array o valor e a tirar do array esse valor no inicio para depois mandar para o jornal e ele dar assign a textura de forma random para cada dia.
-			if not journal_manager.is_empty():
-				journal_manager.shuffle()
-				journal_assigned = journal_manager.pop_front()
-				print("criei um jornal")
-				active_journal = journal_scene.instantiate()
-				active_journal.player = self
-				get_parent().add_child(active_journal)
-				active_journal.global_position = Vector3(-1.758, 0.244, -2.199)
-				is_journal_in_scene = true
-				journal_instantiated += 1
-				print(first_of_the_day)
-			else:
-				daily_update_menu.daily_update()
-			
 				
-				print("Acabaram-se os jornais para hoje")
+				# Damos a referência exata do player (self) ao jornal assim que ele nasce!
+			
+				#get parent vai buscar a root e adicionar o active_journal instanciado como child!
 				
-			# Damos a referência exata do player (self) ao jornal assim que ele nasce!
-			
-			#get parent vai buscar a root e adicionar o active_journal instanciado como child!
-			
-			#pode funcionar para passar os dias mas nao ta a fazer nada ainda realmente
-			print("journal_instantiated number: ", journal_instantiated)
-		elif lost_life == true:
-			print("criei um boletim")
-			active_boletim = boletim_scene.instantiate()
-			#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count
-			active_boletim.get_child(1).player = self
-			get_parent().add_child(active_boletim) 
-			active_boletim.global_position = Vector3(-1.758, 0.244, -2.199)
-			#voltamos a dizer que o lost_life é falso para que o player possa criar mais jornais
-			lost_life = false
-
+				#pode funcionar para passar os dias mas nao ta a fazer nada ainda realmente
+				print("journal_instantiated number: ", journal_instantiated)
+			elif lost_life == true:
+				print("criei um boletim")
+				active_boletim = boletim_scene.instantiate()
+				#referenciar o player dentro do boletim para poder enviar a variavel do missing e do wrong count
+				active_boletim.get_child(1).player = self
+				get_parent().add_child(active_boletim) 
+				active_boletim.global_position = Vector3(-1.758, 0.244, -2.199)
+				#voltamos a dizer que o lost_life é falso para que o player possa criar mais jornais
+				lost_life = false
+		elif game_started and day == 4:
+			day_4_art.visible = true
+		else:
+			print("o jogo nao comecou")
+		
+	
 #Para mandar o check Correction para ver se o jornal foi corrigido corretamente
 func _on_botao_send_journals_click(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:

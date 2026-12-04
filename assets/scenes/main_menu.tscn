@@ -4,15 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://d1mq8yp8q6cec" path="res://assets/ui/title_screen.png" id="1_obrqb"]
 [ext_resource type="PackedScene" uid="uid://c6a51klmi8k3n" path="res://assets/scenes/generic_button_ui.tscn" id="1_v1ppo"]
 
-[node name="main menu" type="CanvasLayer" node_paths=PackedStringArray("start", "credits", "exit", "title", "settings")]
+[node name="main menu" type="CanvasLayer" node_paths=PackedStringArray("start", "credits", "exit", "title", "settings", "credits_control", "credits_leave", "settings_control", "settings_leave")]
 script = ExtResource("1_57ux2")
-start = NodePath("botoes/VBoxContainer/Comecar")
-credits = NodePath("Cred")
-exit = NodePath("botoes/VBoxContainer/Sair")
-title = NodePath("botoes/TitleScreen")
-settings = NodePath("botoes/VBoxContainer/Def")
+start = NodePath("MainMenuPanel/VBoxContainer/Comecar")
+credits = NodePath("MainMenuPanel/Cred")
+exit = NodePath("MainMenuPanel/VBoxContainer/Sair")
+title = NodePath("MainMenuPanel/TitleScreen")
+settings = NodePath("MainMenuPanel/VBoxContainer/Def")
+credits_control = NodePath("CreditsPanel")
+credits_leave = NodePath("CreditsPanel/VBoxContainer/SAIR")
+settings_control = NodePath("Settings Control")
+settings_leave = NodePath("Settings Control/VBoxContainer/settings_sair")
 
-[node name="botoes" type="Control" parent="."]
+[node name="MainMenuPanel" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -24,12 +28,32 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TitleScreen" type="Sprite2D" parent="botoes"]
+[node name="Cred" parent="MainMenuPanel" instance=ExtResource("1_v1ppo")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = 291.0
+offset_right = 50.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9387952, 0.8638083, 0.75484604, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
+theme_override_constants/outline_size = 5
+disabled = false
+text = "Créditos
+"
+
+[node name="TitleScreen" type="Sprite2D" parent="MainMenuPanel"]
 position = Vector2(13.74, -176.235)
 scale = Vector2(0.715, 0.715)
 texture = ExtResource("1_obrqb")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="botoes"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuPanel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Comecar" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+[node name="Comecar" parent="MainMenuPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
 theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
@@ -53,7 +77,7 @@ disabled = false
 text = "Começar
 "
 
-[node name="Def" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+[node name="Def" parent="MainMenuPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
 theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
@@ -61,7 +85,7 @@ theme_override_constants/outline_size = 5
 disabled = false
 text = "Definições"
 
-[node name="Sair" parent="botoes/VBoxContainer" instance=ExtResource("1_v1ppo")]
+[node name="Sair" parent="MainMenuPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
 theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
@@ -70,23 +94,101 @@ disabled = false
 text = "Sair
 "
 
-[node name="Cred" parent="." instance=ExtResource("1_v1ppo")]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+[node name="CreditsPanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -33.0
-offset_right = 50.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.9387952, 0.8638083, 0.75484604, 1)
-theme_override_colors/font_hover_color = Color(0.9372549, 0.8627451, 0.7529412, 1)
-theme_override_constants/outline_size = 5
-disabled = false
-text = "Créditos
-"
+grow_vertical = 2
 
-[connection signal="mouse_entered" from="botoes/VBoxContainer/Comecar" to="." method="_on_comecar_mouse_entered"]
-[connection signal="pressed" from="botoes/VBoxContainer/Comecar" to="." method="_on_comecar_pressed"]
+[node name="ColorRect" type="ColorRect" parent="CreditsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -72.0
+offset_right = 48.5
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AFONSO" parent="CreditsPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+text = "AFONSO"
+
+[node name="RUI GIL" parent="CreditsPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+text = "RUI GIL"
+
+[node name="LEANS" parent="CreditsPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+text = "LEANS"
+
+[node name="SAIR" parent="CreditsPanel/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+text = "SAIR"
+
+[node name="Settings Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Settings Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -72.0
+offset_right = 48.5
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Settings Control/VBoxContainer"]
+layout_mode = 2
+text = "WIP 😅. Ainda temos de fazer isto"
+
+[node name="settings_sair" parent="Settings Control/VBoxContainer" instance=ExtResource("1_v1ppo")]
+layout_mode = 2
+text = "Voltar"
+
+[connection signal="mouse_entered" from="MainMenuPanel/Cred" to="." method="_on_cred_mouse_entered"]
+[connection signal="pressed" from="MainMenuPanel/Cred" to="." method="_on_cred_pressed"]
+[connection signal="mouse_entered" from="MainMenuPanel/VBoxContainer/Comecar" to="." method="_on_comecar_mouse_entered"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/Comecar" to="." method="_on_comecar_pressed"]
+[connection signal="mouse_entered" from="MainMenuPanel/VBoxContainer/Def" to="." method="_on_def_mouse_entered"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/Def" to="." method="_on_def_pressed"]
+[connection signal="mouse_entered" from="MainMenuPanel/VBoxContainer/Sair" to="." method="_on_sair_mouse_entered"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/Sair" to="." method="_on_sair_pressed"]
+[connection signal="pressed" from="CreditsPanel/VBoxContainer/SAIR" to="." method="_on_sair_credits_pressed"]
+[connection signal="pressed" from="Settings Control/VBoxContainer/settings_sair" to="." method="_on_settings_sair_pressed"]
