@@ -561,6 +561,7 @@ stretch_mode = 5
 layout_mode = 2
 
 [node name="Dia4" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Dia4"]
 anchors_preset = 15
