@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://daoa1j5ie1f55"]
+[gd_scene load_steps=54 format=3 uid="uid://daoa1j5ie1f55"]
 
 [ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
 [ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
@@ -27,8 +27,9 @@
 [ext_resource type="PackedScene" uid="uid://ce6eyxqhx0qec" path="res://assets/modelos 3d/quadro1.glb" id="26_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
 [ext_resource type="PackedScene" uid="uid://ciodj8rw2mo0m" path="res://assets/scenes/main_menu.tscn" id="27_jbgu6"]
-[ext_resource type="Texture2D" uid="uid://cfn3hkkq35lkr" path="res://assets/texturas/textura_gloria_jugo.png" id="28_elvbs"]
+[ext_resource type="Texture2D" uid="uid://c71pkldu5wlu7" path="res://assets/texturas/final__a_gloria_jugo!.png" id="28_elvbs"]
 [ext_resource type="PackedScene" uid="uid://lrcumavxgv4e" path="res://assets/scenes/cursor.tscn" id="28_kxv8u"]
+[ext_resource type="AudioStream" uid="uid://62flyyrotbty" path="res://assets/audio/musica/jingle_jugo_ending.wav" id="29_rk0tg"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
 script = ExtResource("2_v3q3d")
@@ -572,6 +573,7 @@ stretch_mode = 5
 layout_mode = 2
 
 [node name="Dia4" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Dia4"]
 anchors_preset = 15
@@ -629,6 +631,9 @@ stretch_mode = 5
 
 [node name="Retry" parent="Dia4/VBoxContainer" instance=ExtResource("18_uwelg")]
 layout_mode = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Dia4"]
+stream = ExtResource("29_rk0tg")
 
 [node name="CustomCursor" type="CanvasLayer" parent="."]
 
