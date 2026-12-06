@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dh77xos82qxt6"]
+[gd_scene load_steps=7 format=3 uid="uid://dh77xos82qxt6"]
 
 [ext_resource type="Texture2D" uid="uid://b82ba1goixhhm" path="res://assets/ui/boletim 1.jpg" id="1_xtqev"]
 [ext_resource type="Script" uid="uid://jxcsmgdk77nq" path="res://assets/scripts/instrucoes_sprite.gd" id="2_wfgfp"]
 [ext_resource type="Texture2D" uid="uid://sbmx5d83s5pc" path="res://assets/texturas/instrucoes/instrucoes_dia_1.png" id="3_opqc6"]
 [ext_resource type="Texture2D" uid="uid://d0icdg7s2lcmm" path="res://assets/texturas/instrucoes/instrucoes_dia_2.png" id="4_xwg5e"]
+[ext_resource type="Texture2D" uid="uid://kqfgkh1nwy02" path="res://assets/texturas/instrucoes/instrucoes_dia_3.png" id="5_xwg5e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xtqev"]
 size = Vector3(0.515, 0.02, 0.73)
@@ -28,4 +29,4 @@ texture = ExtResource("1_xtqev")
 script = ExtResource("2_wfgfp")
 texture_instrucoes_dia_1 = ExtResource("3_opqc6")
 texture_instrucoes_dia_2 = ExtResource("4_xwg5e")
-texture_instrucoes_dia_3 = ExtResource("4_xwg5e")
+texture_instrucoes_dia_3 = ExtResource("5_xwg5e")

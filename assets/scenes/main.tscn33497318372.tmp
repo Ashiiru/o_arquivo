@@ -1,0 +1,665 @@
+[gd_scene load_steps=52 format=3 uid="uid://daoa1j5ie1f55"]
+
+[ext_resource type="Script" uid="uid://bnq4gh7t8lp7j" path="res://assets/scripts/player.gd" id="1_cuqsr"]
+[ext_resource type="PackedScene" uid="uid://dcfdd1jd2f11d" path="res://assets/scenes/AudioManager.tscn" id="1_uwelg"]
+[ext_resource type="Script" uid="uid://comn00gjog1me" path="res://assets/scripts/ui_scripts/end_of_the_day_ui.gd" id="2_kpi06"]
+[ext_resource type="Script" uid="uid://dq66tgjym5gog" path="res://assets/scripts/audio_manager/SoundEffectSetting.gd" id="2_v3q3d"]
+[ext_resource type="AudioStream" uid="uid://b2han638esgm7" path="res://assets/audio/ui_button_hover.mp3" id="3_onyvt"]
+[ext_resource type="ArrayMesh" uid="uid://cudvia8388rhc" path="res://assets/modelos 3d/caneca.res" id="4_sfrgt"]
+[ext_resource type="PackedScene" uid="uid://df2ad4ugyq1hj" path="res://assets/modelos 3d/mesa.glb" id="9_m64nd"]
+[ext_resource type="Script" uid="uid://b4t3egk4pivvt" path="res://assets/scripts/impulse_area.gd" id="10_48cn3"]
+[ext_resource type="Script" uid="uid://dpbs8nsprksq8" path="res://assets/scripts/impulse_area_send.gd" id="10_ua5jh"]
+[ext_resource type="Script" uid="uid://omfugqe1w432" path="res://assets/scenes/loosing_screen.gd" id="11_ov4sg"]
+[ext_resource type="Script" uid="uid://bxhk86gyg7w28" path="res://assets/scenes/show_fps.gd" id="12_ua5jh"]
+[ext_resource type="FontFile" uid="uid://bcuniv2mqvka4" path="res://assets/fonts/pixelta/BelanidiSerif-Regular.otf" id="13_ahyqc"]
+[ext_resource type="Texture2D" uid="uid://cec83b1xihxsd" path="res://assets/ui/cutscenes/lost/lost_art_jail.png" id="13_rin3v"]
+[ext_resource type="Script" uid="uid://cob3cwmosdit4" path="res://assets/scripts/ui_scripts/button_menu_ui.gd" id="14_q5xp6"]
+[ext_resource type="PackedScene" uid="uid://c6a51klmi8k3n" path="res://assets/scenes/generic_button_ui.tscn" id="18_uwelg"]
+[ext_resource type="Script" uid="uid://cvoylwerxtac2" path="res://assets/scenes/animation_manager.gd" id="21_onyvt"]
+[ext_resource type="PackedScene" uid="uid://dw4f1xh8x232a" path="res://assets/modelos 3d/parede.glb" id="22_q5xp6"]
+[ext_resource type="PackedScene" uid="uid://ct3leirfw1hwy" path="res://assets/modelos 3d/ventnova.glb" id="23_m64nd"]
+[ext_resource type="PackedScene" uid="uid://cbyus6soyawip" path="res://assets/modelos 3d/botao right.glb" id="24_k0jt7"]
+[ext_resource type="AudioStream" uid="uid://k5e8ssd0m8kk" path="res://assets/audio/1 HOURS FLUORESCENT LIGHT Sounds for Sleeping Sleep and Relaxation Sana Ambient Sounds.mp3" id="24_pqtk7"]
+[ext_resource type="PackedScene" uid="uid://dhhes2kelqmw4" path="res://assets/modelos 3d/caneca.glb" id="24_ye0uq"]
+[ext_resource type="AudioStream" uid="uid://dqbeckv4pcgse" path="res://assets/audio/ambiente jogo.mp3" id="25_jbgu6"]
+[ext_resource type="PackedScene" uid="uid://h6utcl8lnso" path="res://assets/modelos 3d/vent.glb" id="25_k0jt7"]
+[ext_resource type="PackedScene" uid="uid://duh1w2s3q05xm" path="res://assets/modelos 3d/botao  left.glb" id="25_pqtk7"]
+[ext_resource type="PackedScene" uid="uid://ce6eyxqhx0qec" path="res://assets/modelos 3d/quadro1.glb" id="26_jbgu6"]
+[ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
+[ext_resource type="PackedScene" uid="uid://ciodj8rw2mo0m" path="res://assets/scenes/main_menu.tscn" id="27_jbgu6"]
+[ext_resource type="PackedScene" uid="uid://lrcumavxgv4e" path="res://assets/scenes/cursor.tscn" id="28_kxv8u"]
+
+[sub_resource type="Resource" id="Resource_q5xp6"]
+script = ExtResource("2_v3q3d")
+sound_effect = ExtResource("3_onyvt")
+volume = -12.0
+metadata/_custom_type_script = "uid://dq66tgjym5gog"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48cn3"]
+cull_mode = 2
+albedo_color = Color(0.101960786, 0.21568628, 0.3647059, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sfrgt"]
+radius = 0.1
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mr7gh"]
+size = Vector3(5.485, 1, 2.805)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpi06"]
+size = Vector3(1.65, 1.225, 1.655)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vesw4"]
+radius = 0.61
+height = 1.53
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfgan"]
+size = Vector3(0.001, 0.975, 0.53)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sfrgt"]
+size = Vector3(0.001, 1, 2.455)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48cn3"]
+size = Vector3(0.86, 0.075, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ov4sg"]
+size = Vector3(0.86, 0.075, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m64nd"]
+size = Vector3(0.86, 0.075, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p5d64"]
+size = Vector3(1, 1.14, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ytb86"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxv8u"]
+size = Vector3(0.725, 2.275, 1.375)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m64nd"]
+flip_faces = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ye0uq"]
+diffuse_mode = 3
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.5
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3q3d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_onyvt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q5xp6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m64nd"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ye0uq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_ahyqc"]
+font = ExtResource("13_ahyqc")
+font_size = 50
+
+[node name="main" type="Node3D"]
+
+[node name="AudioManager" parent="." instance=ExtResource("1_uwelg")]
+sound_effects = Array[ExtResource("2_v3q3d")]([SubResource("Resource_q5xp6")])
+
+[node name="AnimationManager" type="Node" parent="."]
+script = ExtResource("21_onyvt")
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("day_4_art", "camera_preview", "send_journals_area", "anim_cursor")]
+transform = Transform3D(0.98452157, -0.012720064, 0.17480141, 0, 0.9973628, 0.07257676, -0.17526361, -0.071453385, 0.9819252, 0.6334468, -0.2720093, -1.9482111)
+script = ExtResource("1_cuqsr")
+day_4_art = NodePath("../Dia4")
+camera_preview = NodePath("../CameraPreviewContainer")
+send_journals_area = NodePath("../Vent_send/vent_left2/impulse_area_up")
+anim_cursor = NodePath("../CustomCursor/CursorAnimated")
+
+[node name="Lapis Static Body" type="StaticBody3D" parent="."]
+transform = Transform3D(-0.18659313, -0.0033235438, 0.07191605, -2.4184146e-10, 0.1997867, 0.009232981, -0.071992815, 0.008614058, -0.18639418, 0.73923934, -0.24122187, -2.1686902)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lapis Static Body"]
+transform = Transform3D(1.0000001, 2.7939677e-09, -5.9604645e-08, 0, 0.9999997, -2.2351742e-08, 0, 0, 0.9999999, 0.17781305, -0.6929823, -0.10070419)
+shape = SubResource("CapsuleShape3D_cuqsr")
+
+[node name="Caneca" type="MeshInstance3D" parent="Lapis Static Body/CollisionShape3D"]
+transform = Transform3D(295.89688, 49.44715, 3.9723022e-06, -2.2827225, 13.660035, 299.68024, 49.394417, -295.5814, 13.849463, -0.15707684, 0.41520107, -0.023171425)
+visible = false
+material_override = SubResource("StandardMaterial3D_48cn3")
+mesh = ExtResource("4_sfrgt")
+skeleton = NodePath("../../..")
+
+[node name="caneca2" parent="Lapis Static Body/CollisionShape3D" instance=ExtResource("24_ye0uq")]
+transform = Transform3D(3.1943789, -1.8771999e-08, -0.44336987, -0.02046813, 3.2215636, -0.14746824, 0.4428972, 0.14888196, 3.1909735, -0.17162323, 0.4566307, -0.11903)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lapis Static Body"]
+transform = Transform3D(0.9549956, -0.2965972, 0.0036752522, 0.29499432, 0.9483905, -0.116323575, 0.031015575, 0.11217257, 0.9932039, 0.029983997, -0.1466626, -0.040343285)
+shape = SubResource("CapsuleShape3D_sfrgt")
+
+[node name="lapis2" parent="Lapis Static Body/CollisionShape3D2" instance=ExtResource("26_pqtk7")]
+transform = Transform3D(-2.7411048, -0.21912181, -0.028909683, -0.029219933, 0.715794, -2.655055, 0.21908087, -2.6461577, -0.7158084, -0.003907442, -0.19496787, -0.16368008)
+
+[node name="Desk" type="StaticBody3D" parent="." groups=["Madeira"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.83775896, -1.7871773)
+
+[node name="Desk_collision" type="CollisionShape3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, -0.023655176, -0.04780346, -0.17024541)
+shape = SubResource("BoxShape3D_mr7gh")
+
+[node name="mesa2" parent="Desk/Desk_collision" instance=ExtResource("9_m64nd")]
+transform = Transform3D(-1, 0, -8.7422784e-08, 0, 0.9999999, 0, 8.742278e-08, 0, -1.0000001, 0.07356694, -0.014947891, 0.20076609)
+
+[node name="Botao_Send_Journals" type="StaticBody3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 1.1313708, -0.22516644, -1.2466222)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Botao_Send_Journals"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5.7738256, 2.8318076, -2.8316622)
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Botao_Send_Journals"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5.7738256, 2.7758484, -2.8316622)
+shape = SubResource("CapsuleShape3D_vesw4")
+
+[node name="desk_bounds" type="Node3D" parent="."]
+
+[node name="desk_right" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8156575, 0, -1.8572001)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6850474, 0, 0.66275656)
+shape = SubResource("BoxShape3D_dfgan")
+
+[node name="desk_cameraa" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -0.7278274)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_cameraa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18188572, 0.07272637, -7.450581e-09)
+shape = SubResource("BoxShape3D_sfrgt")
+
+[node name="desk_left4" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.060384452, 0, -2.2449715)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="desk_bounds/desk_left4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44729996, 0.07272637, 0)
+shape = SubResource("BoxShape3D_sfrgt")
+
+[node name="desk_left" type="StaticBody3D" parent="desk_bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7362665, 0, -1.8630713)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="desk_left" type="CollisionShape3D" parent="desk_bounds/desk_left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17773521, 0, 0.64254045)
+shape = SubResource("BoxShape3D_dfgan")
+
+[node name="Vent" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12192947, 0)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="vent_bottom" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721967, -0.43321294, -2.2157588)
+shape = SubResource("BoxShape3D_48cn3")
+
+[node name="vent_up" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.7676607, -0.13963792, -2.5991309)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.3555565, -0.27403712, -2.133799)
+shape = SubResource("BoxShape3D_m64nd")
+
+[node name="Botao_More_Journals" type="StaticBody3D" parent="Vent"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.9861909, -0.47258282, -1.2808475)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/Botao_More_Journals"]
+transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -5.1711645, 2.2515292, -2.4523737)
+shape = SubResource("BoxShape3D_kpi06")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Vent/Botao_More_Journals"]
+transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -4.8735523, 2.2685845, -2.5061562)
+shape = SubResource("CapsuleShape3D_vesw4")
+
+[node name="vent" parent="Vent" instance=ExtResource("25_k0jt7")]
+transform = Transform3D(-4.5241286e-08, 0, -1.035, 0, 1.035, 0, 1.035, 0, -4.5241286e-08, -1.689181, 0.34943742, -2.1118832)
+visible = false
+
+[node name="botao  left" parent="Vent" instance=ExtResource("25_pqtk7")]
+transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, -1.6958148, 0.3458866, -2.129253)
+
+[node name="BUTTN_ANIMATED_PART" parent="Vent/botao  left" index="0"]
+transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49810374, -0.49216774, -0.18863285)
+
+[node name="botao_animar" parent="Vent/botao  left" index="1"]
+transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49802756, -0.4919452, -0.21861708)
+
+[node name="BUTTON_STRUCTURE" parent="Vent/botao  left" index="2"]
+transform = Transform3D(0.09975735, 0, 4.440892e-15, 0, 0.09975735, 0, -4.440892e-15, 0, 0.09975735, 0.37833714, -0.24085237, -0.03711033)
+
+[node name="vent_left2" type="CollisionShape3D" parent="Vent"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.841297, -0.27403712, -1.6319293)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="impulse_area" type="Area3D" parent="Vent/vent_left2"]
+input_ray_pickable = false
+script = ExtResource("10_48cn3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/vent_left2/impulse_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066887, -0.59781003, -0.5123312)
+shape = SubResource("BoxShape3D_p5d64")
+
+[node name="Vent_send" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.041680574, 0.12192947, -4.425768)
+collision_layer = 2
+input_ray_pickable = false
+
+[node name="Node3D" type="Node3D" parent="Vent_send"]
+
+[node name="vent_bottom" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(1, 0, 8.351872e-23, 0, 1, 0, 8.351872e-23, 0, 1, -1.7721967, -0.43321294, -2.2157588)
+shape = SubResource("BoxShape3D_48cn3")
+
+[node name="vent_up" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(1, 0, -3.821371e-15, 3.821371e-15, 4.371139e-08, 1, 0, -1, 4.371139e-08, -1.9157099, -0.27403712, -2.7830052)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="vent_left" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.6512399, -0.27403712, -2.3057535)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="botao right" parent="Vent_send" instance=ExtResource("24_k0jt7")]
+transform = Transform3D(-5.0923767e-08, 0, 1.165, 0, 1.165, 0, -1.165, 0, -5.0923767e-08, -1.7436807, 0.38490897, -2.2917676)
+
+[node name="BUTTN_ANIMATED_PART" parent="Vent_send/botao right" index="0"]
+transform = Transform3D(2.220446e-16, -0.03324169, 0, 0, 0, -0.03324169, 0.03324169, 2.220446e-16, 0, 0.543028, -0.38604414, -0.008263946)
+
+[node name="botao_animar" parent="Vent_send/botao right" index="1"]
+transform = Transform3D(2.220446e-16, -0.03324169, 0, 0, 0, -0.03324169, 0.03324169, 2.220446e-16, 0, 0.56496394, -0.38604414, -0.008263946)
+
+[node name="BUTTON_STRUCTURE_001" parent="Vent_send/botao right" index="2"]
+transform = Transform3D(-1.1892e-08, 0, -0.09975734, 0, 0.09975734, 0, 0.09975734, 0, -1.1892e-08, 0.49669313, -0.37892735, 0.006759286)
+
+[node name="BUTTON_CABLES" parent="Vent_send/botao right" index="3"]
+transform = Transform3D(2.0991156, 0, 0, 0, 5.503278, 0, -7.1054274e-15, 0, 4.875115, 0.46679223, -0.5344664, -0.00742507)
+
+[node name="vent_left2" type="CollisionShape3D" parent="Vent_send"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -1.7270427, -0.27403712, -1.8188527)
+shape = SubResource("BoxShape3D_ov4sg")
+
+[node name="impulse_area_up" type="Area3D" parent="Vent_send/vent_left2" node_paths=PackedStringArray("player")]
+input_ray_pickable = false
+script = ExtResource("10_ua5jh")
+player = NodePath("../../../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14066875, -0.41112125, -0.5123311)
+shape = SubResource("BoxShape3D_ytb86")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Vent_send/vent_left2/impulse_area_up"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54383504, -0.4111204, 0.60150206)
+shape = SubResource("BoxShape3D_kxv8u")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("12_ua5jh")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.16740552, 0.9858881, 0, -0.9858881, -0.16740552, 0, 3.2130892, -1.8890547)
+light_energy = 1.375
+light_indirect_energy = 0.875
+light_volumetric_fog_energy = 1.25
+light_size = 0.227
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_normal_bias = 0.17
+shadow_transmittance_bias = -1.95
+shadow_blur = 4.983
+distance_fade_enabled = true
+spot_range = 13.252
+spot_attenuation = -0.09
+spot_angle = 63.28
+spot_angle_attenuation = 1.4142134
+
+[node name="parede" parent="." instance=ExtResource("22_q5xp6")]
+transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 0.9983742, -3.418)
+
+[node name="parede2" parent="." instance=ExtResource("22_q5xp6")]
+transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, -0.021, 7.23, -3.418)
+
+[node name="ventnova right" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 1.9645658, 0.63977623, -2.1207309)
+
+[node name="ventnova left3" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(-5.6257974e-08, 2.9344006e-14, -1.2870325, 6.0407125e-28, 1.2870325, 2.9344003e-14, 1.2870325, -3.1481539e-21, -5.6257974e-08, -1.9282794, 0.67202735, -2.186002)
+
+[node name="ventnova left2" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(1.3877238e-07, -2.0954054e-14, 1.2935, -1.9531306e-07, -1.2935, -4.0206867e-21, 1.2935, -1.9531306e-07, -1.3877238e-07, -2.43187, 3.4187405, -2.1539068)
+
+[node name="ventnova left" parent="." instance=ExtResource("23_m64nd")]
+transform = Transform3D(5.2235112e-08, -7.887283e-15, -1.195, -1.8044e-07, -1.195, 0, -1.195, 1.8044e-07, -5.2235112e-08, 2.460332, 3.3011951, -2.1323915)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(16.279346, 0, 0, 0, 16.279346, 0, 0, 0, 16.279346, 0, 0, 0.006132126)
+mesh = SubResource("SphereMesh_m64nd")
+surface_material_override/0 = SubResource("StandardMaterial3D_ye0uq")
+
+[node name="som luz" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1777737, -1.9374352)
+stream = ExtResource("24_pqtk7")
+volume_db = 1.194
+unit_size = 1.06
+autoplay = true
+max_distance = 61.13
+panning_strength = 2.59
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.321623)
+stream = ExtResource("25_jbgu6")
+volume_db = -16.716
+unit_size = 22.46
+max_db = 1.657
+pitch_scale = 0.82
+autoplay = true
+doppler_tracking = 1
+
+[node name="quadro1" parent="." instance=ExtResource("26_jbgu6")]
+transform = Transform3D(-2.9505188e-08, 0, 0.675, 0, 0.675, 0, -0.675, 0, -2.9505188e-08, 0.012069523, 1.4669398, -3.279869)
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.06385315, -0.9979593, 0, 0.9979593, -0.06385315, 0.012391895, 0.6512319, -3.1290667)
+spot_range = 0.39
+spot_attenuation = 1.79
+spot_angle = 81.34
+spot_angle_attenuation = 5.0982285
+
+[node name="main menu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("27_jbgu6")]
+player = NodePath("../Camera3D")
+
+[node name="daily_update" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("2_kpi06")
+
+[node name="ColorRect" type="ColorRect" parent="daily_update"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8661944, 0.81179065, 0.4228811, 1)
+
+[node name="Control" type="Control" parent="daily_update"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="daily_update/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -53.0
+offset_right = 125.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label_dia" type="Label" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+text = "Dia x completo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JC_CC" type="Label" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+text = "Jornais corrigidos corretamente: X"
+vertical_alignment = 1
+
+[node name="JC_E" type="Label" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+text = "Jornais com correção excessiva: X"
+
+[node name="JC_N" type="Label" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+text = "Jornais com correção negligente: X"
+
+[node name="daily_comment" type="Label" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+text = "O partido está satisfeito"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="daily_update/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+theme_override_fonts/font = ExtResource("13_ahyqc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_v3q3d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_onyvt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q5xp6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_m64nd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ye0uq")
+text = "Continuar"
+script = ExtResource("14_q5xp6")
+
+[node name="Line2D" type="Line2D" parent="daily_update/Control/VBoxContainer/Continue"]
+points = PackedVector2Array(3, 17.5, 3, 17.5)
+width = 6.0
+default_color = Color(0.20392157, 0.3529412, 0.5882353, 1)
+
+[node name="LoosingScreen" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("11_ov4sg")
+
+[node name="ColorRect" type="ColorRect" parent="LoosingScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" parent="LoosingScreen"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoosingScreen/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.5
+offset_top = -29.0
+offset_right = 58.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="lost_message" type="Label" parent="LoosingScreen/Control/VBoxContainer"]
+layout_mode = 2
+text = "Cessão de Funcções"
+label_settings = SubResource("LabelSettings_ahyqc")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoosingScreen/Control/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 480)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("13_rin3v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Retry" parent="LoosingScreen/Control/VBoxContainer" instance=ExtResource("18_uwelg")]
+layout_mode = 2
+
+[node name="Dia4" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Dia4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Dia4/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -52.0
+offset_right = 154.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "\"DEMO — Final B! Acabaste os 3 dias de forma bem sucedida! Impressionante. (Em desenvolvimento: futuramente serão adicionadas imagens e botões aqui.)\"
+
+Obrigado por jogares!"
+autowrap_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dia4"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.5
+offset_top = -29.0
+offset_right = 58.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="lost_message" type="Label" parent="Dia4/VBoxContainer"]
+layout_mode = 2
+text = "Glória ao J.U.G.O!"
+label_settings = SubResource("LabelSettings_ahyqc")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Dia4/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 480)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("13_rin3v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Retry" parent="Dia4/VBoxContainer" instance=ExtResource("18_uwelg")]
+layout_mode = 2
+
+[node name="CustomCursor" type="CanvasLayer" parent="."]
+
+[node name="CursorAnimated" parent="CustomCursor" instance=ExtResource("28_kxv8u")]
+frame_progress = 0.0
+
+[node name="CameraPreviewContainer" type="SubViewportContainer" parent="."]
+visible = false
+clip_contents = true
+offset_right = 1147.0
+offset_bottom = 650.0
+scale = Vector2(0.3, 0.3)
+
+[node name="CameraPreviewViewport" type="SubViewport" parent="CameraPreviewContainer"]
+handle_input_locally = false
+size = Vector2i(1147, 650)
+render_target_update_mode = 0
+
+[node name="PreviewCamera3D" type="Camera3D" parent="CameraPreviewContainer/CameraPreviewViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.04346244, 0.9990551, 0, -0.9990551, 0.04346244, 0, 0.268, -2.093)
+
+[connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
+[connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]
+[connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_input_event"]
+[connection signal="input_event" from="Vent/Botao_More_Journals" to="Camera3D" method="_on_botao_more_journals_click"]
+[connection signal="body_entered" from="Vent/vent_left2/impulse_area" to="Vent/vent_left2/impulse_area" method="_on_body_entered"]
+[connection signal="body_entered" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_entered"]
+[connection signal="body_exited" from="Vent_send/vent_left2/impulse_area_up" to="Vent_send/vent_left2/impulse_area_up" method="_on_body_exited"]
+[connection signal="mouse_entered" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="daily_update/Control/VBoxContainer/Continue" to="daily_update/Control/VBoxContainer/Continue" method="_on_mouse_exited"]
+[connection signal="pressed" from="daily_update/Control/VBoxContainer/Continue" to="daily_update" method="_on_continue_pressed"]
+[connection signal="button_up" from="LoosingScreen/Control/VBoxContainer/Retry" to="LoosingScreen" method="_on_retry_button_up"]
+
+[editable path="Vent/botao  left"]
+[editable path="Vent_send/botao right"]

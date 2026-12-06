@@ -13,6 +13,12 @@ var zooming_fov : bool = false
 
 #dia 4
 @export var day_4_art : CanvasLayer = null
+
+
+#camera preview
+@export var camera_preview : SubViewportContainer = null
+var _is_camera_preview_visible : bool = false
+
 #vidas
 var missing_count = 5
 var wrong_count = 5
@@ -104,9 +110,9 @@ func _physics_process(delta):
 		1:
 			anim_cursor.offset = Vector2(61, -11)
 		2:
-			anim_cursor.offset = Vector2(0,0)
+			anim_cursor.offset = Vector2(30,53)
 		3:
-			anim_cursor.offset = Vector2(0,0)
+			anim_cursor.offset = Vector2(30,53)
 		
 	if lapis == true and animacao_a_decorrer == false:
 		#Manda um raio para ver se choca com algo 
@@ -250,7 +256,10 @@ func _physics_process(delta):
 			
 			if dragging_body != null and result:
 				#print("Estao me a clicar", dragging_body)
-	
+				if _is_camera_preview_visible == false:
+					camera_preview_on()
+					
+				
 				var alvo: Vector3 = result.position
 				var direcao: Vector3 = alvo - dragging_body.global_position
 				dragging_body.linear_velocity.x = direcao.x * 10 
@@ -272,12 +281,12 @@ func _physics_process(delta):
 		#var was_pressed := true
 		if target_fov <= self.fov:
 			self.fov -= delta * 200
-			print("this is the zoom state: ", zooming_fov)
+			#print("this is the zoom state: ", zooming_fov)
 			
 	if zooming_fov == false:
 		if current_fov >= self.fov:
 			self.fov += delta * 200
-			print("this is the zoom state: ", zooming_fov)
+			#print("this is the zoom state: ", zooming_fov)
 	
 	
 	
@@ -293,6 +302,8 @@ func _unhandled_input(event: InputEvent):
 	if event is InputEventMouseButton and dragging_body != null:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			#print("o botao foi largado")
+			if _is_camera_preview_visible == true:
+				camera_preview_off()
 			
 			
 			dragging_body.gravity_scale = 0.2
@@ -301,13 +312,13 @@ func _unhandled_input(event: InputEvent):
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			print("cliquei")
+			#print("cliquei")
 			zooming_fov = true
 		if	event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
 			zooming_fov = false
-			print("larguei")
-			print("This is the target fov: ", target_fov)
-			print("This is the current fov: ", self.fov)
+			#print("larguei")
+			#print("This is the target fov: ", target_fov)
+			#print("This is the current fov: ", self.fov)
 			
 		
 		
@@ -475,6 +486,23 @@ func _checking_correction():
 	if active_journal != null and journal_ready_to_send == true:
 			active_journal._check_correction()
 
+
+
+func camera_preview_on():
+	camera_preview.visible = true
+	_is_camera_preview_visible = true
+	anim_cursor.frame = 3
+	
+func camera_preview_off():
+	camera_preview.visible = false
+	_is_camera_preview_visible = false
+	anim_cursor.frame = 2
+	get_tree().create_timer(1)
+	await get_tree().create_timer(0.3).timeout
+	if _is_camera_preview_visible == false:
+		anim_cursor.frame = 0
+	else:
+		anim_cursor.frame = 3
 
 #COMMENTS
 #https://www.reddit.com/r/godot/comments/1pmapxh/does_godot_do_something_with_comments_marked_as/

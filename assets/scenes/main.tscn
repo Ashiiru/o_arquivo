@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://ce6eyxqhx0qec" path="res://assets/modelos 3d/quadro1.glb" id="26_jbgu6"]
 [ext_resource type="PackedScene" uid="uid://evkmv262lhd7" path="res://assets/modelos 3d/lapis.glb" id="26_pqtk7"]
 [ext_resource type="PackedScene" uid="uid://ciodj8rw2mo0m" path="res://assets/scenes/main_menu.tscn" id="27_jbgu6"]
+[ext_resource type="Texture2D" uid="uid://cfn3hkkq35lkr" path="res://assets/texturas/textura_gloria_jugo.png" id="28_elvbs"]
 [ext_resource type="PackedScene" uid="uid://lrcumavxgv4e" path="res://assets/scenes/cursor.tscn" id="28_kxv8u"]
 
 [sub_resource type="Resource" id="Resource_q5xp6"]
@@ -36,6 +37,7 @@ volume = -12.0
 metadata/_custom_type_script = "uid://dq66tgjym5gog"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cuqsr"]
+radius = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48cn3"]
 cull_mode = 2
@@ -74,6 +76,7 @@ size = Vector3(0.86, 0.075, 1)
 size = Vector3(1, 1.14, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ytb86"]
+size = Vector3(0.57, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kxv8u"]
 size = Vector3(0.725, 2.275, 1.375)
@@ -136,9 +139,6 @@ corner_detail = 5
 font = ExtResource("13_ahyqc")
 font_size = 50
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_elvbs"]
-size = Vector3(2.28, 0.16, 1.4)
-
 [node name="main" type="Node3D"]
 
 [node name="AudioManager" parent="." instance=ExtResource("1_uwelg")]
@@ -147,10 +147,11 @@ sound_effects = Array[ExtResource("2_v3q3d")]([SubResource("Resource_q5xp6")])
 [node name="AnimationManager" type="Node" parent="."]
 script = ExtResource("21_onyvt")
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("day_4_art", "send_journals_area", "anim_cursor")]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("day_4_art", "camera_preview", "send_journals_area", "anim_cursor")]
 transform = Transform3D(0.98452157, -0.012720064, 0.17480141, 0, 0.9973628, 0.07257676, -0.17526361, -0.071453385, 0.9819252, 0.6334468, -0.2720093, -1.9482111)
 script = ExtResource("1_cuqsr")
 day_4_art = NodePath("../Dia4")
+camera_preview = NodePath("../CameraPreviewContainer")
 send_journals_area = NodePath("../Vent_send/vent_left2/impulse_area_up")
 anim_cursor = NodePath("../CustomCursor/CursorAnimated")
 
@@ -571,7 +572,6 @@ stretch_mode = 5
 layout_mode = 2
 
 [node name="Dia4" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Dia4"]
 anchors_preset = 15
@@ -599,19 +599,56 @@ text = "\"DEMO — Final B! Acabaste os 3 dias de forma bem sucedida! Impression
 Obrigado por jogares!"
 autowrap_mode = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Dia4"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.5
+offset_top = -29.0
+offset_right = 58.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="lost_message" type="Label" parent="Dia4/VBoxContainer"]
+layout_mode = 2
+text = "Glória ao J.U.G.O!"
+label_settings = SubResource("LabelSettings_ahyqc")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Dia4/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 480)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("28_elvbs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Retry" parent="Dia4/VBoxContainer" instance=ExtResource("18_uwelg")]
+layout_mode = 2
+
 [node name="CustomCursor" type="CanvasLayer" parent="."]
 
 [node name="CursorAnimated" parent="CustomCursor" instance=ExtResource("28_kxv8u")]
 frame_progress = 0.0
 
-[node name="AutomaticCenter" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3119951, -1.8292425)
+[node name="CameraPreviewContainer" type="SubViewportContainer" parent="."]
+visible = false
+clip_contents = true
+offset_right = 1147.0
+offset_bottom = 650.0
+scale = Vector2(0.3, 0.3)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AutomaticCenter"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0052186847, 0, 0)
-shape = SubResource("BoxShape3D_elvbs")
+[node name="CameraPreviewViewport" type="SubViewport" parent="CameraPreviewContainer"]
+handle_input_locally = false
+size = Vector2i(1147, 650)
+render_target_update_mode = 0
 
-[node name="Centercoordinates" type="Node3D" parent="AutomaticCenter"]
+[node name="PreviewCamera3D" type="Camera3D" parent="CameraPreviewContainer/CameraPreviewViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.04346244, 0.9990551, 0, -0.9990551, 0.04346244, 0, 0.268, -2.093)
 
 [connection signal="input_event" from="Lapis Static Body" to="Camera3D" method="_on_papel_click"]
 [connection signal="input_event" from="Botao_Send_Journals" to="Camera3D" method="_on_botao_send_journals_click"]

@@ -8,6 +8,9 @@ var journals_inside: Array[RigidBody3D] = []
 var draggables_inside: Array[RigidBody3D] = []
 var tracked_journals: Array[RigidBody3D] = []
 
+var destroy_y = 0.1
+var queueing_free_rb = false
+
 
 func _on_body_entered(body: Node3D) -> void:
 	if not (body is RigidBody3D):
@@ -47,11 +50,12 @@ func _remove_body(rb: RigidBody3D) -> void:
 	journals_inside.erase(rb)
 	draggables_inside.erase(rb)
 	tracked_journals.erase(rb)
+	
 
 
 func _physics_process(_delta: float) -> void:
 	if tracked_journals.is_empty():
-		return
+		pass
 
 	# Iterate backwards so erasing elements doesn't skip items
 	for i in range(tracked_journals.size() - 1, -1, -1):
@@ -65,7 +69,23 @@ func _physics_process(_delta: float) -> void:
 				player.journal_ready_to_send = true
 				player._checking_correction()
 			tracked_journals.remove_at(i)
+		
+	if queueing_free_rb == true:
+		for i in range(draggables_inside.size() - 1, -1, -1):
+			var rb := draggables_inside[i]
+			if not is_instance_valid(rb):
+				draggables_inside.remove_at(i)
+				continue
 
+			if not rb.is_in_group("journal") and not journals_inside.has(rb) and rb.global_position.y >= destroy_y:
+				_remove_body(rb)
+				rb.queue_free()
+
+		if draggables_inside.is_empty():
+			queueing_free_rb = false
+		
+		
+		
 
 func journal_sending() -> void:
 	print("foi chamado journal_sending()")
@@ -81,10 +101,15 @@ func journal_sending() -> void:
 		sent_any = true
 
 	for rb in draggables_inside:
+		var rb_global_pos = rb.get_global_position()
 		if not is_instance_valid(rb):
 			continue
 		rb.sleeping = false
 		rb.apply_central_impulse(Vector3(0.0, 2.0, 0.0))
+		sent_any = true
+		queueing_free_rb = true
+	
+		
 
 	if sent_any:
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.JORNAL_SUGADO)
