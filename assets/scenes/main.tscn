@@ -260,11 +260,11 @@ shape = SubResource("BoxShape3D_m64nd")
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.9861909, -0.47258282, -1.2808475)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vent/Botao_More_Journals"]
-transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -5.1711645, 2.2515292, -2.4523737)
+transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -5.233735, 4.585943, -3.038601)
 shape = SubResource("BoxShape3D_kpi06")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Vent/Botao_More_Journals"]
-transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -4.8735523, 2.2685845, -2.5061562)
+transform = Transform3D(-0.02783444, 0.99961257, 0, -0.99961257, -0.02783444, 0, 0, 0, 1, -4.9361267, 4.6029983, -3.0923834)
 shape = SubResource("CapsuleShape3D_vesw4")
 
 [node name="vent" parent="Vent" instance=ExtResource("25_k0jt7")]
@@ -272,7 +272,7 @@ transform = Transform3D(-4.5241286e-08, 0, -1.035, 0, 1.035, 0, 1.035, 0, -4.524
 visible = false
 
 [node name="botao  left" parent="Vent" instance=ExtResource("25_pqtk7")]
-transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, -1.6958148, 0.3458866, -2.129253)
+transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, -1.6958148, 0.5812553, -2.1910455)
 
 [node name="BUTTN_ANIMATED_PART" parent="Vent/botao  left" index="0"]
 transform = Transform3D(0.033241685, 6.661338e-16, 0, 0, 0, -0.033241685, -6.661338e-16, 0.033241685, 0, 0.49810374, -0.49216774, -0.18863285)
